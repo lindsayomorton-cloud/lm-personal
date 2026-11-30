@@ -9,8 +9,10 @@ var l=document.createElement('script');l.async=true;l.src='https://snap.licdn.co
 var sent={};function once(k){if(sent[k])return false;sent[k]=1;return true;}
 function ev(name,p){try{gtag('event',name,p||{});}catch(e){}}
 function li(id){try{window.lintrk('track',{conversion_id:id});}catch(e){}}
-window.lmTrack=ev;
-function contact(method){ev('contact',{method:method});if(method==='form')ev('generate_lead',{method:'form'});if(once('c'))li(CONTACT);}
+function slug(x){return String(x||'').toLowerCase().replace(/&/g,' and ').replace(/['’]/g,'').replace(/[^a-z0-9]+/g,'_').replace(/^_+|_+$/g,'');}
+function named(pre,label,p){var n=(pre+'_'+slug(label)).slice(0,40).replace(/_+$/,'');ev(n,p);}
+window.lmTrack=ev;window.lmNamed=named;
+function contact(method){ev('contact',{method:method});ev('contact_'+method,{});if(method==='form')ev('generate_lead',{method:'form'});if(once('c'))li(CONTACT);}
 function resume(action){ev('resume_'+action,{});if(once('r'))li(RESUME);}
 if(/\/resume(\.html)?\/?$/.test(location.pathname))resume('view');
 document.addEventListener('click',function(e){var t=e.target;if(!t||!t.closest)return;
@@ -19,11 +21,11 @@ document.addEventListener('click',function(e){var t=e.target;if(!t||!t.closest)r
  if(/linkedin\.com\/in\//i.test(h))return contact('linkedin');
  if(/(^|\/)resume(\.html)?($|[?#])/i.test(h))return resume('view');
  if(t.closest('#dlResume'))return resume('download');
- var d=t.closest('[data-room]');if(d)ev('door_open',{door:d.getAttribute('data-room')});
+ var d=t.closest('[data-room]');if(d){var k=d.getAttribute('data-room'),DN={about:'study',career:'workshop',personal:'playroom'};ev('door_open',{door:k});named('door',DN[k]||k,{door:k});}
 },true);
 document.addEventListener('submit',function(e){var f=e.target;if(!f||f.id!=='ideaFormEl')return;
  var ok=f.name&&f.email&&f.msg&&f.name.value.trim()&&/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email.value.trim())&&f.msg.value.trim();if(ok)contact('form');},true);
-function watchProj(){var p=document.getElementById('proj'),tt=document.getElementById('projTitle');if(!p||!tt)return;var last='';function chk(){var n=tt.textContent.trim();if(!p.hidden&&n){if(n!==last){last=n;ev('project_open',{project:n});}}else if(p.hidden)last='';}var mo=new MutationObserver(chk);mo.observe(p,{attributes:true,attributeFilter:['hidden']});mo.observe(tt,{childList:true,characterData:true,subtree:true});}
+function watchProj(){var p=document.getElementById('proj'),tt=document.getElementById('projTitle');if(!p||!tt)return;var last='';function chk(){var n=tt.textContent.trim();if(!p.hidden&&n){if(n!==last){last=n;ev('project_open',{project:n});named('project',n,{project:n});}}else if(p.hidden)last='';}var mo=new MutationObserver(chk);mo.observe(p,{attributes:true,attributeFilter:['hidden']});mo.observe(tt,{childList:true,characterData:true,subtree:true});}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',watchProj);else watchProj();
 })();</script>
 <noscript><img height="1" width="1" style="display:none;" alt="" src="https://px.ads.linkedin.com/collect/?pid=10202354&fmt=gif" /></noscript><meta name="viewport" content="width=device-width,initial-scale=1"><style>[hidden]{display:none!important}</style><title>Lindsay Morton | Brand, Demand Gen &amp; Go-to-Market Leader</title>
@@ -4405,6 +4407,7 @@ function realHover() { var n = Date.now(); return (n - __lastMove < 200 || n - _
   roomBody.addEventListener("click", function (e) {
     var b = e.target.closest("[data-p]"); if (!b || !current || !current.projects) return;
     var p = current.projects[+b.dataset.p];
+    if (window.lmNamed) { var play = current === ROOMS.personal; if (p.site) lmNamed(play ? "play" : "visit", p.name, { project: p.name }); else if (b.classList.contains("slot-stage") && p.preview) lmNamed(play ? "play" : "preview", p.name, { project: p.name }); }
     /* Pollinate has no details popup: the film and its button both go straight to the real site */
     if (p.site) openFull(p.site, p.name, b);
     else if (b.classList.contains("slot-stage") && p.preview) openPreview(p.preview, b);
@@ -4464,7 +4467,7 @@ function realHover() { var n = Date.now(); return (n - __lastMove < 200 || n - _
   /* live sites on their own domains open in a new tab (many refuse to be shown inside another page); copies kept here open in the viewer */
   function openFull(href, name, from) { if (/^https?:\/\//.test(href) && href.indexOf(location.host) < 0) { window.open(href, "_blank", "noopener"); return; } fullFrame.src = href; $("fullTitle").textContent = name; $("fullOpen").href = href; openModal(full, from); }
   full.onclose = function () { fullFrame.src = "about:blank"; };
-  document.addEventListener("click", function (e) { var a = e.target.closest("a[data-full]"); if (!a) return; e.preventDefault(); openFull(a.getAttribute("href"), a.dataset.full, a); });
+  document.addEventListener("click", function (e) { var a = e.target.closest("a[data-full]"); if (!a) return; e.preventDefault(); if (window.lmNamed) lmNamed("visit", a.dataset.full, { project: a.dataset.full }); openFull(a.getAttribute("href"), a.dataset.full, a); });
 
   /* ---------- About room: résumé download ---------- */
   function wireAbout() {
@@ -5896,6 +5899,7 @@ var SOL_DEALS = {"easy":["c_2?H@CI6AMB8=5>OS9RZLWaF14J^VG;`<N\\UK3TE]QXYDP07:b["
     if (a === "finish") return finish();
   }
   function newGame(mode) {
+    if (window.lmTrack) lmTrack("solitaire_new_game", { mode: mode });
     clearHint(); G = blank(mode, pickIdx(mode)); hist = []; fut = []; clearInterval(timerT);
     layout(); persist(); dealIn(); say("New " + MODES[mode].label + " game. Every deal here has a verified win.");
   }
@@ -6073,6 +6077,7 @@ var SOL_DEALS = {"easy":["c_2?H@CI6AMB8=5>OS9RZLWaF14J^VG;`<N\\UK3TE]QXYDP07:b["
 
   /* ---------- winning: the classic bouncing-card cascade ---------- */
   function win() {
+    if (window.lmTrack && G.status !== "won") lmTrack("solitaire_won", { mode: G.mode, moves: G.moves, seconds: G.secs });
     G.status = "won"; clearInterval(timerT);
     var rec = load("records") || {}, m = rec[G.mode] || { wins: 0, assistedWins: 0, best: null };
     if (!G.counted) { if (G.assisted || G.hints) m.assistedWins++; else m.wins++; if (!G.assisted && !G.hints && (m.best === null || G.secs < m.best)) m.best = G.secs; rec[G.mode] = m; save("records", rec); G.counted = true; }
@@ -6110,6 +6115,7 @@ var SOL_DEALS = {"easy":["c_2?H@CI6AMB8=5>OS9RZLWaF14J^VG;`<N\\UK3TE]QXYDP07:b["
   var play = host.querySelector(".sol-play");
   var lastFocus = null;
   function start() {
+    if (window.lmTrack) lmTrack("solitaire_open", {});
     lastFocus = document.activeElement;
     var first = !overlay;
     if (first) build();

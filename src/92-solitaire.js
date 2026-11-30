@@ -225,6 +225,7 @@
     if (a === "finish") return finish();
   }
   function newGame(mode) {
+    if (window.lmTrack) lmTrack("solitaire_new_game", { mode: mode });
     clearHint(); G = blank(mode, pickIdx(mode)); hist = []; fut = []; clearInterval(timerT);
     layout(); persist(); dealIn(); say("New " + MODES[mode].label + " game. Every deal here has a verified win.");
   }
@@ -402,6 +403,7 @@
 
   /* ---------- winning: the classic bouncing-card cascade ---------- */
   function win() {
+    if (window.lmTrack && G.status !== "won") lmTrack("solitaire_won", { mode: G.mode, moves: G.moves, seconds: G.secs });
     G.status = "won"; clearInterval(timerT);
     var rec = load("records") || {}, m = rec[G.mode] || { wins: 0, assistedWins: 0, best: null };
     if (!G.counted) { if (G.assisted || G.hints) m.assistedWins++; else m.wins++; if (!G.assisted && !G.hints && (m.best === null || G.secs < m.best)) m.best = G.secs; rec[G.mode] = m; save("records", rec); G.counted = true; }
@@ -439,6 +441,7 @@
   var play = host.querySelector(".sol-play");
   var lastFocus = null;
   function start() {
+    if (window.lmTrack) lmTrack("solitaire_open", {});
     lastFocus = document.activeElement;
     var first = !overlay;
     if (first) build();

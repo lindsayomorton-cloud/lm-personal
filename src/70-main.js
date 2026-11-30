@@ -631,6 +631,7 @@ function realHover() { var n = Date.now(); return (n - __lastMove < 200 || n - _
   roomBody.addEventListener("click", function (e) {
     var b = e.target.closest("[data-p]"); if (!b || !current || !current.projects) return;
     var p = current.projects[+b.dataset.p];
+    if (window.lmNamed) { var play = current === ROOMS.personal; if (p.site) lmNamed(play ? "play" : "visit", p.name, { project: p.name }); else if (b.classList.contains("slot-stage") && p.preview) lmNamed(play ? "play" : "preview", p.name, { project: p.name }); }
     /* Pollinate has no details popup: the film and its button both go straight to the real site */
     if (p.site) openFull(p.site, p.name, b);
     else if (b.classList.contains("slot-stage") && p.preview) openPreview(p.preview, b);
@@ -690,7 +691,7 @@ function realHover() { var n = Date.now(); return (n - __lastMove < 200 || n - _
   /* live sites on their own domains open in a new tab (many refuse to be shown inside another page); copies kept here open in the viewer */
   function openFull(href, name, from) { if (/^https?:\/\//.test(href) && href.indexOf(location.host) < 0) { window.open(href, "_blank", "noopener"); return; } fullFrame.src = href; $("fullTitle").textContent = name; $("fullOpen").href = href; openModal(full, from); }
   full.onclose = function () { fullFrame.src = "about:blank"; };
-  document.addEventListener("click", function (e) { var a = e.target.closest("a[data-full]"); if (!a) return; e.preventDefault(); openFull(a.getAttribute("href"), a.dataset.full, a); });
+  document.addEventListener("click", function (e) { var a = e.target.closest("a[data-full]"); if (!a) return; e.preventDefault(); if (window.lmNamed) lmNamed("visit", a.dataset.full, { project: a.dataset.full }); openFull(a.getAttribute("href"), a.dataset.full, a); });
 
   /* ---------- About room: résumé download ---------- */
   function wireAbout() {
