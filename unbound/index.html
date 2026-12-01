@@ -81,6 +81,7 @@ document.addEventListener('DOMContentLoaded', async function() {
         e.target.tagName, String(e.target.src || e.target.href || ''));
       return;
     }
+    if (/ResizeObserver loop/i.test(String(e.message||''))) { e.stopImmediatePropagation && e.stopImmediatePropagation(); return; }
     var p = document.body || document.documentElement;
     var d = document.getElementById('__bundler_err') || p.appendChild(document.createElement('div'));
     d.id = '__bundler_err';
