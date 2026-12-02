@@ -29,7 +29,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <noscript><img height="1" width="1" style="display:none;" alt="" src="https://px.ads.linkedin.com/collect/?pid=10202354&fmt=gif" /></noscript>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Job Search Stats | Lindsay Morton</title>
-<meta name="description" content="373 applications, 390 companies reached, one very determined marketer. The numbers behind Lindsay Morton's job search.">
+<meta name="description" content="439 applications, 452 companies reached, one very determined marketer. The numbers behind Lindsay Morton's job search.">
 <meta property="og:title" content="Job Search Stats | Lindsay Morton">
 <meta property="og:description" content="The numbers behind my job search, updated as it happens.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -77,44 +77,72 @@ table{border-collapse:collapse;margin-top:8px}td,th{padding:3px 14px 3px 0;text-
 .quote{font-family:var(--serif);font-style:italic;font-size:clamp(24px,3vw,34px);line-height:1.2;max-width:760px}
 footer{padding:64px 0 48px}.cta{display:inline-block;background:var(--pink);color:#fff;font-weight:700;padding:14px 22px;border-radius:999px;text-decoration:none;margin-right:10px;margin-top:10px}
 .cta.alt{background:var(--ink)}
+
+.stack{display:flex;height:46px;border-radius:10px;overflow:hidden;gap:2px;background:#fff}
+.stack div{height:100%;display:flex;align-items:center;padding-left:12px;font-weight:700;font-size:15px;color:#fff;white-space:nowrap;overflow:hidden}
+.legend{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:14px;font-size:14px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:7px;vertical-align:-1px}
+.line{width:100%;height:auto;display:block;overflow:visible}
+.line .ax{font-size:11px;fill:#5d6f6b;font-family:var(--body)}
+.line .gl{stroke:#e6dccd;stroke-width:1}
+.big{font-family:var(--display);font-weight:800;font-size:clamp(44px,6vw,72px);line-height:1;color:var(--pink)}
+.big small{font-size:18px;color:var(--ink);font-family:var(--body);font-weight:600;display:block;margin-top:6px}
+.kpi{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center}@media(max-width:600px){.kpi{grid-template-columns:1fr}}
 </style></head><body>
 <header><div class="wrap">
 <div class="nav"><a href="/">&larr; linsmeetsworld.com</a><a href="/resume.pdf">Résumé</a></div>
-<h1>373 applications.<br><em>One very determined marketer</em><span class="dot">.</span></h1>
+<h1>439 applications.<br><em>One very determined marketer</em><span class="dot">.</span></h1>
 <p class="lede">I'm taking an intentional pause to find work that makes the world better, not just more efficient. A marketer measures everything, so here are the real numbers behind my job search.</p>
-<p class="updated">Updated November 30, 2026</p>
+<p class="updated">Updated December 2, 2026</p>
 </div></header>
 <main class="wrap">
 <div class="tiles">
-<div class="tile"><b>390</b><span>companies reached</span></div>
-<div class="tile"><b>373</b><span>jobs applied to</span></div>
-<div class="tile"><b>29</b><span>cold pitches to brands I love</span></div>
-<div class="tile"><b>43</b><span>applications viewed</span></div>
-<div class="tile"><b>12</b><span>résumés downloaded</span></div>
-<div class="tile hot"><b>6</b><span>next steps in motion</span></div>
+<div class="tile"><b>452</b><span>companies reached</span></div>
+<div class="tile"><b>439</b><span>jobs applied to</span></div>
+<div class="tile"><b>39</b><span>direct emails to people I'd love to work with</span></div>
+<div class="tile"><b>70</b><span>applications opened</span></div>
+<div class="tile"><b>15</b><span>résumés downloaded</span></div>
+<div class="tile hot"><b>8</b><span>next steps in motion</span></div>
 </div>
 
+<section><h2>The climb<span class="dot">.</span></h2>
+<p class="sub">Running total of applications. A slow start, then the real search began on November 19.</p>
+<div class="card"><svg class="line" id="climb" viewBox="0 0 900 300" role="img" aria-label="Running total of applications from November 1 to December 1"></svg>
+<details><summary>See the numbers as a table</summary><table id="t-cum"></table></details>
+<p class="note">Seven applications without a recorded date aren't shown.</p></div></section>
+
 <section><h2>The funnel<span class="dot">.</span></h2>
-<p class="sub">Every stage, from first hello to interview. About 1 in 8 applications got opened, and about 1 in 60 turned into a real next step.</p>
+<p class="sub">Every stage, from first hello to a real conversation. About 1 in 6 applications got opened, and about 1 in 50 turned into a next step.</p>
 <div class="card"><div class="hb" id="funnel"></div>
 <details><summary>See the numbers as a table</summary><table id="t-funnel"></table></details></div></section>
 
+<section><h2>Where 413 applications stand<span class="dot">.</span></h2>
+<p class="sub">Most companies never say a word. Silence is the most common answer by far.</p>
+<div class="card"><div class="stack" id="outcome"></div><div class="legend" id="outcomeL"></div></div></section>
+
 <section><h2>Applications by day<span class="dot">.</span></h2>
-<p class="sub">November 2026. The busiest stretch was the week of Thanksgiving.</p>
+<p class="sub">November 1 to December 1. The busiest stretch was the week of Thanksgiving.</p>
 <div class="card"><div class="cols" id="daily"></div><div class="xl" id="dailyx"></div>
-<details><summary>See the numbers as a table</summary><table id="t-daily"></table></details>
-<p class="note">Seven October applications aren't shown.</p></div></section>
+<details><summary>See the numbers as a table</summary><table id="t-daily"></table></details></div></section>
+
+<section><div class="grid2">
+<div><h2>No comes fast<span class="dot">.</span></h2><p class="sub">Days from applying to a rejection email.</p>
+<div class="card"><div class="big">3 days<small>typical wait for a no</small></div><div class="hb" id="gap" style="margin-top:18px"></div>
+<p class="note">Based on 40 rejections with a clear date. A yes takes longer.</p></div></div>
+<div><h2>Going direct<span class="dot">.</span></h2><p class="sub">Emails I wrote myself to hiring leaders, founders and old friends.</p>
+<div class="card"><div class="hb" id="outreach"></div><p class="note">Guessed email addresses bounce a lot. One in four never arrived.</p></div></div>
+</div></section>
 
 <section><div class="grid2">
 <div><h2>Seniority<span class="dot">.</span></h2><p class="sub">Leadership roles, mostly, plus hands-on roles where I can build.</p>
-<div class="card"><div class="hb" id="level"></div><p class="note">Excludes 95 roles where the confirmation email didn't name the title.</p></div></div>
+<div class="card"><div class="hb" id="level"></div><p class="note">Excludes 118 roles where the confirmation email didn't name the title.</p></div></div>
 <div><h2>Where I applied<span class="dot">.</span></h2><p class="sub">LinkedIn does a lot of the heavy lifting.</p>
 <div class="card"><div class="hb" id="via"></div></div></div>
 </div></section>
 
 <section><h2>Industries<span class="dot">.</span></h2>
 <p class="sub">Software is home, but I'm looking hard at companies doing good: health, climate, food, and families.</p>
-<div class="card"><div class="hb" id="industry"></div><p class="note">Excludes 100 applications without a clear industry.</p></div></section>
+<div class="card"><div class="hb" id="industry"></div><p class="note">Excludes 115 applications without a clear industry.</p></div></section>
 
 <section><p class="quote">"The brands, people and ideas that cut through the noise will be whimsical, memorable and unique." That's the kind of team I'm looking for.</p></section>
 
@@ -124,7 +152,7 @@ footer{padding:64px 0 48px}.cta{display:inline-block;background:var(--pink);colo
 </footer></main>
 <div class="tip" id="tip"></div>
 <script>
-const D={"funnel": [["Companies reached", 390], ["Companies applied to", 361], ["Application viewed", 43], ["Resume downloaded", 12], ["Next steps", 6], ["Interviews booked", 1]], "daily": [["Nov 1", 1], ["Nov 2", 16], ["Nov 3", 14], ["Nov 4", 0], ["Nov 5", 0], ["Nov 6", 1], ["Nov 7", 0], ["Nov 8", 0], ["Nov 9", 0], ["Nov 10", 0], ["Nov 11", 0], ["Nov 12", 0], ["Nov 13", 0], ["Nov 14", 0], ["Nov 15", 0], ["Nov 16", 0], ["Nov 17", 0], ["Nov 18", 0], ["Nov 19", 21], ["Nov 20", 32], ["Nov 21", 31], ["Nov 22", 0], ["Nov 23", 57], ["Nov 24", 63], ["Nov 25", 42], ["Nov 26", 1], ["Nov 27", 44], ["Nov 28", 0], ["Nov 29", 0], ["Nov 30", 35]], "level": [["VP, Head of & C-level", 85], ["Director", 70], ["Senior manager & lead", 21], ["Manager", 81], ["Other", 13]], "via": [["LinkedIn", 217], ["Company career site", 104], ["Both", 44]], "industry": [["Software & AI", 122], ["Recruiting & staffing", 41], ["Health & wellness", 35], ["Consumer & food", 25], ["Marketing & agencies", 24], ["Energy, climate & manufacturing", 10], ["Finance & fintech", 8]]};
+const D={"funnel": [["Companies reached", 452], ["Companies applied to", 413], ["Application opened", 70], ["Résumé downloaded", 15], ["Next steps", 8], ["Recruiter calls & screens", 2]], "daily": [["Nov 1", 1], ["Nov 2", 16], ["Nov 3", 14], ["Nov 4", 0], ["Nov 5", 0], ["Nov 6", 1], ["Nov 7", 0], ["Nov 8", 0], ["Nov 9", 0], ["Nov 10", 0], ["Nov 11", 0], ["Nov 12", 0], ["Nov 13", 0], ["Nov 14", 0], ["Nov 15", 0], ["Nov 16", 0], ["Nov 17", 0], ["Nov 18", 0], ["Nov 19", 21], ["Nov 20", 32], ["Nov 21", 31], ["Nov 22", 0], ["Nov 23", 57], ["Nov 24", 69], ["Nov 25", 43], ["Nov 26", 1], ["Nov 27", 44], ["Nov 28", 0], ["Nov 29", 0], ["Nov 30", 63], ["Dec 1", 38]], "cum": [["Nov 1", 1], ["Nov 2", 17], ["Nov 3", 31], ["Nov 4", 31], ["Nov 5", 31], ["Nov 6", 32], ["Nov 7", 32], ["Nov 8", 32], ["Nov 9", 32], ["Nov 10", 32], ["Nov 11", 32], ["Nov 12", 32], ["Nov 13", 32], ["Nov 14", 32], ["Nov 15", 32], ["Nov 16", 32], ["Nov 17", 32], ["Nov 18", 32], ["Nov 19", 53], ["Nov 20", 85], ["Nov 21", 116], ["Nov 22", 116], ["Nov 23", 173], ["Nov 24", 242], ["Nov 25", 285], ["Nov 26", 286], ["Nov 27", 330], ["Nov 28", 330], ["Nov 29", 330], ["Nov 30", 393], ["Dec 1", 431]], "level": [["VP, Head of & C-level", 90], ["Director", 74], ["Senior manager & lead", 23], ["Manager", 91], ["Other", 17]], "via": [["LinkedIn", 235], ["Company career site", 120], ["Both", 58]], "industry": [["Software & AI", 80], ["Health & wellness", 55], ["Recruiting & staffing", 51], ["Consumer & food", 42], ["Marketing & agencies", 34], ["Finance & fintech", 13], ["Education & nonprofit", 13], ["Energy, climate & manufacturing", 10]], "outcome": [["Still waiting", 306], ["Opened, still in play", 66], ["Rejected", 41]], "gap": [["Same day", 2], ["1–2 days", 9], ["3–5 days", 21], ["6–10 days", 4], ["11+ days", 4]], "outreach": [["Direct emails sent", 39], ["Delivered", 29], ["Got a reply", 4]]};
 const tip=document.getElementById('tip');
 function hover(el,txt){el.addEventListener('mousemove',e=>{tip.textContent=txt;tip.style.opacity=1;tip.style.left=(e.clientX+12)+'px';tip.style.top=(e.clientY-30)+'px'});el.addEventListener('mouseleave',()=>tip.style.opacity=0);el.tabIndex=0;el.setAttribute('aria-label',txt)}
 function hbars(id,rows,cls,pct){const box=document.getElementById(id),max=Math.max(...rows.map(r=>r[1]));
@@ -136,11 +164,31 @@ function hbars(id,rows,cls,pct){const box=document.getElementById(id),max=Math.m
   v.innerHTML=r[1]+(extra?' <small>'+extra+'</small>':'');tr.append(b,v);box.append(lab,tr);hover(tr,r[0]+': '+r[1]+extra)})}
 function table(id,rows){document.getElementById(id).innerHTML=rows.map(r=>'<tr><td>'+r[0]+'</td><td>'+r[1]+'</td></tr>').join('')}
 hbars('funnel',D.funnel,'',true);table('t-funnel',D.funnel);
-hbars('level',D.level,'alt');hbars('via',D.via,'ink');hbars('industry',D.industry);
+hbars('level',D.level,'alt');hbars('via',D.via,'ink');hbars('industry',D.industry);hbars('gap',D.gap,'alt');hbars('outreach',D.outreach,'ink',true);
 const dc=document.getElementById('daily'),dx=document.getElementById('dailyx'),mx=Math.max(...D.daily.map(r=>r[1]));
 D.daily.forEach((r,i)=>{const c=document.createElement('div');c.className='col'+(r[1]?'':' zero');const b=document.createElement('i');b.style.height=(r[1]/mx*100)+'%';c.append(b);
  if(r[1]===mx){const p=document.createElement('div');p.className='peak';p.style.left='50%';p.style.bottom=(r[1]/mx*100)+'%';p.style.top='auto';p.textContent=r[1]+' in one day';c.append(p)}
  dc.append(c);hover(c,r[0]+': '+r[1]+' application'+(r[1]===1?'':'s'));
  const s=document.createElement('span');s.textContent=(i%5===0||i===D.daily.length-1)?r[0]:'';dx.append(s)});
 table('t-daily',D.daily.filter(r=>r[1]));
+
+const OC=['#c9c0b3','#6834ad','#ec2b7a'],ot=D.outcome.reduce((a,r)=>a+r[1],0),os=document.getElementById('outcome'),ol=document.getElementById('outcomeL');
+D.outcome.forEach((r,i)=>{const s=document.createElement('div');s.style.width=(r[1]/ot*100)+'%';s.style.background=OC[i];if(i===0)s.style.color='#15302c';
+ s.textContent=r[1]/ot>.08?Math.round(r[1]/ot*100)+'%':'';os.append(s);hover(s,r[0]+': '+r[1]+' ('+Math.round(r[1]/ot*100)+'%)');
+ ol.insertAdjacentHTML('beforeend','<span><i style="background:'+OC[i]+'"></i>'+r[0]+': <b>'+r[1]+'</b></span>')});
+(function(){const sv=document.getElementById('climb'),W=900,H=300,L=44,R=16,T=16,B=34,n=D.cum.length,mx=Math.ceil(Math.max(...D.cum.map(r=>r[1]))/100)*100;
+ const x=i=>L+i*(W-L-R)/(n-1),y=v=>T+(H-T-B)*(1-v/mx);let g='';
+ for(let v=0;v<=mx;v+=100)g+='<line class="gl" x1="'+L+'" x2="'+(W-R)+'" y1="'+y(v)+'" y2="'+y(v)+'"/><text class="ax" x="'+(L-8)+'" y="'+(y(v)+4)+'" text-anchor="end">'+v+'</text>';
+ D.cum.forEach((r,i)=>{if(i%5===0||i===n-1)g+='<text class="ax" x="'+x(i)+'" y="'+(H-12)+'" text-anchor="middle">'+r[0]+'</text>'});
+ const pts=D.cum.map((r,i)=>x(i)+','+y(r[1])).join(' ');
+ g+='<polygon points="'+x(0)+','+y(0)+' '+pts+' '+x(n-1)+','+y(0)+'" fill="#ec2b7a" opacity=".12"/>';
+ g+='<polyline points="'+pts+'" fill="none" stroke="#ec2b7a" stroke-width="2.5" stroke-linejoin="round"/>';
+ const last=D.cum[n-1];g+='<circle cx="'+x(n-1)+'" cy="'+y(last[1])+'" r="5" fill="#ec2b7a" stroke="#fff" stroke-width="2"/><text x="'+(x(n-1)-10)+'" y="'+(y(last[1])-12)+'" text-anchor="end" font-weight="700" font-size="14" fill="#15302c">'+last[1]+' by '+last[0]+'</text>';
+ g+='<line id="xh" stroke="#15302c" stroke-width="1" y1="'+T+'" y2="'+(H-B)+'" opacity="0"/><circle id="xd" r="5" fill="#6834ad" opacity="0"/><rect x="'+L+'" y="'+T+'" width="'+(W-L-R)+'" height="'+(H-T-B)+'" fill="transparent" id="hit"/>';
+ sv.innerHTML=g;const hit=sv.querySelector('#hit'),xh=sv.querySelector('#xh'),xd=sv.querySelector('#xd');
+ hit.addEventListener('mousemove',e=>{const bb=sv.getBoundingClientRect(),px=(e.clientX-bb.left)*W/bb.width,i=Math.max(0,Math.min(n-1,Math.round((px-L)/((W-L-R)/(n-1))))),r=D.cum[i];
+  xh.setAttribute('x1',x(i));xh.setAttribute('x2',x(i));xh.setAttribute('opacity',.25);xd.setAttribute('cx',x(i));xd.setAttribute('cy',y(r[1]));xd.setAttribute('opacity',1);
+  tip.textContent=r[0]+': '+r[1]+' total ('+D.daily[i][1]+' that day)';tip.style.opacity=1;tip.style.left=(e.clientX+12)+'px';tip.style.top=(e.clientY-30)+'px'});
+ hit.addEventListener('mouseleave',()=>{tip.style.opacity=0;xh.setAttribute('opacity',0);xd.setAttribute('opacity',0)});
+ table('t-cum',D.cum.filter((r,i)=>i===0||D.daily[i][1]))})();
 </script></body></html>
