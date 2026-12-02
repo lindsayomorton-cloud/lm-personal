@@ -100,8 +100,8 @@ footer{padding:64px 0 48px}.cta{display:inline-block;background:var(--pink);colo
 <div class="tile"><b>470</b><span>companies reached</span></div>
 <div class="tile"><b>458</b><span>jobs applied to</span></div>
 <div class="tile"><b>39</b><span>direct emails to people I'd love to work with</span></div>
-<div class="tile"><b>72</b><span>applications opened</span></div>
-<div class="tile"><b>15</b><span>résumés downloaded</span></div>
+<div class="tile"><b>21%</b><span>of LinkedIn applications opened</span></div>
+<div class="tile"><b>5%</b><span>of LinkedIn applications had my résumé downloaded</span></div>
 <div class="tile hot"><b>8</b><span>screens, recruiter calls &amp; assessments</span></div>
 </div>
 
@@ -112,9 +112,13 @@ footer{padding:64px 0 48px}.cta{display:inline-block;background:var(--pink);colo
 <p class="note">Seven applications without a recorded date aren't shown.</p></div></section>
 
 <section><h2>The funnel<span class="dot">.</span></h2>
-<p class="sub">Every stage, from first hello to a real conversation. About 1 in 6 applications got opened, and about 1 in 50 turned into a next step.</p>
+<p class="sub">Every stage, from first hello to a real conversation. About 1 in 50 applications has turned into a screen, recruiter call or assessment.</p>
 <div class="card"><div class="hb" id="funnel"></div>
 <details><summary>See the numbers as a table</summary><table id="t-funnel"></table></details></div></section>
+
+<section><h2>Who's looking<span class="dot">.</span></h2>
+<p class="sub">LinkedIn is the only place that tells me when someone opens my application or downloads my résumé, so these numbers cover my 294 LinkedIn applications only.</p>
+<div class="card"><div class="hb" id="linkedin"></div><p class="note">Company career sites don't share views or downloads, so they aren't counted here.</p></div></section>
 
 <section><h2>Where 430 applications stand<span class="dot">.</span></h2>
 <p class="sub">Most companies never say a word. Silence is the most common answer by far.</p>
@@ -152,7 +156,7 @@ footer{padding:64px 0 48px}.cta{display:inline-block;background:var(--pink);colo
 </footer></main>
 <div class="tip" id="tip"></div>
 <script>
-const D={"funnel": [["Companies reached", 470], ["Companies applied to", 430], ["Application opened", 72], ["Résumé downloaded", 15], ["Screens, calls & assessments", 8]], "daily": [["Nov 1", 1], ["Nov 2", 16], ["Nov 3", 14], ["Nov 4", 0], ["Nov 5", 0], ["Nov 6", 1], ["Nov 7", 0], ["Nov 8", 0], ["Nov 9", 0], ["Nov 10", 0], ["Nov 11", 0], ["Nov 12", 0], ["Nov 13", 0], ["Nov 14", 0], ["Nov 15", 0], ["Nov 16", 0], ["Nov 17", 0], ["Nov 18", 0], ["Nov 19", 21], ["Nov 20", 32], ["Nov 21", 31], ["Nov 22", 0], ["Nov 23", 57], ["Nov 24", 69], ["Nov 25", 43], ["Nov 26", 1], ["Nov 27", 44], ["Nov 28", 0], ["Nov 29", 0], ["Nov 30", 63], ["Dec 1", 38], ["Dec 2", 20]], "cum": [["Nov 1", 1], ["Nov 2", 17], ["Nov 3", 31], ["Nov 4", 31], ["Nov 5", 31], ["Nov 6", 32], ["Nov 7", 32], ["Nov 8", 32], ["Nov 9", 32], ["Nov 10", 32], ["Nov 11", 32], ["Nov 12", 32], ["Nov 13", 32], ["Nov 14", 32], ["Nov 15", 32], ["Nov 16", 32], ["Nov 17", 32], ["Nov 18", 32], ["Nov 19", 53], ["Nov 20", 85], ["Nov 21", 116], ["Nov 22", 116], ["Nov 23", 173], ["Nov 24", 242], ["Nov 25", 285], ["Nov 26", 286], ["Nov 27", 330], ["Nov 28", 330], ["Nov 29", 330], ["Nov 30", 393], ["Dec 1", 431], ["Dec 2", 451]], "level": [["VP, Head of & C-level", 91], ["Director", 81], ["Senior manager & lead", 23], ["Manager", 95], ["Other", 17]], "via": [["LinkedIn", 236], ["Company career site", 136], ["Both", 58]], "industry": [["Software & AI", 85], ["Health & wellness", 60], ["Recruiting & staffing", 52], ["Consumer & food", 42], ["Marketing & agencies", 35], ["Finance & fintech", 15], ["Education & nonprofit", 15], ["Energy, climate & manufacturing", 10]], "outcome": [["Still waiting", 319], ["Opened, still in play", 68], ["Rejected", 43]], "gap": [["Same day", 2], ["1–2 days", 9], ["3–5 days", 22], ["6–10 days", 5], ["11+ days", 4]], "outreach": [["Direct emails sent", 39], ["Delivered", 29], ["Got a reply", 5]]};
+const D={"funnel": [["Companies reached", 470], ["Companies applied to", 430], ["Screens, calls & assessments", 8]], "daily": [["Nov 1", 1], ["Nov 2", 16], ["Nov 3", 14], ["Nov 4", 0], ["Nov 5", 0], ["Nov 6", 1], ["Nov 7", 0], ["Nov 8", 0], ["Nov 9", 0], ["Nov 10", 0], ["Nov 11", 0], ["Nov 12", 0], ["Nov 13", 0], ["Nov 14", 0], ["Nov 15", 0], ["Nov 16", 0], ["Nov 17", 0], ["Nov 18", 0], ["Nov 19", 21], ["Nov 20", 32], ["Nov 21", 31], ["Nov 22", 0], ["Nov 23", 57], ["Nov 24", 69], ["Nov 25", 43], ["Nov 26", 1], ["Nov 27", 44], ["Nov 28", 0], ["Nov 29", 0], ["Nov 30", 63], ["Dec 1", 38], ["Dec 2", 20]], "cum": [["Nov 1", 1], ["Nov 2", 17], ["Nov 3", 31], ["Nov 4", 31], ["Nov 5", 31], ["Nov 6", 32], ["Nov 7", 32], ["Nov 8", 32], ["Nov 9", 32], ["Nov 10", 32], ["Nov 11", 32], ["Nov 12", 32], ["Nov 13", 32], ["Nov 14", 32], ["Nov 15", 32], ["Nov 16", 32], ["Nov 17", 32], ["Nov 18", 32], ["Nov 19", 53], ["Nov 20", 85], ["Nov 21", 116], ["Nov 22", 116], ["Nov 23", 173], ["Nov 24", 242], ["Nov 25", 285], ["Nov 26", 286], ["Nov 27", 330], ["Nov 28", 330], ["Nov 29", 330], ["Nov 30", 393], ["Dec 1", 431], ["Dec 2", 451]], "level": [["VP, Head of & C-level", 91], ["Director", 81], ["Senior manager & lead", 23], ["Manager", 95], ["Other", 17]], "via": [["LinkedIn", 236], ["Company career site", 136], ["Both", 58]], "industry": [["Software & AI", 85], ["Health & wellness", 60], ["Recruiting & staffing", 52], ["Consumer & food", 42], ["Marketing & agencies", 35], ["Finance & fintech", 15], ["Education & nonprofit", 15], ["Energy, climate & manufacturing", 10]], "outcome": [["Still waiting", 319], ["Opened, still in play", 68], ["Rejected", 43]], "gap": [["Same day", 2], ["1–2 days", 9], ["3–5 days", 22], ["6–10 days", 5], ["11+ days", 4]], "linkedin": [["Applied on LinkedIn", 294], ["Application opened", 61], ["Résumé downloaded", 15]], "outreach": [["Direct emails sent", 39], ["Delivered", 29], ["Got a reply", 5]]};
 const tip=document.getElementById('tip');
 function hover(el,txt){el.addEventListener('mousemove',e=>{tip.textContent=txt;tip.style.opacity=1;tip.style.left=(e.clientX+12)+'px';tip.style.top=(e.clientY-30)+'px'});el.addEventListener('mouseleave',()=>tip.style.opacity=0);el.tabIndex=0;el.setAttribute('aria-label',txt)}
 function hbars(id,rows,cls,pct){const box=document.getElementById(id),max=Math.max(...rows.map(r=>r[1]));
@@ -164,7 +168,7 @@ function hbars(id,rows,cls,pct){const box=document.getElementById(id),max=Math.m
   v.innerHTML=r[1]+(extra?' <small>'+extra+'</small>':'');tr.append(b,v);box.append(lab,tr);hover(tr,r[0]+': '+r[1]+extra)})}
 function table(id,rows){document.getElementById(id).innerHTML=rows.map(r=>'<tr><td>'+r[0]+'</td><td>'+r[1]+'</td></tr>').join('')}
 hbars('funnel',D.funnel,'',true);table('t-funnel',D.funnel);
-hbars('level',D.level,'alt');hbars('via',D.via,'ink');hbars('industry',D.industry);hbars('gap',D.gap,'alt');hbars('outreach',D.outreach,'ink',true);
+hbars('level',D.level,'alt');hbars('via',D.via,'ink');hbars('industry',D.industry);hbars('gap',D.gap,'alt');hbars('linkedin',D.linkedin,'alt',true);hbars('outreach',D.outreach,'ink',true);
 const dc=document.getElementById('daily'),dx=document.getElementById('dailyx'),mx=Math.max(...D.daily.map(r=>r[1]));
 D.daily.forEach((r,i)=>{const c=document.createElement('div');c.className='col'+(r[1]?'':' zero');const b=document.createElement('i');b.style.height=(r[1]/mx*100)+'%';c.append(b);
  if(r[1]===mx){const p=document.createElement('div');p.className='peak';p.style.left='50%';p.style.bottom=(r[1]/mx*100)+'%';p.style.top='auto';p.textContent=r[1]+' in one day';c.append(p)}
