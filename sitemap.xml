@@ -11,4 +11,9 @@
   <url><loc>https://linsmeetsworld.com/job-search/</loc></url>
   <url><loc>https://linsmeetsworld.com/job-search-stats/</loc></url>
   <url><loc>https://linsmeetsworld.com/unbound/</loc></url>
+  <url>
+    <loc>https://linsmeetsworld.com/weeds/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
 </urlset>
