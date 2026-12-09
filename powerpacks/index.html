@@ -1738,6 +1738,13 @@ body.deep:has(#who .op) .op-pw span.opg{font-size:inherit}
 body.deep:has(#who .ftabs) .pb-ic .gel{width:5.769cqw!important;height:4.808cqw!important}
 .cr-i .gel{width:1.7em;height:1.45em}
 body.deep:has(#who .op) .op-pw>span{display:grid!important;place-items:center}
+
+/* home fruit splash hero */
+.fsplash{display:flex;justify-content:center;margin:clamp(-10px,-1vw,0px) 0 clamp(4px,1vw,12px)}
+.fsplash img{width:min(460px,86%);height:auto;filter:drop-shadow(0 14px 26px rgba(200,0,90,.25));animation:fsIn .8s cubic-bezier(.2,1.4,.4,1) both,fsBob 6s ease-in-out .8s infinite alternate}
+@keyframes fsIn{from{opacity:0;transform:scale(.5) rotate(-8deg)}to{opacity:1;transform:none}}
+@keyframes fsBob{from{translate:0 0;rotate:-1.2deg;scale:1}to{translate:0 -8px;rotate:1.2deg;scale:1.025}}
+@media (prefers-reduced-motion:reduce){.fsplash img{animation:none}}
 </style>
 </main>
 
@@ -2393,6 +2400,7 @@ function nodScreen(){const j=nodIndex(),pi=POWS.findIndex(p=>p[4].includes(j)),[
 function speak(t){try{const s=window.speechSynthesis;if(!s)return;s.cancel();const u=new SpeechSynthesisUtterance(t);u.rate=.92;u.pitch=1.05;s.speak(u)}catch(e){}}
 function homeScreen(){return `<div class="home">
  <div class="hav-row ptabs">${MEM.map(([k])=>av(k,44)).join('')}</div>
+ <div class="fsplash" aria-hidden="true"><img src="img/fruit-splash.webp" alt=""></div>
  <h1 class="homeH">One <mark class="hm-pp">power pack</mark> a day gives your body everything it needs.</h1>
  <p class="homeL">Then the rest of the day is room to explore!</p>
  <button class="cta" data-step="intro" data-iq0="1">Let's go</button><button class="sublnk home-sk" data-step="who">Skip to family →</button>
