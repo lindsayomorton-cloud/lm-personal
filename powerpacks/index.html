@@ -1012,6 +1012,41 @@ body.bare #who .homeE{background:none!important;box-shadow:none!important;paddin
 }
 @media(max-width:560px){.wz{grid-template-columns:78px 1fr!important;gap:10px!important}}
 @media(max-width:560px){.wz-stat{gap:8px;padding:6px 8px}.wz-stat p{font-size:16px!important;white-space:nowrap}.wz-stat .dg100{width:52px;max-width:52px}}
+
+/* where v2 */
+.wz2{display:grid;grid-template-columns:1.1fr 1fr;gap:16px;align-items:center;margin-top:6px}
+.bzl{width:100%;height:auto;display:block}
+.bzl .bz-sil>*{fill:#e3f1ff;stroke:#b9d6f2;stroke-width:1.5}
+.bzl .bz-org>*{stroke:#b9d6f2;stroke-width:1.2}
+.wz2-r{display:grid;gap:14px}
+.zoom{display:grid;justify-items:center;gap:6px;text-align:center}
+.zoom-c{width:100%;max-width:220px;border-radius:50%;overflow:hidden;aspect-ratio:1;border:5px solid #fff;box-shadow:0 0 0 3px #0b2545,0 8px 18px rgba(11,37,69,.2);display:grid;place-items:center;background:#eaf6ff}
+.zoom-c .cf{width:150%;height:auto;margin:0}
+.zoom p{margin:0!important;font-size:clamp(15px,1.7vw,17px)!important;font-weight:800;color:#0b2545}
+.jars{display:grid;grid-template-columns:auto auto;justify-content:center;align-items:end;gap:6px 20px}
+.jar{display:grid;justify-items:center;gap:0;text-align:center}
+.jar svg{width:54px;height:auto}.jar.big svg{width:78px}
+.jar b{font-size:24px;font-weight:900;color:#0b2545;line-height:1.1}
+.jar span{font-size:13px;font-weight:700;color:#1d3a5c;max-width:110px;line-height:1.2}
+.jars-n{grid-column:1/-1;margin:0!important;text-align:center;font-size:13px!important;color:#4a6584}
+/* how v2 comic */
+.cmx{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.cmx li{position:relative;display:grid;gap:8px;justify-items:center;text-align:center}
+.cmx li:not(:last-child)::after{content:'';position:absolute;top:34%;right:-17px;width:11px;height:11px;border-top:3px solid #8fb8de;border-right:3px solid #8fb8de;transform:rotate(45deg)}
+.cmx .cf{width:100%;height:auto;display:block;border-radius:16px;border:3px solid #fff;box-shadow:0 4px 12px rgba(11,37,69,.14)}
+.cmx-n{position:absolute;top:-10px;left:-8px;z-index:1;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--pc);color:#fff;font-weight:900;font-size:15px;border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.cmx p{margin:0!important;font-size:clamp(16px,1.8vw,19px)!important;font-weight:800!important;line-height:1.3!important;color:#0b2545}
+.tryit{display:flex;gap:12px;align-items:center;margin-top:18px;padding:12px 16px;border-radius:18px;background:#fffbe0;border:2px dashed #ffd400}
+.tryit .pic{font-size:34px;flex:none}
+.tryit b{font-size:17px;color:#0b2545}.tryit p{margin:2px 0 0!important;font-size:clamp(16px,1.8vw,18px)!important;font-weight:700;color:#0b2545}
+@media(max-width:700px){
+ .wz2{grid-template-columns:1fr;gap:12px}
+ .wz2-r{grid-template-columns:1fr 1fr;align-items:center}
+ .zoom-c{max-width:150px}
+ .cmx{grid-template-columns:1fr;gap:26px}
+ .cmx li:not(:last-child)::after{top:auto;bottom:-20px;right:auto;left:50%;transform:translateX(-50%) rotate(135deg)}
+ .cmx .cf{max-width:320px}
+}
 </style>
 </main>
 
@@ -1470,6 +1505,102 @@ function whereViz(pi){const w=WHERE[pi],c0=PCOL[pi],k0=w.items[0][0],c=k0==='bon
  return `<div class="wz"><div class="wz-fig">${bodySvg(w.k,c0)}</div><div class="wz-side">${w.stat?`<div class="wz-stat">${dotGrid(w.stat[0],w.stat[1],c,w.stat[2])}<div><p class="rd"><b>${w.stat[0]} out of ${w.stat[1]}</b></p><small><i style="background:${w.stat[2]}"></i>${w.stat[1]-w.stat[0]} ${w.stat[3]}</small></div></div>`:''}
  ${w.items.map(([k,t,d])=>`<div class="wz-i"><span class="wz-dot" style="background:${k==='bone'?c0:LEG[k]}"></span><div><b class="rd">${t}</b><p class="rd">${d}</p></div></div>`).join('')}</div></div>`}
 function howViz(pi){const c=PCOL[pi];return `<ol class="hz">${HOW[pi].map(([ic,t],k)=>`<li><span class="hz-n">Step ${k+1}</span><span class="hz-ic" style="--pc:${c}">${svgI(ic)}</span><p class="rd">${t}</p></li>`).join('')}</ol>`}
+// ---------- kid illustrations (flat SVG) ----------
+const AS='#0b2545';
+const A={
+ bg:(c='#eaf6ff')=>`<rect x="2" y="2" width="156" height="106" rx="14" fill="${c}"/>`,
+ milk:(x,y)=>`<path d="M${x} ${y}l5 42h22l5-42z" fill="#fff" stroke="${AS}" stroke-width="2" stroke-linejoin="round"/><path d="M${x+2.4} ${y+12}l3.4 28.5h19.4l3.4-28.5z" fill="#f4f8ff"/><path d="M${x+3} ${y+12}h26" stroke="#c9dcf0" stroke-width="2"/>`,
+ brick:(x,y,w=11,h=7,f='#fff4d6')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="1.5" fill="${f}" stroke="${AS}" stroke-width="1.5"/>`,
+ bone:(x,y,w,h,f='#fff7e6')=>{const r=h*.3,sh=`<circle cx="${x+r}" cy="${y+r}" r="${r}"/><circle cx="${x+r}" cy="${y+h-r}" r="${r}"/><circle cx="${x+w-r}" cy="${y+r}" r="${r}"/><circle cx="${x+w-r}" cy="${y+h-r}" r="${r}"/><rect x="${x+r}" y="${y+h*.22}" width="${w-2*r}" height="${h*.56}"/>`;return `<g fill="${AS}" stroke="${AS}" stroke-width="4">${sh}</g><g fill="${f}">${sh}</g>`},
+ germ:(x,y,r=14)=>`<g><g stroke="#2f8f2f" stroke-width="2.5" stroke-linecap="round">${[0,45,90,135,180,225,270,315].map(a=>{const t=a*Math.PI/180;return `<path d="M${(x+Math.cos(t)*r).toFixed(1)} ${(y+Math.sin(t)*r).toFixed(1)}L${(x+Math.cos(t)*(r+6)).toFixed(1)} ${(y+Math.sin(t)*(r+6)).toFixed(1)}"/>`}).join('')}</g><circle cx="${x}" cy="${y}" r="${r}" fill="#8ee05a" stroke="${AS}" stroke-width="2"/><circle cx="${x-4}" cy="${y-2}" r="2" fill="${AS}"/><circle cx="${x+4}" cy="${y-2}" r="2" fill="${AS}"/><path d="M${x-7} ${y-7}l5 2M${x+7} ${y-7}l-5 2M${x-4} ${y+6}q4-3 8 0" stroke="${AS}" stroke-width="1.8" fill="none" stroke-linecap="round"/></g>`,
+ wbc:(x,y,r=15)=>`<g><circle cx="${x}" cy="${y}" r="${r}" fill="#fff" stroke="${AS}" stroke-width="2"/><circle cx="${x-5}" cy="${y-3}" r="2" fill="${AS}"/><circle cx="${x+5}" cy="${y-3}" r="2" fill="${AS}"/><path d="M${x-5} ${y+4}q5 5 10 0" stroke="${AS}" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M${x-6} ${y-9}l4 2M${x+6} ${y-9}l-4 2" stroke="${AS}" stroke-width="1.6" stroke-linecap="round"/></g>`,
+ orb:(x,y,t='C',f='#ff9f1c',r=8)=>`<g><circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="${AS}" stroke-width="1.6"/><text x="${x}" y="${y+r*.42}" font-size="${r*1.15}" font-weight="900" text-anchor="middle" fill="#fff" font-family="system-ui,sans-serif">${t}</text></g>`,
+ lungs:(x,y)=>`<g stroke="${AS}" stroke-width="2"><path d="M${x} ${y-14}v14" fill="none"/><path d="M${x-3} ${y}c-10-4-20 6-20 20 0 12 4 18 12 18 6 0 8-5 8-12z" fill="#ff9fc2"/><path d="M${x+3} ${y}c10-4 20 6 20 20 0 12-4 18-12 18-6 0-8-5-8-12z" fill="#ff9fc2"/></g>`,
+ truck:(x,y,load=true)=>`<g><ellipse cx="${x}" cy="${y}" rx="17" ry="10" fill="#e5484d" stroke="${AS}" stroke-width="2"/><ellipse cx="${x}" cy="${y}" rx="8" ry="4" fill="#c2303a"/><circle cx="${x-9}" cy="${y+11}" r="3.5" fill="${AS}"/><circle cx="${x+9}" cy="${y+11}" r="3.5" fill="${AS}"/>${load?`${A.orb(x-7,y-15,'O','#7fd6ff',6)}${A.orb(x+7,y-15,'O','#7fd6ff',6)}`:''}</g>`,
+ road:(y)=>`<path d="M0 ${y}C40 ${y-14} 80 ${y+14} 160 ${y-4}" stroke="#ffc9cd" stroke-width="26" fill="none" stroke-linecap="round"/><path d="M0 ${y}C40 ${y-14} 80 ${y+14} 160 ${y-4}" stroke="#fff" stroke-width="2" stroke-dasharray="6 6" fill="none"/>`,
+ kid:(x,y,c='#1e90ff')=>`<g stroke="${AS}" stroke-width="2.4" stroke-linecap="round" fill="none"><circle cx="${x}" cy="${y-24}" r="8" fill="#ffd9b8"/><path d="M${x} ${y-16}l-2 18M${x-1} ${y-10}l-10 6M${x-1} ${y-10}l11-3M${x-2} ${y+2}l-9 12M${x-2} ${y+2}l8 10l6-2" stroke="${c}" stroke-width="4"/></g>`,
+ zap:(x,y,s=1,f='#ffd400')=>`<path transform="translate(${x} ${y}) scale(${s})" d="M2 -14 L-8 2 H0 L-3 14 L8 -3 H0 Z" fill="${f}" stroke="${AS}" stroke-width="${1.8/s}" stroke-linejoin="round"/>`,
+ neuron:(x,y,c='#ff8cc6')=>`<g stroke="${AS}" stroke-width="2" stroke-linecap="round"><path d="M${x-12} ${y-6}l-12-10M${x-12} ${y+6}l-12 9M${x+2} ${y-13}l-2-12M${x+12} ${y}h26" fill="none"/><circle cx="${x}" cy="${y}" r="13" fill="${c}"/><path d="M${x-7} ${y-3}q3-5 7 0t7 0" stroke="#fff" fill="none" stroke-width="1.8"/></g>`,
+ eye:(x,y)=>`<g><circle cx="${x}" cy="${y}" r="24" fill="#fff" stroke="${AS}" stroke-width="2"/><path d="M${x-24} ${y}a24 24 0 0 1 0-0.1" /><ellipse cx="${x-18}" cy="${y}" rx="6" ry="12" fill="#1e90ff" stroke="${AS}" stroke-width="2"/><ellipse cx="${x-20}" cy="${y}" rx="3" ry="6" fill="${AS}"/><path d="M${x+14} ${y-19}a24 24 0 0 1 0 38" stroke="#00b8a9" stroke-width="5" fill="none"/></g>`,
+ sun:(x,y)=>`<g><circle cx="${x}" cy="${y}" r="10" fill="#ffd400" stroke="${AS}" stroke-width="2"/>${[0,45,90,135,180,225,270,315].map(a=>{const t=a*Math.PI/180;return `<path d="M${(x+Math.cos(t)*14).toFixed(1)} ${(y+Math.sin(t)*14).toFixed(1)}L${(x+Math.cos(t)*19).toFixed(1)} ${(y+Math.sin(t)*19).toFixed(1)}" stroke="#ffb800" stroke-width="2.5" stroke-linecap="round"/>`}).join('')}</g>`,
+ heart:(x,y,s=1,f='#e5484d')=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0 10C-14 1-18-6-14-11c3-4 9-4 14 2 5-6 11-6 14-2 4 5 0 12-14 21z" fill="${f}" stroke="${AS}" stroke-width="${2/s}" stroke-linejoin="round"/>`,
+ kdot:(x,y)=>A.orb(x,y,'K','#9b5cff',9),
+ arrow:(x1,y1,x2,y2,c=AS)=>`<g stroke="${c}" stroke-width="2.4" stroke-linecap="round" fill="none"><path d="M${x1} ${y1}L${x2} ${y2}"/><path d="M${x2} ${y2}l${(x1-x2)*.18-(y2-y1)*.12} ${(y1-y2)*.18+(x2-x1)*.12}M${x2} ${y2}l${(x1-x2)*.18+(y2-y1)*.12} ${(y1-y2)*.18-(x2-x1)*.12}"/></g>`,
+ broom:(x,y)=>`<g stroke="${AS}" stroke-width="2" stroke-linejoin="round"><path d="M${x+22} ${y-30}L${x+4} ${y-4}" stroke-width="3.5" stroke-linecap="round"/><path d="M${x-6} ${y-6}l16 6-6 14-18-6z" fill="#ffcf5c"/><path d="M${x-10} ${y+4}l-2 6M${x-4} ${y+6}l-2 6M${x+2} ${y+8}l-2 6" stroke-linecap="round"/></g>`,
+ sponge:(x,y)=>`<g><rect x="${x}" y="${y}" width="44" height="28" rx="6" fill="#ffd84d" stroke="${AS}" stroke-width="2"/>${[[8,8],[20,6],[32,10],[12,19],[26,18],[37,21]].map(([a,b])=>`<circle cx="${x+a}" cy="${y+b}" r="2.6" fill="#e8b400"/>`).join('')}</g>`,
+ drop:(x,y,s=1)=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0-9C3-4 6-1 6 3a6 6 0 0 1-12 0c0-4 3-7 6-12z" fill="#7fd6ff" stroke="${AS}" stroke-width="${1.6/s}"/>`,
+ bug:(x,y,f='#8ee05a')=>`<g><rect x="${x-10}" y="${y-6}" width="20" height="12" rx="6" fill="${f}" stroke="${AS}" stroke-width="1.8"/><circle cx="${x-3}" cy="${y-1}" r="1.4" fill="${AS}"/><circle cx="${x+3}" cy="${y-1}" r="1.4" fill="${AS}"/><path d="M${x-3} ${y+2}q3 2.5 6 0" stroke="${AS}" stroke-width="1.4" fill="none" stroke-linecap="round"/></g>`,
+ tube:(y)=>`<path d="M-4 ${y}C30 ${y-22} 50 ${y+22} 80 ${y}S130 ${y-22} 164 ${y}" stroke="#ffb3c6" stroke-width="30" fill="none" stroke-linecap="round"/><path d="M-4 ${y}C30 ${y-22} 50 ${y+22} 80 ${y}S130 ${y-22} 164 ${y}" stroke="#ff8fab" stroke-width="2" fill="none" stroke-dasharray="2 8"/>`,
+ food:(x,y,c='#c98b4a')=>`<circle cx="${x}" cy="${y}" r="5" fill="${c}" stroke="${AS}" stroke-width="1.5"/>`,
+ strand:(x,y)=>`<path d="M${x} ${y}q5-6 10 0t10 0" stroke="#4cb800" stroke-width="3" fill="none" stroke-linecap="round"/>`,
+ bubble:(x,y,t)=>`<g><rect x="${x}" y="${y}" width="${t.length*7+14}" height="22" rx="11" fill="#fff" stroke="${AS}" stroke-width="2"/><path d="M${x+10} ${y+22}l-4 7 10-7" fill="#fff" stroke="${AS}" stroke-width="2" stroke-linejoin="round"/><text x="${x+7}" y="${y+15.5}" font-size="12" font-weight="900" fill="${AS}" font-family="system-ui,sans-serif">${t}</text></g>`,
+ bulb:(x,y)=>`<g><circle cx="${x}" cy="${y}" r="9" fill="#fff27a" stroke="${AS}" stroke-width="2"/><rect x="${x-4}" y="${y+8}" width="8" height="6" rx="1.5" fill="#c9d7e6" stroke="${AS}" stroke-width="1.6"/><path d="M${x-15} ${y-10}l-4-3M${x+15} ${y-10}l4-3M${x} ${y-14}v-5" stroke="#ffb800" stroke-width="2" stroke-linecap="round"/></g>`,
+ scab:(x,y,closed)=>`<g><rect x="${x}" y="${y}" width="58" height="34" rx="10" fill="#ffd9b8" stroke="${AS}" stroke-width="2"/>${closed?`<path d="M${x+10} ${y+17}h38" stroke="#e5a07a" stroke-width="4" stroke-linecap="round"/>${[16,24,32,40].map(d=>`<path d="M${x+d} ${y+11}v12" stroke="#ff9f1c" stroke-width="2.5" stroke-linecap="round"/>`).join('')}`:`<path d="M${x+10} ${y+17}q9-7 19 0t19 0" stroke="#e5484d" stroke-width="3" fill="none" stroke-linecap="round"/>`}</g>`,
+ txt:(x,y,t,s=11,c=AS,a='middle')=>`<text x="${x}" y="${y}" font-size="${s}" font-weight="900" fill="${c}" text-anchor="${a}" font-family="system-ui,sans-serif">${t}</text>`
+};
+const sc=(x,y,s,inner)=>`<g transform="translate(${x} ${y}) scale(${s}) translate(${-x} ${-y})">${inner}</g>`;
+const frame=(inner,bg)=>`<svg viewBox="0 0 160 110" class="cf" aria-hidden="true">${A.bg(bg)}${inner}</svg>`;
+const bricksIn=(x,y,cols,rows,fillTo)=>{let o='';let n=0;for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){if(n++<fillTo)o+=A.brick(x+c*12+(r%2?6:0),y+r*8)}return o};
+// bone cross-section with collagen frame and bricks
+const boneLab=(n,total)=>`${A.bone(18,22,124,66)}<g>${(()=>{let o='';for(let k=0;k<5;k++)o+=`<path d="M${44+k*18} 38v34" stroke="#c9a46a" stroke-width="1.5" stroke-dasharray="3 3"/>`;return o})()}</g>${bricksIn(40,38,7,4,n)}`;
+const COMIC=[
+ // 0 Strong Bones (calcium)
+ {where:{label:[['bone','Your bones'],['teeth','Your teeth'],['blood','A little in your blood']],jars:[['In bones & teeth',99],['In your blood',1]],zoom:frame(boneLab(28,28),'#fff7e6'),zcap:'Inside a bone: calcium bricks!'},
+  how:[[frame(`${sc(30,62,1.45,A.milk(14,40))}${A.brick(64,34,15,10)}${A.brick(84,48,15,10)}${A.brick(66,62,15,10)}${A.arrow(88,84,112,84)}${A.bone(104,30,50,30)}`),'Milk brings calcium bricks.'],
+       [frame(boneLab(9,28)+A.brick(116,4,15,10)+A.arrow(124,16,110,34),'#fff7e6'),'Bricks stack on the bone\'s frame.'],
+       [frame(boneLab(28,28)+A.zap(146,18,.8),'#fff7e6'),'More bricks, stronger bones!']],
+  tryit:'Press on your arm. That hard part is calcium!'},
+ // 1 Germ Shield (vitamin C)
+ {where:{label:[['blood','Your blood carries it'],['wbc','Germ fighters store it']],zoom:frame(`${A.road(60)}${A.wbc(56,56)}${A.orb(78,44)}${A.wbc(112,62,12)}${A.orb(127,52,'C','#ff9f1c',6)}`,'#fff0f1'),zcap:'Germ fighters hold vitamin C.'},
+  how:[[frame(`<rect x="2" y="70" width="156" height="38" fill="#ffd9b8"/>${A.germ(80,40)}${A.arrow(80,62,80,80,'#2f8f2f')}`),'A germ sneaks in.'],
+       [frame(`${sc(42,58,1.4,A.wbc(42,58))}${A.orb(66,32,'C','#ff9f1c',10)}${A.arrow(68,62,92,62)}${sc(122,60,1.2,A.germ(122,60,12))}`),'Vitamin C powers up germ fighters.'],
+       [frame(`${A.scab(10,38,0)}${A.arrow(72,55,88,55)}${A.scab(92,38,1)}`),'It glues cuts closed.']],
+  tryit:'Find an old scab. Vitamin C helped heal it!'},
+ // 2 Energy (iron)
+ {where:{label:[['rbc','Red blood cells'],['liver','Your liver saves some']],jars:[['In red blood cells',7],['Saved in your liver',3]],zoom:frame(`${A.road(62)}${A.truck(48,62)}${A.truck(112,60)}`,'#fff0f1'),zcap:'Iron is the seat in each blood truck.'},
+  how:[[frame(`${A.lungs(48,34)}${A.orb(46,20,'O','#7fd6ff',6)}${A.arrow(76,60,100,60)}${A.truck(126,64)}`),'Lungs load oxygen on iron seats.'],
+       [frame(`${A.road(66)}${A.truck(80,62)}${A.arrow(110,40,140,40)}`,'#fff0f1'),'Blood trucks drive it everywhere.'],
+       [frame(`${sc(66,80,1.9,A.kid(66,80,'#ffb800'))}${A.zap(122,44,1.5)}${A.orb(30,30,'O','#7fd6ff',8)}`),'Muscles get energy to run!']],
+  tryit:'Run in place for 20 seconds. Your blood trucks speed up!'},
+ // 3 Brain Power (omega-3)
+ {where:{label:[['brain','Your brain'],['eyes','Your eyes']],zoom:frame(`${A.neuron(56,58)}${A.neuron(122,60,'#ffb3dc')}`,'#fff0fa'),zcap:'Brain cells have soft walls.'},
+  how:[[frame(`${sc(84,52,1.7,A.neuron(84,52))}${A.txt(80,102,'soft, bendy wall',11,'#c2006a')}`,'#fff0fa'),'Brain cells have soft walls.'],
+       [frame(`${sc(40,58,1.25,A.neuron(40,58))}${A.zap(92,58,1)}${sc(124,58,1.25,A.neuron(124,58,'#ffb3dc'))}`,'#fff0fa'),'Messages zip from cell to cell.'],
+       [frame(`${sc(62,84,1.9,A.kid(62,84,'#ff3fa4'))}${sc(110,30,1.6,A.bulb(110,30))}`),'Fast messages help you learn!']],
+  tryit:'Remember what you ate for breakfast? Brain messages did that!'},
+ // 4 Super Eyes (vitamin A)
+ {where:{label:[['liver','Your liver saves it'],['eyes','Your eyes use it']],jars:[['Saved in your liver',8],['In the rest of you',2]],zoom:frame(`${A.eye(86,56)}${A.orb(106,46,'A','#00b8a9',6)}${A.orb(108,66,'A','#00b8a9',6)}`,'#e8fbf8'),zcap:'Vitamin A sits at the back of your eye.'},
+  how:[[frame(`${A.sun(28,32)}${A.arrow(44,44,74,56,'#ffb800')}${A.eye(110,60)}`),'Light comes into your eye.'],
+       [frame(sc(78,56,1.6,`${A.eye(78,56)}${A.orb(98,46,'A','#00b8a9',6)}${A.orb(100,66,'A','#00b8a9',6)}<circle cx="88" cy="56" r="3" fill="#ffd400" stroke="${AS}"/>`),'#e8fbf8'),'Vitamin A catches the light.'],
+       [frame(`${A.eye(40,62)}${A.arrow(66,56,96,40)}${A.bubble(92,14,'I see!')}`),'Your brain says: I see!']],
+  tryit:'Turn off the lights and wait. Your eyes get better at seeing!'},
+ // 5 Heart & Muscles (potassium)
+ {where:{label:[['muscle','Inside your muscles'],['heart','Your heart']],jars:[['Inside your cells',98],['Outside your cells',2]],zoom:frame(`${A.heart(80,48,2.6,'#ff6b70')}${A.kdot(62,48)}${A.kdot(96,44)}${A.kdot(80,66)}`,'#fff0f1'),zcap:'Your heart is full of potassium.'},
+  how:[[frame(`${A.heart(80,50,2.6,'#ff6b70')}${A.kdot(44,40)}${A.arrow(52,44,64,48,'#9b5cff')}${A.kdot(118,62)}${A.arrow(98,56,110,60,'#9b5cff')}`,'#fff0f1'),'Potassium moves in and out.'],
+       [frame(`${A.heart(80,50,2.6,'#ff6b70')}${A.zap(80,48,1.2)}`,'#fff0f1'),'That makes a tiny spark.'],
+       [frame(`${A.heart(80,46,2,'#e5484d')}<path d="M10 92h40l8-14 10 26 10-20 6 8h66" stroke="#e5484d" stroke-width="3" fill="none" stroke-linejoin="round"/>`,'#fff0f1'),'Each spark squeezes: one beat!']],
+  tryit:'Put two fingers on your neck. Each bump is a spark!'},
+ // 6 Happy Tummy (fiber)
+ {where:{label:[['tummy','Through your tummy']],zoom:frame(`${A.tube(56)}${A.food(40,52)}${A.food(70,58,'#8bc34a')}${A.food(100,54)}${A.arrow(56,82,104,82)}`,'#f2fbe6'),zcap:'Fiber isn\'t stored. It travels all the way through!'},
+  how:[[frame(`${A.tube(58)}${A.food(96,58)}${A.food(110,52,'#8bc34a')}${A.broom(74,62)}`,'#f2fbe6'),'Fiber sweeps food along.'],
+       [frame(`${A.sponge(58,52)}${A.drop(56,30)}${A.drop(80,22)}${A.drop(104,32)}`),'It soaks up water.'],
+       [frame(`${sc(34,62,1.5,A.strand(34,62))}${sc(104,78,1.5,A.strand(104,78))}${sc(50,40,1.7,A.bug(50,40))}${sc(112,42,1.7,A.bug(112,42,'#b4ec7a'))}${sc(72,82,1.7,A.bug(72,82,'#d8ff3d'))}`,'#f2fbe6'),'It feeds your good gut bugs.']],
+  tryit:'Squeeze a wet sponge. Fiber holds water like that!'}];
+// labeled body (leader lines)
+const ANCH={bone:[98,100],teeth:[66,45],blood:[22,112],wbc:[98,92],rbc:[22,96],liver:[50,96],brain:[64,22],eyes:[69,34],muscle:[98,108],heart:[76,78],tummy:[66,112]};
+function bodyLabeled(keys,labels,c){const ys=labels.length===1?[110]:labels.length===2?[70,140]:[50,105,160];
+ const body=bodySvg(keys,c).replace('<svg class="bz" viewBox="0 0 120 230" aria-hidden="true">','').replace(/<\/svg>$/,'');
+ const lines=labels.map(([k,t],n)=>{const [ax,ay]=ANCH[k],ly=ys[n];return `<circle cx="${ax}" cy="${ay}" r="4" fill="#fff" stroke="${AS}" stroke-width="2"/><path d="M${ax} ${ay}C${ax+30} ${ay} 115 ${ly} 132 ${ly}" stroke="${AS}" stroke-width="1.8" fill="none"/><text x="138" y="${ly+5}" font-size="15" font-weight="900" fill="${AS}" font-family="system-ui,sans-serif">${t}</text>`}).join('');
+ return `<svg class="bzl" viewBox="0 0 310 230" aria-hidden="true">${body}${lines}</svg>`}
+function jarsHtml(j,c){if(!j)return '';const mx=Math.max(j[0][1],j[1][1]);
+ const jar=([t,n],k)=>{const big=k===0,lvl=big?92:Math.max(14,n/mx*92),marb=!big&&n<=3;
+  return `<div class="jar${big?' big':''}"><svg viewBox="0 0 70 100" aria-hidden="true"><path d="M12 8h46v6c6 4 8 9 8 16v58a8 8 0 0 1-8 8H12a8 8 0 0 1-8-8V30c0-7 2-12 8-16z" fill="#fff" stroke="${AS}" stroke-width="2.5"/>${marb?Array.from({length:n},(_,q)=>`<circle cx="${22+q*13}" cy="86" r="6" fill="${k?'#9fb3c8':c}" stroke="${AS}" stroke-width="1.5"/>`).join(''):`<clipPath id="jc${k}${n}"><path d="M8 30c0-6 2-10 6-13h42c4 3 6 7 6 13v58a6 6 0 0 1-6 6H14a6 6 0 0 1-6-6z"/></clipPath><rect x="0" y="${96-lvl}" width="70" height="${lvl}" fill="${k?'#9fb3c8':c}" clip-path="url(#jc${k}${n})"/><g clip-path="url(#jc${k}${n})" fill="rgba(255,255,255,.35)">${Array.from({length:24},(_,q)=>`<circle cx="${14+(q%4)*14+(Math.floor(q/4)%2)*7}" cy="${90-Math.floor(q/4)*13}" r="5"/>`).join('')}</g>`}</svg><b>${n}</b><span>${t}</span></div>`};
+ return `<div class="jars">${jar(j[0],0)}${jar(j[1],1)}<p class="jars-n">out of every ${j[0][1]+j[1][1]}</p></div>`}
+
+function whereViz2(pi){const w=COMIC[pi].where,c=PCOL[pi];
+ return `<div class="wz2"><div class="wz2-body">${bodyLabeled(WHERE[pi].k,w.label,c)}</div><div class="wz2-r"><div class="zoom"><div class="zoom-c">${w.zoom}</div><p class="rd">${w.zcap}</p></div>${jarsHtml(w.jars,c)}</div></div>`}
+function howViz2(pi){const c=PCOL[pi],cm=COMIC[pi];
+ return `<ol class="cmx">${cm.how.map(([svg,cap],k)=>`<li><span class="cmx-n" style="--pc:${c}">${k+1}</span>${svg}<p class="rd">${cap}</p></li>`).join('')}</ol><div class="tryit"><span class="pic" style="--pc:${c}">${svgI('smile')}</span><div><b>Try it!</b><p class="rd">${cm.tryit}</p></div></div>`}
 function introScreen(){const N=POWS.length+2,q=Math.max(0,Math.min(N-1,ui.iq||0));ui.qz=ui.qz||{};
  const nxt=q<N-1;const lbl=q===0?'See the powers':q===N-2?'Finish':'Next power';
  const nav=`<div class="iq-nav">${q?`<button class="back" data-iqs="${q-1}">← Back</button>`:`<button class="back" data-step="home">← Back</button>`}${nxt?`<button class="cta iq-next" data-iqs="${q+1}">${lbl}</button>`:`<button class="cta iq-next" data-step="who">Let's pick!</button>`}</div>`;
@@ -1480,8 +1611,8 @@ function introScreen(){const N=POWS.length+2,q=Math.max(0,Math.min(N-1,ui.iq||0)
  else if(q<N-1){const pi=q-1,[ic,tt,kd,,js]=POWS[pi],j=HERO[pi],bf=bestFor(j);addBadge(pi);
   body=`<div class="iq-ic">${ic}</div><h1 class="stepH rd">${tt}</h1><p class="in-lead rd">${kd}.</p>
   <div class="iq-card"><h3>Star helper</h3><p class="iq-hero rd">${KN[j].replace(/^./,c=>c.toUpperCase())}</p><p class="rd">${esc(WHY[j][0].replace(/^./,c=>c.toUpperCase()))}.</p><div class="iq-foods">${bf.map(i=>`<span>${thumb(i,'iq-fimg')}<b>${esc(kfn(i))}</b></span>`).join('')}</div>${needHtml(j)}</div>
-  <div class="iq-card iq-body"><h3>${svgI('pin')} Where it lives in your body</h3>${whereViz(pi)}</div>
-  <div class="iq-card iq-body"><h3>${svgI('cog')} How it works</h3>${howViz(pi)}</div></div>`}
+  <div class="iq-card iq-body"><h3>${svgI('pin')} Where it lives in your body</h3>${whereViz2(pi)}</div>
+  <div class="iq-card iq-body"><h3>${svgI('cog')} How it works</h3>${howViz2(pi)}</div></div>`}
  else{const b=new Set(badges());body=`<p class="homeE">You did it!</p><h1 class="stepH rd">You met all 7 powers!</h1><div class="bdg">${POWS.map((p,k)=>`<span class="${b.has(k)?'got':''}"><em>${p[0]}</em><small>${PSHORT[k]}</small></span>`).join('')}</div><p class="in-lead rd">Now let's build your power pack!</p><div class="iq-steps"><div><span>1</span><b class="rd">Say which foods you like</b></div><div><span>2</span><b class="rd">Pick a pack made from them</b></div><div><span>3</span><b class="rd">The rest of the day is room to explore</b></div></div>`}
  return top+`<div class="iq" data-sayroot="1">${body}</div>`+nav}
 function nodIndex(){return Math.floor(Date.now()/864e5)%25}
