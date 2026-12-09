@@ -1504,6 +1504,21 @@ body.bare>.namebar,.namebar{position:fixed!important;top:0;left:0;right:0;z-inde
 body{padding-top:clamp(46px,6.2vw,68px)}
 body.bare #who .ptabs{display:none!important}
 body.bare.hometabs #who{margin-top:revert!important}
+
+/* namebar = browser-style tabs: star home tab + one tab per person */
+.namebar{pointer-events:auto!important;align-items:flex-start}
+.nb-tab{cursor:pointer;font:inherit;transition:transform .15s,height .15s,filter .15s}
+.nb-tab:hover{filter:brightness(1.06)}
+.nb-home{flex:0 0 auto!important;width:clamp(46px,6vw,72px);--c:#e9f6ff;background:linear-gradient(180deg,#fff,#dff1ff)!important;padding:4px!important}
+.nb-home svg{width:78%;height:78%}
+.nb-wrap{flex:1 1 0;min-width:0;position:relative;display:flex}
+.nb-wrap .nb-tab{flex:1;width:100%}
+.namebar .nb-tab:not(.on){opacity:.92}
+.nb-wrap:not(.on) .nb-tab,.nb-home:not(.on){height:clamp(32px,4.4vw,48px)!important;box-shadow:0 4px 10px rgba(11,37,69,.14)!important}
+.nb-wrap.on .nb-tab,.nb-home.on{height:clamp(44px,6vw,66px)!important;opacity:1;box-shadow:0 10px 22px rgba(11,37,69,.28),0 0 0 3px #fff!important}
+.nb-wrap.on .nb-tab{padding-right:clamp(30px,3.6vw,44px)!important}
+.nb-x{position:absolute;right:clamp(4px,.8vw,10px);top:50%;transform:translateY(-50%);width:clamp(24px,2.8vw,34px);height:clamp(24px,2.8vw,34px);border-radius:50%;border:2px solid #fff;background:rgba(11,37,69,.78);color:#fff;font-size:clamp(16px,2vw,22px);line-height:1;font-weight:800;cursor:pointer;display:grid;place-items:center;padding:0}
+.nb-x:hover{background:#0b2545}
 </style>
 </main>
 
@@ -2192,7 +2207,7 @@ function needsScreen(){const m=fam[cur],n=esc(m.name),b=baseline(m),d=DRI[group(
  <div class="ntiles">${KID?`${tile(NI.energy,'Energy','All day','','to run, jump and play')}${tile(NI.bone,'Strong bones',halfs(ca/276),'cups of milk','or other calcium foods')}${tile(NI.muscle,'Muscles',Math.round(pr/6.3),'eggs','or other protein foods')}`:`${tile(NI.energy,'Energy',b.toLocaleString(),'calories','for full power')}${tile(NI.bone,'Strong bones',ca.toLocaleString(),'mg calcium',`like ${halfs(ca/276)} cups of milk`)}${tile(NI.muscle,'Muscles',pr,'grams protein',`like ${Math.round(pr/6.3)} eggs`)}`}</div>
  ${KID?'':`<details class="need-all"><summary>All 25 vitamins and minerals</summary><table><tbody>${d.map((v,j)=>`<tr><td>${KN[j].charAt(0).toUpperCase()+KN[j].slice(1)}</td><td class="r">${f(j)}</td></tr>`).join('')}</tbody></table></details>`}
  <button class="btn pri qnext" style="margin-top:22px" data-step="${m.packs.every(Boolean)?'review':'next'}">${m.packs.every(Boolean)?'Back to plan':(KID?'Pick your pack →':'Pick a pack →')}</button>`}
-function renderWho(){const m=fam[cur];let s=ui.step;
+function renderWho(){{const a=[ui.step,cur,MEM,AV];setTimeout(()=>navTabs(...a))}const m=fam[cur];let s=ui.step;
  if(s!=='home'&&s!=='intro'&&s!=='nod'&&s!=='clues'&&s!=='who'&&s!=='stats'&&!hasStats(m))s=ui.step='stats';
  if(((s==='review')&&!m.packs.every(Boolean))||(s==='day'&&!m.packs[ui.slot]))s=ui.step=m.packs[0]?'pickB':'pickA';
  if(s==='pickA'&&m.packs[0]&&!ui.repick)s=ui.step=m.packs[1]?'review':'pickB';
@@ -2328,6 +2343,10 @@ new MutationObserver(()=>{const g=document.querySelector('.asmg:not([data-done])
 (function(){if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;const L=document.createElement('div');L.className='bubbles';L.setAttribute('aria-hidden','true');
  for(let k=0;k<18;k++){const b=document.createElement('i');const s=10+Math.random()*46;b.style.cssText=`left:${Math.random()*100}%;width:${s}px;height:${s}px;animation-duration:${9+Math.random()*12}s;animation-delay:${-Math.random()*20}s;--sway:${(Math.random()*60-30).toFixed(0)}px`;L.appendChild(b)}
  document.body.appendChild(L)})();
+const NB_STAR=`<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 34c-4-1-6 2-5 4M56 34c4-1 6 2 5 4" stroke="#0b2545" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M32 4l8.2 16.6 18.3 2.7-13.2 12.9 3.1 18.2L32 45.8l-16.4 8.6 3.1-18.2L5.5 23.3l18.3-2.7z" fill="#ffd400" stroke="#0b2545" stroke-width="3" stroke-linejoin="round"/><circle cx="26.5" cy="29" r="2.6" fill="#0b2545"/><circle cx="37.5" cy="29" r="2.6" fill="#0b2545"/><path d="M26 35.5q6 5.5 12 0" stroke="#0b2545" stroke-width="2.8" fill="none" stroke-linecap="round"/><circle cx="22.5" cy="34" r="2.4" fill="#ff8fb8"/><circle cx="41.5" cy="34" r="2.4" fill="#ff8fb8"/></svg>`;
+function navTabs(step,cur,MEM,AV){const n=document.querySelector('.namebar');if(!n)return;const home=['home','intro','nod','clues'].includes(step);
+ n.innerHTML=`<button class="nb-tab nb-home${home?' on':''}" data-step="home" aria-label="Home" title="Home">${NB_STAR}</button>`+MEM.map(([k,nm])=>{const on=!home&&cur===k;return `<span class="nb-wrap${on?' on':''}" style="--c:${(AV[k]||['#777'])[0]}"><button class="nb-tab" data-mem="${k}" aria-label="${nm}'s power packs" title="${nm}'s power packs"><img src="img/plate-${k}.png" alt=""></button>${on?`<button class="nb-x" data-step="home" aria-label="Close ${nm}'s page" title="Back to home">×</button>`:''}</span>`}).join('')}
+document.addEventListener('click',e=>{if(e.target.closest('.namebar button')&&location.hash&&location.hash!=='#plan'){history.replaceState(null,'','#plan');window.dispatchEvent(new HashChangeEvent('hashchange'))}},true);
 </script>
 </body>
 </html>
