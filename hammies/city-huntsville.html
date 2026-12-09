@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<!-- Google Analytics + LinkedIn Insight Tag + site events -->
+<script>(function(){if(window.__lmGA)return;window.__lmGA=1;try{if(window.top!==window.self)return;}catch(e){return;}
+var GA='G-KCB2MVHZG7',LI='10202354',CONTACT=32513954,RESUME=32513962;
+var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+GA;document.head.appendChild(s);
+window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments);};gtag('js',new Date());var LOC=location.href,REF=document.referrer;gtag('config',GA,{send_page_view:false,page_location:LOC,page_referrer:REF});function pv(){var pt=(document.title||'').trim();if(!pt||/^(Bundled Page|Untitled)$/i.test(pt)){var p=location.pathname.replace(/\/index(\.html)?$|\.html$/,'').replace(/\/$/,'')||'/';pt=p==='/'?'Home':p.split('/').filter(Boolean).map(function(x){return x.replace(/[-_]+/g,' ').replace(/\b\w/g,function(c){return c.toUpperCase();});}).join(' | ');}gtag('event','page_view',{page_title:pt,page_location:LOC,page_referrer:REF});}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',pv);else pv();
+window._linkedin_partner_id=LI;window._linkedin_data_partner_ids=window._linkedin_data_partner_ids||[];window._linkedin_data_partner_ids.push(LI);
+if(!window.lintrk){window.lintrk=function(a,b){window.lintrk.q.push([a,b])};window.lintrk.q=[];}
+var l=document.createElement('script');l.async=true;l.src='https://snap.licdn.com/li.lms-analytics/insight.min.js';document.head.appendChild(l);
+var sent={};function once(k){if(sent[k])return false;sent[k]=1;return true;}
+function ev(name,p){try{gtag('event',name,p||{});}catch(e){}}
+function li(id){try{window.lintrk('track',{conversion_id:id});}catch(e){}}
+function slug(x){return String(x||'').toLowerCase().replace(/&/g,' and ').replace(/['’]/g,'').replace(/[^a-z0-9]+/g,'_').replace(/^_+|_+$/g,'');}
+function named(pre,label,p){var n=(pre+'_'+slug(label)).slice(0,40).replace(/_+$/,'');ev(n,p);}
+window.lmTrack=ev;window.lmNamed=named;
+function contact(method){ev('contact',{method:method});ev('contact_'+method,{});if(method==='form')ev('generate_lead',{method:'form'});if(once('c'))li(CONTACT);}
+function resume(action){ev('resume_'+action,{});if(once('r'))li(RESUME);}
+if(/\/resume(\.html)?\/?$/.test(location.pathname))resume('view');
+document.addEventListener('click',function(e){var t=e.target;if(!t||!t.closest)return;
+ var a=t.closest('a[href]'),h=a?a.getAttribute('href')||'':'';
+ if(/^mailto:/i.test(h))return contact('email');
+ if(/linkedin\.com\/in\//i.test(h))return contact('linkedin');
+ if(/(^|\/)resume(\.html)?($|[?#])/i.test(h))return resume('view');
+ if(t.closest('#dlResume'))return resume('download');
+ var d=t.closest('[data-room]');if(d){var k=d.getAttribute('data-room'),DN={about:'study',career:'workshop',personal:'playroom'};ev('door_open',{door:k});named('door',DN[k]||k,{door:k});}
+},true);
+document.addEventListener('submit',function(e){var f=e.target;if(!f||f.id!=='ideaFormEl')return;
+ var ok=f.name&&f.email&&f.msg&&f.name.value.trim()&&/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email.value.trim())&&f.msg.value.trim();if(ok)contact('form');},true);
+function watchProj(){var p=document.getElementById('proj'),tt=document.getElementById('projTitle');if(!p||!tt)return;var last='';function chk(){var n=tt.textContent.trim();if(!p.hidden&&n){if(n!==last){last=n;ev('project_open',{project:n});named('project',n,{project:n});}}else if(p.hidden)last='';}var mo=new MutationObserver(chk);mo.observe(p,{attributes:true,attributeFilter:['hidden']});mo.observe(tt,{childList:true,characterData:true,subtree:true});}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',watchProj);else watchProj();
+})();</script>
+<noscript><img height="1" width="1" style="display:none;" alt="" src="https://px.ads.linkedin.com/collect/?pid=10202354&fmt=gif" /></noscript>
+
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kids Bike Races in Huntsville — Little Hammies</title><meta name="description" content="Kids bike races and programs from Little Hammies in Huntsville.">
+<link rel="canonical" href="https://linsmeetsworld.com/hammies/city-huntsville.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#193029">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Little Hammies · a website concept by Lindsay Morton">
+<meta property="og:title" content="Kids Bike Races in Huntsville — Little Hammies · Website Concept">
+<meta property="og:description" content="Kids bike races and programs from Little Hammies in Huntsville.">
+<meta property="og:url" content="https://linsmeetsworld.com/hammies/city-huntsville.html">
+<meta property="og:image" content="https://linsmeetsworld.com/hammies/assets/og-image.jpg">
+<meta property="og:image:secure_url" content="https://linsmeetsworld.com/hammies/assets/og-image.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Little Hammies: Less screens. More kids on bikes. A cartoon hamster in a red helmet rides a blue bike over a crayon meadow.">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Kids Bike Races in Huntsville — Little Hammies · Website Concept">
+<meta name="twitter:description" content="Kids bike races and programs from Little Hammies in Huntsville.">
+<meta name="twitter:image" content="https://linsmeetsworld.com/hammies/assets/og-image.jpg">
+<meta name="twitter:image:alt" content="Little Hammies: Less screens. More kids on bikes.">
+<link rel="apple-touch-icon" href="assets/hammy-riding-bike.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Kids Bike Races in Huntsville — Little Hammies", "description": "Kids bike races and programs from Little Hammies in Huntsville.", "url": "https://linsmeetsworld.com/hammies/city-huntsville.html", "image": "https://linsmeetsworld.com/hammies/assets/og-image.jpg", "inLanguage": "en-US", "isPartOf": {"@type": "WebSite", "name": "Lins Meets World", "url": "https://linsmeetsworld.com/"}, "creator": {"@type": "Person", "name": "Lindsay Morton", "url": "https://linsmeetsworld.com/"}, "about": {"@type": "SportsOrganization", "name": "Little Hammies", "sport": "Cycling", "url": "https://littlehammies.com/", "description": "Kids bike races, camps, learn-to-ride lessons and adventure races.", "areaServed": ["Birmingham, AL", "Huntsville, AL", "Chattanooga, TN", "Atlanta, GA"]}, "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Little Hammies", "item": "https://linsmeetsworld.com/hammies/"}, {"@type": "ListItem", "position": 2, "name": "Kids Bike Races in Huntsville", "item": "https://linsmeetsworld.com/hammies/city-huntsville.html"}]}}</script>
+<link rel="icon" href="assets/hammy-riding-bike.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Caveat+Brush&family=Figtree:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="pages.css">
+<link rel="stylesheet" href="uplevel.css">
+</head>
+<body style="--c:#ef6745;--ct:#fff;--tint:#ffe4d6;--cd:#a8401f">
+<div class="announcement ann2" role="region" aria-label="Where Little Hammies rides"><span class="ann-lead">Now riding in</span><div class="ann-list"><button type="button" class="ann-city" data-city="Birmingham"><span class="ann-cn">Birmingham</span><span class="ann-cd" data-city-date="Birmingham"></span></button><button type="button" class="ann-city" data-city="Huntsville"><span class="ann-cn">Huntsville</span><span class="ann-cd" data-city-date="Huntsville"></span></button><button type="button" class="ann-city" data-city="Chattanooga"><span class="ann-cn">Chattanooga</span><span class="ann-cd" data-city-date="Chattanooga"></span></button><button type="button" class="ann-city" data-city="Atlanta"><span class="ann-cn">Atlanta</span><span class="ann-cd" data-city-date="Atlanta"></span></button></div><a class="ann-link" href="races.html#events">All races ↗</a></div>
+<header class="site"><a class="logo" href="index.html" aria-label="Little Hammies home"><img src="https://images.squarespace-cdn.com/content/v1/6059accdba64b440f3a7dd29/3578357a-de04-4092-9232-4ea936ad8789/littlehammieslogo.png?format=750w" alt="Little Hammies"></a>
+<nav class="main" aria-label="Main"><a href="races.html">Races</a><a href="camps.html">Bike camps</a><a href="learn-to-ride.html">Learn to ride</a><a href="adventure.html">Adventure</a><a href="birthday-parties.html">Birthday parties</a><a class="nav-cta" href="https://littlehammies.com/store" target="_blank" rel="noopener">Find an event ↗</a><a class="nav-cart" href="https://littlehammies.com/cart" target="_blank" rel="noopener" aria-label="Cart" title="Cart"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg></a></nav></header>
+<main>
+<section class="hero hero-focus" style="--hero-img:url('https://img1.wsimg.com/isteam/ip/5a70d297-0bfc-4ac0-9909-8818ebb2064d/0Z1A8221.JPG/:/rs=w:2000')"><div class="hero-inner"><div>
+<div class="eyebrow">Little Hammies · Huntsville, AL</div><h1><span><span class="h1l">Race the</span><span class="h1l">Rocket City.</span></span></h1><p class="lede">Racing on the mountain at Monte Sano State Park.<br>We team up with HAMR for their Fall Fest.</p>
+<div class="actions"><a class="btn" href="#next">Next race in Huntsville</a><a class="btn alt" href="#where">Where we ride</a></div></div></div></section>
+<section class="section" id="next"><div class="wrap"><div class="eyebrow">Next race in Huntsville</div><div class="cnext" data-city="Huntsville"><div class="cnext-info"><h2 class="cnext-name">—</h2><dl class="sess-meta"><div><dt>Date</dt><dd data-f="date"></dd></div><div><dt>Time</dt><dd data-f="time"></dd></div><div><dt>Where</dt><dd data-f="place"></dd></div></dl><a class="btn" href="https://littlehammies.com/store" target="_blank" rel="noopener">Sign up ↗</a></div><div class="nr-count cnext-count"><div><b data-cd="d">0</b><span>Days</span></div><div><b data-cd="h">00</b><span>Hrs</span></div><div><b data-cd="m">00</b><span>Min</span></div><div><b data-cd="s">00</b><span>Sec</span></div></div></div></div></section>
+<section class="section" id="where"><div class="wrap"><div class="eyebrow">Where we ride</div><h2>Our Huntsville spots.</h2><div class="vmap"><ol class="vlist"><li><button type="button" class="vrow" data-q="Monte%20Sano%20State%20Park%2C%20Bikers%20parking%20lot%2C%20Huntsville%2C%20AL" aria-pressed="true"><span class="vpin"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span><span class="vtext"><b>Monte Sano State Park</b><span class="vaddr">Bikers parking lot, Huntsville, AL</span><span class="vtags"><span style="--tc:#d93a2b">Races</span></span></span></button><a class="vdir" href="https://www.google.com/maps/search/?api=1&query=Monte%20Sano%20State%20Park%2C%20Bikers%20parking%20lot%2C%20Huntsville%2C%20AL" target="_blank" rel="noopener">Directions ↗</a></li></ol><div class="vframe"><iframe title="Map of Monte Sano State Park" loading="lazy" src="https://maps.google.com/maps?q=Monte%20Sano%20State%20Park%2C%20Bikers%20parking%20lot%2C%20Huntsville%2C%20AL&z=12&output=embed" referrerpolicy="no-referrer-when-downgrade"></iframe></div></div></div></div></section>
+<section class="section" id="programs"><div class="wrap"><div class="eyebrow">In Huntsville</div><h2>What you can do here.</h2><div class="cprogs"><a class="cprog" href="races.html" style="--pc:#d93a2b"><span class="cprog-k">Races</span><b>Small riders. Big finish lines.</b><span class="cprog-go">Explore ↗</span></a><a class="cprog" href="birthday-parties.html" style="--pc:#ef6745"><span class="cprog-k">Birthday parties</span><b>We bring the party.</b><span class="cprog-go">Explore ↗</span></a></div></div></section>
+</main>
+<footer class="finish"><div class="wrap"><div class="finale"><span class="finale-hand">ready, set…</span><h2>See you in<br>Huntsville.</h2><div class="finale-cta"><a class="btn" href="https://littlehammies.com/store" target="_blank" rel="noopener">Sign up for a race ↗</a><a class="btn alt" href="races.html">How races work ↗</a></div></div>
+<div class="finish-grid">
+<div class="finish-card"><h3>Upcoming events</h3><p>Races, camps and clubs for the season ahead.</p><a class="btn" href="https://littlehammies.com/store" target="_blank" rel="noopener">See the event list ↗</a></div>
+<form class="finish-card" onsubmit="event.preventDefault();this.querySelector('button').textContent='You’re on the list!'"><h3>Stay in the loop</h3><p>Race dates, camp openings and new Hammy stories.</p><div class="signup"><input type="email" required placeholder="Your email" aria-label="Email address"><button type="submit">Sign up</button></div></form>
+<div class="finish-card"><h3>Where we ride</h3><p class="fc-cities"><a href="city-birmingham.html">Birmingham, AL</a><br><a href="city-huntsville.html">Huntsville, AL</a><br><a href="city-chattanooga.html">Chattanooga, TN</a><br><a href="city-atlanta.html">Atlanta, GA</a></p><div class="socials"><a href="https://www.facebook.com/103591521032422" target="_blank" rel="noopener">Facebook</a><a href="https://www.instagram.com/little_hammies_races/" target="_blank" rel="noopener">Instagram</a><a href="https://www.youtube.com/channel/UCbrc63ZnrYoTReDQSieQILA" target="_blank" rel="noopener">YouTube</a></div></div>
+</div>
+<div class="sponsors" aria-labelledby="spT"><div class="sp-head"><h3 id="spT">Thanks to our sponsors</h3><a class="sp-become" href="https://littlehammies.com/contact" target="_blank" rel="noopener">Become a sponsor ↗</a></div><div class="sp-row"><a class="sp" href="https://www.cahabacycles.com" target="_blank" rel="noopener"><img src="https://bumpofficial.wordpress.com/wp-content/uploads/2020/04/cahabacycles-1.png?w=390" alt="Cahaba Cycles logo" loading="lazy"><span class="sp-txt"><b>Cahaba Cycles</b><span>Bike partner</span></span></a><a class="sp" href="https://www.thomaswaters.com" target="_blank" rel="noopener"><img src="https://bhambikeclub.org/wp-content/uploads/2022/05/Thomas-Water-Logo-1.jpg" alt="Thomas Waters logo" loading="lazy"><span class="sp-txt"><b>Thomas Waters</b><span>State Farm</span></span></a><span class="sp"><img src="https://chambermaster.blob.core.windows.net/images/members/2112/36525/MemLogo_TherapySouth%20icon%20ks.jpg" alt="Therapy South logo" loading="lazy"><span class="sp-txt"><b>Therapy South</b><span>Community partner</span></span></span></div><a class="sp-bring" href="bring-hammies.html"><span class="sp-bring-k">Partner program</span><b>Bring Hammies to your neck of the woods.</b><span class="sp-bring-go">Start a program →</span></a></div>
+<div class="legal"><span>© 2026 Little Hammies, a trade name of Klein Designs LLC.</span><nav aria-label="Footer"><a href="races.html">Races</a><a href="camps.html">Bike camps</a><a href="learn-to-ride.html">Learn to ride</a><a href="adventure.html">Adventure</a><a href="birthday-parties.html">Birthday parties</a><a href="bike-club.html">After school Bike Club</a><a href="bring-hammies.html">Bring Hammies to your town</a><a href="https://littlehammies.com/liability-waiver" target="_blank" rel="noopener">Liability waiver</a><a href="https://littlehammies.com/contact" target="_blank" rel="noopener">Contact</a></nav></div>
+</div><div class="ground" aria-hidden="true"></div><img class="hammy" src="assets/hammy-riding-bike.png" alt=""></footer>
+<script src="uplevel.js"></script>
+<p style="margin:0;padding:14px 20px;text-align:center;font:600 13px/1.4 Figtree,Arial,sans-serif;background:#193029;color:#fffdf1;opacity:.85">Website redesign concept by <a href="https://linsmeetsworld.com/" style="color:#edff00">Lindsay Morton</a>. The official Little Hammies site is <a href="https://littlehammies.com/" style="color:#edff00">littlehammies.com</a>.</p>
+</body></html>

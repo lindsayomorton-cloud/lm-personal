@@ -6,6 +6,7 @@ This is Lindsay Morton's personal site: a playful, interactive portfolio. Step t
 
 ## Pages
 - [Home](https://linsmeetsworld.com/)
+- [Little Hammies website concept](https://linsmeetsworld.com/hammies/): a redesign concept for Little Hammies, a kids bike program (races, camps, learn-to-ride, adventure races) in Birmingham, Huntsville, Chattanooga and Atlanta. Official site: https://littlehammies.com/
 
 ## Contact
 - LinkedIn: https://www.linkedin.com/in/lindsayoneal
