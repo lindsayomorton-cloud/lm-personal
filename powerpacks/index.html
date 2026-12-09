@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Morton Power Packs</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, calm, kitchen-table
+   IDEA a family's fridge-door plan: one card per person, one clear number, everything else tucked away
+   PICTURE the person's day: a big "calories left" figure beside a short food list
+   COLOUR white ground, warm ink, one accent (sweet-potato orange), one warning (brick)
+   TYPE Figtree 800 + Figtree
+   LAYOUT top tabs; Plan = people row, setup line, two day cards side by side (stacked on phone) */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15120f);--ink:light-dark(#1f1b16,#f2ece3);--mute:light-dark(#6f675d,#a89e90);--line:light-dark(#ece6dd,#2d2721);--soft:light-dark(#faf6f0,#1d1915);--acc:light-dark(#d9661a,#f0914b);--accs:light-dark(#fdeee2,#33210f);--warn:light-dark(#b42318,#f47a6e);--ok:light-dark(#2f7a3b,#7cc48a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1280px;margin:0 auto;padding:0 max(4vw,16px)}
+h1,h2,h3{margin:0;line-height:1.08;letter-spacing:-.02em;text-wrap:balance}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.mute{color:var(--mute)}
+.nw{white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:10px;flex-wrap:wrap}
+.brand{font-weight:800;font-size:20px;letter-spacing:-.01em}
+.nav{display:flex;gap:4px;overflow-x:auto}
+.nav a{padding:10px 14px;border-radius:999px;text-decoration:none;color:var(--mute);font-weight:700;white-space:nowrap}
+.nav a[aria-current=page]{background:var(--ink);color:var(--bg)}
+.bare .top{display:none}
+.view{display:none;padding-block:clamp(20px,4vw,40px)}
+.view.on{display:block}
+</style>
+<header class="top" id="topbar"><div class="wrap">
+  <div class="brand">Morton Power Packs</div>
+  <nav class="nav" aria-label="Sections">
+    <a href="#plan" data-v="plan">Plan</a><a href="#shop" data-v="shop">Shop</a><a href="#learn" data-v="learn">Learn</a><a href="#packs" data-v="packs">All packs</a>
+  </nav>
+</div></header>
+
+<style>
+.people{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+.person{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:120px;padding:10px 16px;border-radius:16px;border:1.5px solid var(--line);background:var(--bg);text-align:left}
+.person b{font-size:18px}
+.person span{font-size:13px;color:var(--mute)}
+.person[aria-pressed=true]{border-color:var(--ink);background:var(--soft)}
+.person .st-locked{color:var(--ok);font-weight:700}
+.setup{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-bottom:18px;font-size:15px}
+.setup b{font-size:17px}
+.lnk{border:0;background:none;padding:6px 2px;color:var(--acc);font-weight:700;text-decoration:underline;text-underline-offset:3px;min-height:36px}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;padding:18px;border-radius:18px;background:var(--soft);margin-bottom:18px}
+.form h3{grid-column:1/-1;font-size:20px}
+.form p{grid-column:1/-1;margin:-6px 0 0;font-size:14px;color:var(--mute)}
+.form label{display:grid;gap:4px;font-size:13px;font-weight:600;color:var(--mute)}
+.form input,.form select,.sel{min-height:46px;font-size:16px;border:1.5px solid var(--line);border-radius:12px;padding:0 12px;background:var(--bg);width:100%}
+.form .go{grid-column:1/-1;justify-self:start}
+.btn{min-height:46px;padding:0 20px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);font-weight:700}
+.btn.pri{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.btn.acc{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn:disabled{opacity:.4;cursor:default}
+</style>
+<main>
+<section class="view wrap" id="v-plan" aria-label="Plan">
+  <div id="who"></div>
+</section>
+
+<style>
+.days{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:760px){.days{grid-template-columns:minmax(0,1fr)}}
+.day{border:1.5px solid var(--line);border-radius:20px;padding:18px;display:grid;gap:14px;align-content:start}
+.day h2{font-size:15px;font-weight:800;color:var(--mute);letter-spacing:0}
+.big{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.big b{font-size:clamp(40px,6vw,56px);font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.big span{color:var(--mute);font-size:15px}
+.big.neg b{color:var(--warn)}
+.foods{margin:0;padding:0;list-style:none;display:grid;gap:2px}
+.foods li{padding:6px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;align-items:center}
+.foods li:last-child{border-bottom:0}
+.foods .k{color:var(--mute);font-size:13px;white-space:nowrap}
+.status{font-size:15px;font-weight:700}
+.status.ok{color:var(--ok)}
+.status.warn{color:var(--warn)}
+.status details{font-weight:400}
+.status summary{cursor:pointer}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.picks{display:grid;gap:10px}
+.pick{display:grid;gap:4px;text-align:left;padding:14px;border-radius:16px;border:1.5px solid var(--line);background:var(--bg)}
+.pick:hover{border-color:var(--acc)}
+.pick b{font-size:16px}
+.pick .fl{font-size:14px;color:var(--mute);line-height:1.4}
+.pick .meta{font-size:13px;font-weight:700}
+.pick .meta .left{color:var(--acc)}
+.ed li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px}
+.q{display:flex;gap:4px}
+.q button{width:36px;height:36px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);font-weight:800}
+.q button:disabled{opacity:.3}
+.swb{min-height:36px;padding:0 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);font-weight:700;font-size:14px}
+.swb[aria-expanded=true]{border-color:var(--acc);color:var(--acc)}
+.drawer{grid-column:1/-1;background:var(--soft);border-radius:14px;padding:12px;display:grid;gap:8px;margin:2px 0 6px}
+.drawer .why{font-size:16px;font-weight:700}
+.opt{display:flex;justify-content:space-between;gap:10px;align-items:center;text-align:left;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);min-height:46px}
+.opt:hover{border-color:var(--acc)}
+.opt span{font-size:13px;color:var(--mute);white-space:nowrap}
+.av{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--mute)}
+.av input{width:18px;height:18px}
+.undo{font-size:14px;background:var(--accs);border-radius:12px;padding:8px 12px}
+.deck{display:grid;place-items:center;margin:18px 0 10px;touch-action:pan-y}
+.tcard{position:relative;width:min(320px,86vw);aspect-ratio:3/4;border-radius:28px;background:var(--soft);border:2px solid var(--line);display:grid;place-items:center;align-content:center;gap:14px;box-shadow:0 12px 30px rgba(0,0,0,.08);user-select:none;cursor:grab;transition:transform .18s ease}
+.temo{font-size:120px;line-height:1}
+.tname{font-size:28px;font-weight:800;text-align:center;padding:0 18px;line-height:1.1}
+.tl{position:absolute;top:22px;font-weight:800;font-size:24px;padding:4px 12px;border:3px solid;border-radius:10px;opacity:0;transition:opacity .1s}
+.tl.nope{right:20px;color:var(--warn);transform:rotate(12deg)}
+.tl.yes{left:20px;color:var(--ok);transform:rotate(-12deg)}
+.tcard.lean-no .nope,.tcard.lean-yes .yes{opacity:1}
+.tbtns{display:flex;justify-content:center;gap:28px;margin:8px 0}
+.tb{width:72px;height:72px;border-radius:50%;border:2px solid var(--line);background:var(--bg);font-size:30px;font-weight:800}
+.tb.no{color:var(--warn)}.tb.yes{color:var(--ok)}
+.tb:hover{border-color:currentColor}
+.tsum{display:grid;gap:12px;max-width:1080px;margin:16px 0 20px}
+.tsum span{font-size:13px;font-weight:700;color:var(--mute)}
+.tsum p{margin:4px 0 0;display:flex;flex-wrap:wrap;gap:6px}
+.tsum i{font-style:normal;background:var(--soft);border-radius:999px;padding:4px 12px;font-size:15px}
+.need-cal{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:18px 0 16px}
+.need-cal b{font-size:clamp(48px,8vw,68px);font-weight:800;line-height:1;color:var(--acc);font-variant-numeric:tabular-nums}
+.need-cal span{font-size:17px;color:var(--mute);max-width:24ch}
+.need-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:1080px}
+@media(max-width:480px){.need-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.need-grid div{background:var(--soft);border-radius:14px;padding:12px 14px;display:grid;gap:2px}
+.need-grid span{font-size:13px;color:var(--mute);font-weight:600}
+.need-grid b{font-size:20px;font-weight:800;white-space:nowrap}
+.need-all{max-width:1080px;margin-top:12px}
+.need-all summary{cursor:pointer;font-weight:700;color:var(--acc);padding:8px 0}
+.home{min-height:min(78svh,720px);display:grid;align-content:center;justify-items:center;text-align:center;gap:14px;max-width:1200px;margin:0 auto}
+.hav-row{display:flex;gap:10px;margin-bottom:6px;justify-content:center}
+.homeE{margin:0;font-size:14px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--acc)}
+.homeH{margin:0;font-size:clamp(36px,6vw,64px);font-weight:800;line-height:1.08;letter-spacing:-.03em;max-width:22ch}
+.homeL{margin:0;font-size:clamp(18px,2.4vw,26px);line-height:1.45;max-width:none}
+.homeS{margin:4px 0 8px;font-size:17px;color:var(--acc);font-weight:700}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:14px;justify-self:center;margin-top:28px;min-height:84px;width:min(100%,560px);padding:0 44px;border:0;border-radius:999px;background:var(--acc);color:#fff;font:800 clamp(22px,3.2vw,30px)/1.1 Figtree,sans-serif;letter-spacing:-.01em;cursor:pointer;box-shadow:0 10px 0 rgba(0,0,0,.18),0 18px 40px rgba(0,0,0,.16);transition:transform .12s,box-shadow .12s}
+.cta::after{content:'→';font-size:1.1em;transition:transform .15s}
+.cta:hover{transform:translateY(-2px);box-shadow:0 12px 0 rgba(0,0,0,.18),0 22px 46px rgba(0,0,0,.2)}
+.cta:hover::after{transform:translateX(5px)}
+.cta:active{transform:translateY(8px);box-shadow:0 2px 0 rgba(0,0,0,.18),0 6px 14px rgba(0,0,0,.14)}
+.cta:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+.ask{display:grid;gap:16px;max-width:1080px;margin-top:22px}
+.one-in{display:flex;align-items:center;gap:10px}
+.one-in input{font-size:28px;font-weight:800;min-height:64px;width:100%;max-width:200px;border:2px solid var(--line);border-radius:16px;padding:0 16px;background:var(--bg);color:var(--ink)}
+.one-in input:focus{border-color:var(--acc)}
+.one-in span{font-size:18px;color:var(--mute);font-weight:700}
+.two-in{display:flex;gap:14px;flex-wrap:wrap}
+.two-in input{max-width:120px}
+.ask .btn{justify-self:start;min-width:140px}
+.choices{display:grid;gap:10px;max-width:1080px;margin-top:22px}
+.choice{display:grid;gap:2px;text-align:left;padding:16px 18px;border-radius:16px;border:2px solid var(--line);background:var(--bg)}
+.choice b{font-size:18px}.choice span{font-size:14px;color:var(--mute)}
+.choice:hover,.choice.sel{border-color:var(--acc)}
+.backrow{display:flex;justify-content:space-between;align-items:center;gap:10px;max-width:1080px;margin-bottom:6px}
+.stepn{font-size:13px;color:var(--mute);font-weight:600}
+.pn{display:flex;align-items:center;gap:12px}
+.avatar{flex:none;display:block}
+.hav{display:flex;align-items:center;gap:14px}
+.stepbar{list-style:none;display:flex;gap:6px;padding:0;margin:0 0 22px;flex-wrap:wrap}
+.stepbar li{font-size:13px;font-weight:700;color:var(--mute);padding:6px 12px;border-radius:999px;background:var(--soft)}
+.stepbar li.on{background:var(--ink);color:var(--bg)}
+.stepbar li.done{color:var(--ok)}
+.stepH{font-size:clamp(30px,4.6vw,42px);font-weight:800;margin-bottom:6px}
+.stepP{margin:0 0 20px;color:var(--mute);max-width:72ch;font-size:16px}
+.back{border:0;background:none;color:var(--mute);font-weight:700;padding:8px 0;min-height:40px}
+.plist2{display:grid;gap:10px;max-width:1080px}
+.person{flex-direction:row!important;justify-content:space-between;align-items:center!important;width:100%;padding:16px 18px!important}
+.sum2{display:grid;gap:12px;max-width:1080px}
+.dsum{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;text-align:left;padding:16px 18px;border-radius:18px;border:1.5px solid var(--line);background:var(--bg)}
+.dsum:hover{border-color:var(--acc)}
+.dsum .t{font-weight:800;font-size:17px}
+.dsum .s{font-size:14px;color:var(--mute)}
+.dsum .n{grid-row:1/3;grid-column:2;text-align:right}
+.dsum .n b{display:block;font-size:30px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.dsum .n span{font-size:12px;color:var(--mute)}
+.one{max-width:1080px}
+.lockrow{margin-top:18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.saved{font-size:13px;color:var(--mute)}
+</style>
+
+<section class="view wrap" id="v-shop" aria-labelledby="shopT">
+  <h1 id="shopT" style="font-size:clamp(32px,5vw,46px);font-weight:800;margin-bottom:6px">This month's list</h1>
+  <p class="mute" id="shopsub" style="margin:0 0 18px"></p>
+  <div id="shop"></div>
+</section>
+<style>
+.shop{columns:2 300px;column-gap:28px}
+.shop div{break-inside:avoid;margin-bottom:18px}
+.shop h3{font-size:16px;font-weight:800;margin-bottom:6px}
+.shop label{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.shop input{width:20px;height:20px;margin-top:2px;accent-color:var(--acc)}
+.shop .amt{margin-left:auto;color:var(--mute);font-size:14px;text-align:right;white-space:nowrap}
+.shop label.done span:first-of-type{text-decoration:line-through;color:var(--mute)}
+.empty{padding:28px;border-radius:18px;background:var(--soft);color:var(--mute)}
+</style>
+
+<section class="view wrap" id="v-learn" aria-labelledby="learnT">
+  <h1 id="learnT" style="font-size:clamp(32px,5vw,46px);font-weight:800;margin-bottom:6px">Why the packs work</h1>
+  <p class="mute" style="margin:0 0 22px;max-width:62ch">Every pack covers the same eight needs. Within a need, the foods are interchangeable. Across needs, they all have to be there.</p>
+  <div class="needs">
+    <div><h3>Eggs</h3><p>B12, choline, selenium. Every pack has them.</p><small>2 goose · 3 duck · 10–12 quail · 3–4 Eggland's</small></div>
+    <div><h3>Vitamin D</h3><p>The hardest one to reach.</p><small>2 cups maitake or sunned baby bella · or 3 Eggland's eggs · or a lichen D3 drop</small></div>
+    <div><h3>Iodine</h3><p>Fruit, nuts and seeds have none.</p><small>¾ tsp iodized salt · or 3+ Eggland's eggs</small></div>
+    <div><h3>Calcium</h3><p>No dairy needed.</p><small>Calcium-set tofu · whole sesame · poppy seeds · fortified oat or soy milk</small></div>
+    <div><h3>Vitamin A</h3><p>One orange food.</p><small>Sweet potato · butternut squash · mango · carrots · red palm oil</small></div>
+    <div><h3>Vitamin E</h3><p>One handful.</p><small>Sunflower seeds · almonds · pili nuts · avocado · 1 tbsp wheat germ oil</small></div>
+    <div><h3>Vitamin C + K</h3><p>Fruit does this.</p><small>Kiwi · blackberries · blueberries · pomegranate</small></div>
+    <div><h3>Omega-3</h3><p>An essential fat.</p><small>1 oz walnuts · ground flaxseed · hemp hearts · tofu</small></div>
+  </div>
+  <h2 style="font-size:26px;font-weight:800;margin:34px 0 10px">Easy swaps</h2>
+  <div id="swaps"></div>
+  <h2 style="font-size:26px;font-weight:800;margin:34px 0 10px">Every food</h2>
+  <details class="fd"><summary>Show all foods, with calories and what each covers</summary>
+    <input id="fq" class="sel" type="search" placeholder="Find a food or nutrient…" aria-label="Find a food" style="margin:12px 0">
+    <div class="tw"><table><thead><tr><th>Food</th><th>Serving</th><th class="r">Cal</th><th>Best for</th></tr></thead><tbody id="frows"></tbody></table></div>
+  </details>
+</section>
+<style>
+.needs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:12px}
+.needs div{padding:16px;border-radius:16px;background:var(--soft)}
+.needs h3{font-size:18px;font-weight:800}
+.needs p{margin:4px 0 6px;font-size:15px}
+.needs small{font-size:13px;color:var(--mute);line-height:1.45;display:block}
+details.sw{border:1.5px solid var(--line);border-radius:16px;margin-bottom:10px}
+details.sw summary,details.fd summary{cursor:pointer;padding:14px 16px;font-weight:800;font-size:17px}
+details.fd{border:1.5px solid var(--line);border-radius:16px;padding:0 16px}
+details.fd summary{padding-inline:0}
+details.sw .in{padding:0 16px 14px}
+details.sw p{margin:0 0 8px;color:var(--mute);font-size:14px}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:700}
+.r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(max-width:600px){table{font-size:14px}th,td{padding:6px 6px}}
+</style>
+
+<section class="view wrap" id="v-packs" aria-labelledby="packsT">
+  <h1 id="packsT" style="font-size:clamp(32px,5vw,46px);font-weight:800;margin-bottom:6px">All packs</h1>
+  <p class="mute" id="pctx" style="margin:0 0 14px"></p>
+  <div class="filt">
+    <select id="pg" class="sel" aria-label="Group"></select>
+    <input id="pq" class="sel" type="search" placeholder="Must include… e.g. mango" aria-label="Must include">
+    <select id="ps" class="sel" aria-label="Sort"><option value="id">Sort: by group</option><option value="k">Fewest calories</option><option value="n">Fewest foods</option></select>
+  </div>
+  <p class="mute" id="pcount" style="font-size:14px;margin:10px 0"></p>
+  <div id="plist" class="plist"></div>
+  <div style="text-align:center;margin-top:14px"><button class="btn" id="pmore" hidden>Show more</button></div>
+</section>
+<style>
+.filt{display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:10px}
+@media(max-width:640px){.filt{grid-template-columns:1fr}}
+.plist{display:grid;gap:8px}
+.prow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:center;padding:12px 14px;border-radius:14px;border:1.5px solid var(--line)}
+.prow b{font-size:15px}
+.prow .fl{grid-column:1;font-size:14px;color:var(--mute);line-height:1.4}
+.prow .use{grid-row:1/3;grid-column:2;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.prow .use button{min-height:40px;padding:0 12px;border-radius:999px;border:1.5px solid var(--acc);background:var(--bg);color:var(--acc);font-weight:700;font-size:14px}
+
+/* responsive type */
+body{font-size:clamp(15px,1.1vw + 10px,19px)}
+.brand{font-size:clamp(18px,1.6vw,24px)}
+.homeE{font-size:clamp(13px,1.2vw,17px)}
+.homeS{font-size:clamp(16px,1.6vw,21px)}
+.stepH{font-size:clamp(26px,3.6vw,44px)}
+.stepP{font-size:clamp(15px,1.4vw,20px);max-width:80ch}
+.person b,.choice b{font-size:clamp(17px,1.5vw,22px)}
+.person span,.pick .meta,.tsum span,.need-grid span,.stepn,.dsum .s{font-size:clamp(13px,1.1vw,16px)}
+.pick b,.dsum .t{font-size:clamp(16px,1.5vw,21px)}
+.pick .fl,.prow .fl{font-size:clamp(14px,1.2vw,17px)}
+.tname{font-size:clamp(24px,3vw,36px)}
+.temo{font-size:clamp(96px,12vw,150px)}
+.need-grid b{font-size:clamp(18px,1.9vw,26px)}
+.need-cal span{font-size:clamp(16px,1.5vw,20px)}
+.dsum .n b{font-size:clamp(26px,3vw,38px)}
+.one-in input{font-size:clamp(24px,2.6vw,34px)}
+table{font-size:clamp(14px,1.1vw,16px)}
+
+
+/* centered kid-friendly flow */
+.top .wrap{justify-content:center;flex-direction:column;gap:6px}
+.nav{justify-content:center}
+#who{text-align:center}
+#who>*{margin-inline:auto}
+#who .backrow,#who .plist2,#who .sum2,#who .one,#who .picks,#who .choices,#who .ask,#who .tsum,#who .need-grid,#who .need-all{max-width:880px;margin-inline:auto}
+#who .backrow{justify-content:center;gap:18px;margin-bottom:14px}
+#who .back{min-height:52px;padding:0 24px;border-radius:999px;border:2px solid var(--line);background:var(--bg);font-weight:800;font-size:clamp(16px,1.4vw,19px)}
+#who .stepH,#who .stepH.hav{justify-content:center;text-align:center;margin-inline:auto}
+#who .stepP{margin-inline:auto}
+#who .acts{justify-content:center}
+#who .ask{justify-items:center}
+#who .ask .btn,#who .btn.go{justify-self:center;min-height:64px;min-width:240px;padding:0 40px;font-size:clamp(18px,1.8vw,22px)}
+#who .one-in,#who .two-in{justify-content:center}
+#who .pick,#who .person,#who .dsum,#who .choice{text-align:left}
+#who .tsum{text-align:left}
+
+/* young-reader question card */
+.qcard{display:grid;justify-items:center;gap:clamp(10px,2vh,18px);text-align:center}
+.qdots{display:flex;gap:10px}.qdots i{width:14px;height:14px;border-radius:50%;background:var(--line)}.qdots i.done{background:var(--ink)}.qdots i.now{background:var(--acc);transform:scale(1.35)}
+.qic{position:relative;width:clamp(96px,14vh,140px);aspect-ratio:1}.qic>svg:last-child{width:100%;height:100%}.qic .avatar{position:absolute;left:-10px;top:-6px;z-index:1;box-shadow:0 0 0 4px var(--bg);border-radius:50%}
+.qh{margin:0;display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;font-size:clamp(34px,5.4vw,58px);font-weight:800;line-height:1.1;letter-spacing:-.02em}
+.say{width:56px;height:56px;border-radius:50%;border:2px solid var(--line);background:var(--bg);font-size:26px;cursor:pointer;flex:none}
+.say:focus-visible,.sb:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.stps{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 34px;align-items:center}
+.stp .sb{align-self:flex-start;margin-top:10px}
+.stp{display:flex;align-items:center;gap:clamp(10px,2vw,18px)}
+.sb{width:clamp(64px,9vw,80px);aspect-ratio:1;border-radius:50%;border:0;background:var(--soft);font-size:clamp(34px,5vw,44px);font-weight:800;line-height:1;cursor:pointer;color:var(--ink);box-shadow:0 5px 0 rgba(0,0,0,.12)}
+.sb:active{transform:translateY(4px);box-shadow:0 1px 0 rgba(0,0,0,.12)}
+.sv{display:grid;justify-items:center;gap:2px}
+.sv input{width:clamp(120px,18vw,170px);min-height:84px;text-align:center;font-size:clamp(40px,6vw,60px);font-weight:800;border:3px solid var(--line);border-radius:22px;background:var(--bg);color:var(--ink);-moz-appearance:textfield}
+.sv input::-webkit-inner-spin-button,.sv input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.sv input:focus{outline:none;border-color:var(--acc)}
+.sv span{font-size:clamp(17px,2vw,22px);font-weight:700;color:var(--mute)}
+#who .qnext{min-height:72px;min-width:260px;font-size:clamp(20px,2.4vw,26px);margin-top:6px}
+/* storybook background + centered modal for the planning flow */
+body.bare{background:#8fd3ff url(bg.jpg) center/cover fixed no-repeat}
+@media(max-width:900px){body.bare{background-image:url(bg-sm.jpg)}}
+body.bare main{min-height:100svh;display:grid;align-items:center;padding-block:clamp(16px,5vh,56px)}
+body.bare #v-plan.on{display:block}
+body.bare #who{width:min(100%,980px);margin:0 auto;padding:clamp(22px,4vw,52px);border-radius:clamp(24px,3vw,40px);background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);box-shadow:0 30px 80px rgba(10,60,120,.28),0 0 0 1px rgba(255,255,255,.6) inset;animation:pop .35s ease-out}
+body.bare .home{min-height:0;padding-block:8px}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+
+/* glassmorphism for the planning modal */
+body.bare #who{background:linear-gradient(135deg,rgba(255,255,255,.42),rgba(255,255,255,.18));backdrop-filter:blur(22px) saturate(1.5);-webkit-backdrop-filter:blur(22px) saturate(1.5);border:1.5px solid rgba(255,255,255,.65);box-shadow:0 30px 80px rgba(10,60,120,.25),inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(255,255,255,.25);color:#14202e}
+body.bare #who :is(.person,.pick,.choice,.dsum,.tcard,.tsum>div,.need-grid>div,.need-cal,.sv input){background:rgba(255,255,255,.5);border:1.5px solid rgba(255,255,255,.75);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 8px 24px rgba(20,70,130,.12),inset 0 1px 0 rgba(255,255,255,.9)}
+body.bare #who :is(.person,.pick,.choice,.dsum):hover{background:rgba(255,255,255,.7)}
+body.bare #who .sb{box-shadow:0 5px 0 rgba(20,70,130,.15),inset 0 1px 0 rgba(255,255,255,.9)}
+body.bare #who .sv input:focus{border-color:#fff;box-shadow:0 0 0 4px rgba(30,144,255,.45)}
+body.bare #who :is(.stepP,.stepn,.sv span,.person span,.pick .fl,.homeL){color:#2a3a4c}
+body.bare #who .homeL{color:#14202e}
+body.bare #who .btn.pri,body.bare #who .cta{box-shadow:0 10px 30px rgba(20,70,130,.25)}
+body.bare #who .qdots i{background:rgba(255,255,255,.7);box-shadow:inset 0 0 0 1px rgba(20,70,130,.15)}
+body.bare #who .qdots i.done{background:#14202e}
+body.bare #who .qic .avatar{box-shadow:0 0 0 4px rgba(255,255,255,.8)}
+body.bare #who .qdots i.now{background:var(--acc)}
+
+/* Frutiger Aero + highlighter palette (planning modal) */
+body.bare{--navy:#0b2545;--aqua:#00b4ff;--blue:#0a6cf0;--lime:#c6ff1a;--hpink:#ff3fa4;--hyel:#fff200}
+body.bare #who,body.bare #who .stepH,body.bare #who .qh,body.bare #who .homeH{color:var(--navy)}
+body.bare #who :is(.stepP,.stepn,.sv span,.person span,.pick .fl,.homeL,.need-cal span,.need-grid span,.tsum span){color:#1d3a5c}
+body.bare #who .homeE{display:inline-block;background:var(--hyel);color:var(--navy);padding:6px 14px;border-radius:999px;letter-spacing:.12em;box-shadow:0 4px 14px rgba(255,220,0,.45)}
+body.bare #who .cta{background:linear-gradient(180deg,#efff9a 0%,var(--lime) 45%,#8fe000 100%);color:var(--navy);border:1.5px solid rgba(255,255,255,.85);box-shadow:inset 0 2px 0 rgba(255,255,255,.9),inset 0 -6px 14px rgba(60,140,0,.25),0 10px 0 #5fb000,0 18px 40px rgba(60,160,0,.35);text-shadow:0 1px 0 rgba(255,255,255,.6)}
+body.bare #who .cta:active{box-shadow:inset 0 2px 0 rgba(255,255,255,.9),0 2px 0 #5fb000,0 6px 14px rgba(60,160,0,.3)}
+body.bare #who :is(.btn.pri,.qnext){background:linear-gradient(180deg,#7fd6ff 0%,#2aa8ff 42%,var(--blue) 100%);border:1.5px solid rgba(255,255,255,.8);color:#fff;text-shadow:0 1px 2px rgba(0,40,110,.45);box-shadow:inset 0 2px 0 rgba(255,255,255,.75),inset 0 -4px 10px rgba(0,50,140,.25),0 8px 24px rgba(10,108,240,.35)}
+body.bare #who :is(.btn.pri,.qnext):disabled{opacity:1;background:rgba(255,255,255,.45);color:#6a7f96;text-shadow:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.9)}
+body.bare #who .qdots i.now{background:var(--hpink);box-shadow:0 0 10px rgba(255,63,164,.7)}
+body.bare #who .qdots i.done{background:var(--aqua)}
+body.bare #who .person .st-locked{color:#0a7a3a}
+body.bare #who .tb.yes{background:linear-gradient(180deg,#efff9a,var(--lime));color:var(--navy);border-color:#fff}
+body.bare #who .tb.no{background:linear-gradient(180deg,#ffb3d9,var(--hpink));color:#fff;border-color:#fff}
+body.bare #who .tl.yes{color:#2a8a00;border-color:#2a8a00;background:rgba(198,255,26,.85)}
+body.bare #who .tl.nope{color:#c2006a;border-color:#c2006a;background:rgba(255,200,228,.9)}
+body.bare #who .lnk{color:var(--blue)}
+body.bare #who .need-cal b,body.bare #who .need-grid b{color:var(--navy)}
+body.bare #who :is(button,input):focus-visible{outline:3px solid var(--aqua);outline-offset:3px}
+body.bare #who .homeE{font-size:clamp(18px,2vw,24px);padding:8px 20px}
+.hav-row{gap:4px}
+body.bare #who .need-cal{border-radius:22px;padding:12px 20px}
+body.bare #who .need-all summary{color:var(--blue)}
+body.bare #who .tcard{width:min(280px,80vw);aspect-ratio:4/5}
+body.bare #who .temo{font-size:clamp(80px,10vh,120px)}
+
+/* kid-readable needs tiles */
+.ntiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.6vw,18px);max-width:880px;margin:18px auto 6px}
+@media(max-width:640px){.ntiles{grid-template-columns:minmax(0,1fr)}.nt{grid-template-columns:64px 1fr;text-align:left;justify-items:start;column-gap:14px}.nt .ntic{grid-row:1/5;width:64px}}
+.nt{display:grid;justify-items:center;gap:2px;padding:18px 12px 20px;border-radius:26px;text-align:center;background:rgba(255,255,255,.55);border:1.5px solid rgba(255,255,255,.8);box-shadow:0 8px 24px rgba(20,70,130,.12),inset 0 1px 0 rgba(255,255,255,.9)}
+.ntic{width:clamp(64px,8vw,84px);aspect-ratio:1;margin-bottom:6px}.ntic svg{width:100%;height:100%}
+.ntl{font-size:clamp(20px,2.2vw,26px);font-weight:800;color:#0b2545}
+.ntn{font-size:clamp(38px,5vw,58px);font-weight:800;line-height:1.05;color:#0b2545;font-variant-numeric:tabular-nums}
+.ntu{font-size:clamp(17px,1.8vw,21px);font-weight:700;color:#1d3a5c}
+.nth{font-size:clamp(16px,1.6vw,19px);color:#1d3a5c;margin-top:4px}
+
+/* liked-foods celebration */
+.gotit{display:grid;justify-items:center;gap:12px;text-align:center}
+.gi-burst{position:relative;display:grid;place-items:center;width:110px;height:110px;border-radius:50%;background:radial-gradient(circle,#fff 0 38%,rgba(255,242,0,.85) 39% 60%,rgba(198,255,26,0) 72%);animation:gpop .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes gpop{from{transform:scale(.4);opacity:0}}
+.gi-sub{margin:-4px 0 6px;font-size:clamp(20px,2.4vw,26px);font-weight:800;color:#1d3a5c}
+.gi-yes{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;width:min(100%,820px)}
+.gi-tile{position:relative;display:grid;justify-items:center;gap:4px;padding:16px 8px 14px;border-radius:24px;background:linear-gradient(180deg,rgba(255,255,255,.85),rgba(236,255,170,.7));border:2px solid #fff;box-shadow:0 8px 22px rgba(60,160,0,.18),inset 0 1px 0 #fff;animation:gpop .45s cubic-bezier(.2,1.6,.4,1) both}
+.gi-tile:nth-child(2){animation-delay:.05s}.gi-tile:nth-child(3){animation-delay:.1s}.gi-tile:nth-child(4){animation-delay:.15s}.gi-tile:nth-child(5){animation-delay:.2s}.gi-tile:nth-child(n+6){animation-delay:.25s}
+.gi-e{font-size:clamp(44px,5vw,56px);line-height:1}
+.gi-tile b{font-size:clamp(18px,1.9vw,22px);color:#0b2545;line-height:1.15}
+.gi-tile i{position:absolute;top:-8px;right:-6px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:16px;color:#0b2545;background:linear-gradient(180deg,#efff9a,#c6ff1a);border:2px solid #fff;box-shadow:0 3px 8px rgba(60,160,0,.3)}
+.gi-none{font-size:20px;color:#1d3a5c}
+.gi-nolab{margin:10px 0 0;font-size:clamp(17px,1.8vw,20px);font-weight:800;color:#1d3a5c}
+.gi-no{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.gi-no span{padding:8px 14px;border-radius:999px;font-size:clamp(16px,1.6vw,18px);font-weight:700;color:#1d3a5c;background:rgba(255,255,255,.45);border:1.5px solid rgba(255,255,255,.8)}
+.gi-note{margin:0;font-size:18px;color:#1d3a5c}
+@media (prefers-reduced-motion:reduce){.gi-burst,.gi-tile{animation:none}}
+body.bare #v-plan{width:100%}
+.gi-yes{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+
+/* bigger, high-contrast controls in the planning modal */
+body.bare #who .back{background:#0b2545;color:#fff;border:3px solid #fff;min-height:58px;padding:0 28px;font-size:clamp(18px,1.8vw,21px);font-weight:800;box-shadow:0 6px 18px rgba(11,37,69,.35);backdrop-filter:none}
+body.bare #who .back:hover{background:#163a66}
+body.bare #who :is(.btn.pri,.qnext){min-height:76px;min-width:280px;padding:0 44px;font-size:clamp(21px,2.4vw,27px);font-weight:800;border:3px solid #fff;background:linear-gradient(180deg,#3aa0ff 0%,#0a6cf0 55%,#0050c8 100%);box-shadow:inset 0 2px 0 rgba(255,255,255,.6),0 8px 0 #003a94,0 14px 30px rgba(0,58,148,.4)}
+body.bare #who :is(.btn.pri,.qnext):active{transform:translateY(6px);box-shadow:inset 0 2px 0 rgba(255,255,255,.6),0 2px 0 #003a94}
+body.bare #who :is(.btn.pri,.qnext):disabled{background:#d9e2ec;color:#5b6f86;border-color:#fff;box-shadow:none;transform:none}
+body.bare #who .cta{border:3px solid #0b2545;color:#0b2545;min-height:92px}
+body.bare #who .tb{width:clamp(88px,11vw,108px);height:clamp(88px,11vw,108px);font-size:clamp(40px,5vw,52px);border:4px solid #0b2545;box-shadow:0 7px 0 #0b2545,0 14px 26px rgba(11,37,69,.3)}
+body.bare #who .tb:active{transform:translateY(5px);box-shadow:0 2px 0 #0b2545}
+body.bare #who .tbtns{gap:clamp(36px,6vw,64px);margin:16px 0 10px}
+body.bare #who .sb{background:#0b2545;color:#fff;border:3px solid #fff;box-shadow:0 6px 0 #04142a,0 10px 22px rgba(11,37,69,.3)}
+body.bare #who .sb:active{transform:translateY(5px);box-shadow:0 1px 0 #04142a}
+body.bare #who .say{width:64px;height:64px;background:#fff200;border:3px solid #0b2545;font-size:28px}
+body.bare #who .lnk{display:inline-flex;align-items:center;min-height:52px;padding:0 24px;border-radius:999px;background:#fff;color:#0b2545;border:3px solid #0b2545;text-decoration:none;font-size:clamp(17px,1.7vw,20px);font-weight:800}
+body.bare #who .acts{gap:14px}
+body.bare #who :is(.person,.pick){border:2.5px solid #fff;box-shadow:0 8px 22px rgba(11,37,69,.18)}
+body.bare #who :is(.person,.pick):hover{border-color:#0b2545}
+body.bare #who .person{min-height:76px}
+body.bare #who .person b{font-size:clamp(20px,2vw,24px)}
+body.bare #who .person>span:last-child{background:#0b2545;color:#fff;padding:8px 16px;border-radius:999px;font-weight:800;font-size:16px}
+body.bare #who .sv input{background:#fff;border:3px solid #0b2545;color:#0b2545}
+
+/* food photos */
+.tcard.has-pic{padding:0;overflow:hidden;justify-content:flex-end;background:#000}
+.tpic{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;user-select:none}
+.tcard.has-pic .tname{position:relative;z-index:1;width:100%;padding:60px 14px 20px;color:#fff;background:linear-gradient(180deg,transparent,rgba(0,0,0,.72));text-shadow:0 2px 8px rgba(0,0,0,.6);font-size:clamp(28px,3.4vw,38px)}
+body.bare #who .tcard.has-pic .tname{color:#fff}
+.tcard.has-pic .tl{z-index:2;background:#fff}
+.gi-p{width:clamp(84px,9vw,104px);aspect-ratio:1;border-radius:18px;object-fit:cover;border:3px solid #fff;box-shadow:0 6px 16px rgba(11,37,69,.2)}
+.th-e{display:grid;place-items:center;font-size:48px;background:#fff}
+.gi-np{width:30px;height:30px;border-radius:50%;object-fit:cover;vertical-align:middle;margin-right:8px;font-size:18px}
+.gi-no span{display:inline-flex;align-items:center}
+/* kid pack card */
+.kp{width:min(100%,720px);margin:12px auto 0;padding:clamp(16px,2.4vw,24px);border-radius:28px;background:rgba(255,255,255,.88);border:3px solid #fff;box-shadow:0 14px 36px rgba(11,37,69,.22);text-align:left}
+.kp-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:14px}
+.kp-top b{font-size:clamp(20px,2.3vw,26px);color:#0b2545;line-height:1.15}
+.kp-top span{font-size:15px;font-weight:800;color:#1d3a5c;white-space:nowrap}
+.kp-foods{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}
+.kp-f{display:grid;gap:6px;justify-items:center;text-align:center}
+.kp-p{width:100%;aspect-ratio:1;border-radius:18px;object-fit:cover;box-shadow:0 4px 12px rgba(11,37,69,.18)}
+.kp-p.th-e{font-size:56px;border:2px solid #e6eef6}
+.kp-f span{font-size:clamp(16px,1.6vw,18px);font-weight:800;color:#0b2545;line-height:1.2}
+.kp-cal{margin-top:14px;font-size:17px;color:#1d3a5c}.kp-cal b{color:#0b2545}
+.kp-lab{display:flex;justify-content:center;gap:clamp(36px,6vw,64px);margin-top:-2px}
+.kp-lab span{width:clamp(88px,11vw,108px);text-align:center;font-size:17px;font-weight:800;color:#0b2545}
+.tcard.has-pic .tname{position:absolute;left:0;right:0;bottom:0;width:auto;margin:0;text-align:center;padding:70px 16px 22px;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.75) 70%)}
+
+/* Day A / Day B visual layout */
+.sum2{grid-template-columns:repeat(2,minmax(0,1fr))!important;max-width:1080px!important;gap:16px!important}
+@media(max-width:760px){.sum2{grid-template-columns:minmax(0,1fr)!important}}
+.dpan{display:grid;gap:12px;align-content:start;text-align:left;padding:18px;border-radius:26px;background:rgba(255,255,255,.9);border:3px solid #fff;box-shadow:0 12px 30px rgba(11,37,69,.18);cursor:pointer;color:#0b2545;font:inherit}
+.dpan:hover{border-color:#0b2545}
+.dp-h{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.dp-day{font-size:clamp(22px,2.4vw,28px);font-weight:800;padding:4px 16px;border-radius:999px;background:#0b2545;color:#fff}
+.dpan:nth-child(2) .dp-day{background:#ff3fa4}
+.dp-st{font-size:15px;font-weight:800;padding:6px 12px;border-radius:999px}
+.dp-st.ok{background:#c6ff1a;color:#0b2545}.dp-st.bad{background:#ffd2e6;color:#a3004f}
+.dp-t{font-size:clamp(17px,1.7vw,20px);line-height:1.25}
+.dp-go{justify-self:end;font-weight:800;font-size:16px;color:#0a6cf0}
+.ft{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(92px,1fr))}
+.ft-lg{grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:14px;margin:6px 0}
+.ft-f{display:grid;gap:4px;justify-items:center;text-align:center}
+.ft-p{width:100%;aspect-ratio:1;border-radius:16px;object-fit:cover;box-shadow:0 3px 10px rgba(11,37,69,.16)}
+.ft-p.th-e{font-size:40px;background:#fff;border:2px solid #e6eef6}
+.ft-f span{font-size:14px;font-weight:700;line-height:1.2;color:#0b2545}
+.ft-lg .ft-f span{font-size:16px}
+.cb{display:grid;gap:6px}
+.cb-bar{height:16px;border-radius:999px;background:#c6ff1a;overflow:hidden;box-shadow:inset 0 0 0 2px rgba(11,37,69,.15)}
+.cb-bar i{display:block;height:100%;background:linear-gradient(90deg,#0a6cf0,#3aa0ff);border-radius:999px}
+.cb-t{display:flex;justify-content:space-between;font-size:15px;color:#1d3a5c}.cb-t b{font-size:18px;color:#0b2545}
+.cb-free b{color:#2a7a00}.cb-over b{color:#c2006a}
+.day{background:rgba(255,255,255,.92)}
+
+.lockrow{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:22px}
+body.bare #who .lockbtn{min-height:84px;min-width:min(100%,420px);font-size:clamp(22px,2.6vw,28px)}
+.lockd{font-size:24px;color:#2a7a00}
+.sublinks{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 18px;margin-top:16px}
+.sublnk{border:0;background:none;padding:8px 4px;min-height:40px;font:inherit;font-size:15px;font-weight:600;color:#1d3a5c;text-decoration:underline;text-underline-offset:3px;cursor:pointer;opacity:.85}
+.sublnk:hover{opacity:1}
+body.bare #who .day h2{font-size:clamp(20px,2.2vw,26px);color:#0b2545;text-align:center}
+
+.kp-f.on .kp-p{outline:4px solid #ff3fa4;outline-offset:2px}
+.kswb{margin-top:2px;min-height:40px;padding:0 14px;border-radius:999px;border:3px solid #0b2545;background:#fff200;color:#0b2545;font:inherit;font-size:15px;font-weight:800;cursor:pointer}
+.ksw{margin-top:14px;padding:14px;border-radius:22px;background:#fff6fb;border:3px solid #ff3fa4}
+.ksw>b{display:block;font-size:clamp(18px,2vw,22px);color:#0b2545;margin-bottom:10px}
+.ksw-o{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.ksw-b{display:grid;gap:6px;justify-items:center;text-align:center;padding:10px;border-radius:18px;border:3px solid #0b2545;background:#fff;color:#0b2545;font:inherit;font-weight:800;font-size:15px;cursor:pointer;box-shadow:0 5px 0 #0b2545}
+.ksw-b:active{transform:translateY(4px);box-shadow:0 1px 0 #0b2545}
+.ksw-ps{display:flex;gap:4px}
+.ksw-p{width:64px;height:64px;border-radius:14px;object-fit:cover}
+.ksw-p.th-e{display:grid;place-items:center;font-size:34px;border:2px solid #e6eef6}
+.ft-ex{margin:0;font-size:14px;color:#1d3a5c}
+
+.meals{margin-top:16px;padding-top:14px;border-top:2px dashed #d6e2ee;display:grid;gap:10px}
+.meals-h{font-size:clamp(18px,2vw,22px);color:#0b2545}
+.meal{display:flex;gap:12px;align-items:flex-start}
+.meal-e{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:24px;background:#eef6ff}
+.meal b{display:block;font-size:17px;color:#0b2545}.meal i{display:block;font-style:normal;font-size:15px;color:#1d3a5c;line-height:1.35}
+.smx{margin-top:4px;padding:12px;border-radius:18px;background:#f4ffe0;border:2px solid #c6ff1a}
+.smx>b{display:block;font-size:16px;color:#0b2545;margin-bottom:8px}
+.smx-c{display:flex;flex-wrap:wrap;gap:8px}
+.smx-b{min-height:44px;padding:0 14px;border-radius:999px;border:2.5px solid #0b2545;background:#fff;color:#0b2545;font:inherit;font-weight:800;font-size:15px;cursor:pointer}
+.smx-b.on{background:#0b2545;color:#fff}
+.smx-n{margin:8px 0 0;font-size:14px;color:#1d3a5c}
+
+.meal-g{display:grid;gap:12px}
+.meal{display:flex;gap:14px;align-items:flex-start;padding:10px;border-radius:20px;background:#fff;border:2px solid #e6eef6}
+.meal-p{flex:none;width:clamp(72px,10vw,96px);aspect-ratio:1;border-radius:16px;object-fit:cover;box-shadow:0 3px 10px rgba(11,37,69,.15)}
+.meal-x{display:grid;place-items:center;font-size:36px;background:#eef6ff}
+.meal-t{flex:1;min-width:0}
+.meal-t b{display:block;font-size:clamp(17px,1.8vw,20px);color:#0b2545}
+.meal-t i{display:block;font-style:normal;font-size:15px;color:#1d3a5c;line-height:1.4;margin-top:2px}
+.meal-sm{background:#f4ffe0;border-color:#c6ff1a}
+.meal-sm .smx{margin-top:10px;padding:0;background:none;border:0}
+.meal-sm .smx>b{font-size:15px;margin-bottom:6px}
+
+/* hover-to-swap on food tiles */
+.ft-f,.kp-f{position:relative}
+.fswap{min-height:40px;padding:0 14px;border-radius:999px;border:3px solid #0b2545;background:#fff200;color:#0b2545;font:inherit;font-size:15px;font-weight:800;cursor:pointer;opacity:0;transform:translateY(-4px);transition:opacity .15s,transform .15s;pointer-events:none}
+.ft-f:hover .fswap,.kp-f:hover .fswap,.fswap:focus-visible,.fswap.show{opacity:1;transform:none;pointer-events:auto}
+@media (hover:none){.fswap{opacity:1;transform:none;pointer-events:auto;min-height:36px;font-size:14px;padding:0 10px}}
+.fswap{position:absolute;left:50%;top:8px;transform:translate(-50%,-4px);white-space:nowrap;z-index:2;box-shadow:0 4px 12px rgba(11,37,69,.3)}
+.ft-f:hover .fswap,.kp-f:hover .fswap,.fswap:focus-visible,.fswap.show{transform:translate(-50%,0)}
+@media (hover:none){.fswap{transform:translate(-50%,0)}}
+
+/* who's planning: big family cards */
+.who-sub{margin:0 0 18px;text-align:center;font-size:clamp(16px,1.6vw,19px);font-weight:700;color:#1d3a5c}
+.who-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2vw,20px);width:min(100%,760px);margin:0 auto}
+.who-c{position:relative;display:grid;justify-items:center;gap:8px;padding:clamp(18px,2.6vw,28px) 12px clamp(16px,2.2vw,22px);border-radius:28px;border:3px solid #fff;background:linear-gradient(180deg,#fff 0%,color-mix(in srgb,var(--c) 14%,#fff) 100%);box-shadow:0 10px 0 color-mix(in srgb,var(--c) 55%,#0b2545),0 18px 34px rgba(11,37,69,.18);cursor:pointer;font:inherit;color:#0b2545;transition:transform .12s,box-shadow .12s}
+.who-c:hover{transform:translateY(-3px)}
+.who-c:active{transform:translateY(7px);box-shadow:0 3px 0 color-mix(in srgb,var(--c) 55%,#0b2545),0 8px 18px rgba(11,37,69,.18)}
+.who-c:focus-visible{outline:4px solid #00b4ff;outline-offset:4px}
+.who-av{display:grid;place-items:center;width:clamp(72px,10vw,96px);aspect-ratio:1;border-radius:50%;background:var(--c);color:var(--tc);font-size:clamp(38px,5vw,50px);font-weight:800;border:4px solid #fff;box-shadow:0 6px 16px color-mix(in srgb,var(--c) 50%,transparent)}
+.who-n{font-size:clamp(24px,3vw,32px);line-height:1}
+.who-dots{display:flex;gap:6px}
+.who-dots i{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;font-style:normal;font-size:14px;font-weight:800;background:#e6eef6;color:#7a8ea6}
+.who-dots i.on{background:var(--c);color:var(--tc)}
+.who-st{font-size:clamp(15px,1.5vw,17px);font-weight:800;padding:6px 14px;border-radius:999px;background:#0b2545;color:#fff}
+.who-c.is-done .who-st{background:#c6ff1a;color:#0b2545}
+@media(max-width:420px){.who-g{gap:10px}.who-c{border-radius:22px}}
+.who-g{row-gap:clamp(20px,3vw,28px)}
+.who-av{width:clamp(64px,8vw,84px);font-size:clamp(32px,4vw,44px)}
+.who-c{padding-top:clamp(14px,2vw,22px)}
+
+.bd-row{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 12px;margin:4px 0 2px}
+.bd-tog{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:4px 18px 4px 4px;border-radius:999px;border:3px solid #0b2545;background:#fff;color:#0b2545;font:inherit;font-size:17px;font-weight:800;cursor:pointer}
+.bd-tog img{width:42px;height:42px;border-radius:50%;object-fit:cover}
+.bd-tog.on{background:#ff7a00;color:#fff;border-color:#fff;box-shadow:0 6px 18px rgba(255,122,0,.45)}
+.bd-note{font-size:15px;font-weight:700;color:#1d3a5c}
+
+/* What it looks like: photo-forward grid */
+.meals{margin-top:18px;padding-top:16px}
+.meals-h{display:block;text-align:center;font-size:clamp(20px,2.4vw,26px);margin-bottom:4px}
+.meal-g{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.meal{flex-direction:column;align-items:stretch;gap:0;padding:0;overflow:hidden;border-radius:22px;border:3px solid #fff;box-shadow:0 8px 20px rgba(11,37,69,.14)}
+.meal-p{width:100%;aspect-ratio:4/3;border-radius:0;box-shadow:none}
+.meal-x{aspect-ratio:4/3;width:100%}
+.meal-t{padding:10px 12px 12px}
+.meal-t b{font-size:17px;line-height:1.2}
+.meal-t i{font-size:14px}
+.meal-sm{grid-column:1/-1;display:grid;grid-template-columns:minmax(120px,38%) 1fr;background:#f4ffe0;border-color:#c6ff1a}
+.meal-sm .meal-p{height:100%;aspect-ratio:auto;min-height:160px}
+@media(max-width:520px){.meal-g{grid-template-columns:repeat(2,minmax(0,1fr))}.meal-sm{grid-template-columns:1fr}.meal-sm .meal-p{aspect-ratio:16/9;min-height:0}}
+
+.meals-h2{display:block;text-align:center;margin:18px 0 8px;font-size:clamp(17px,2vw,20px);color:#0b2545}
+.meals-h2::before,.meals-h2::after{content:'';display:inline-block;width:40px;height:2px;background:#ff7a00;vertical-align:middle;margin:0 10px}
+.meal-free .meal{border-color:#ffb877;background:#fff7ef}
+
+.dswap{margin:10px 0 6px;padding:14px;border-radius:22px;background:#fff6fb;border:3px solid #ff3fa4}
+.dswap-h{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
+.dswap-h b{font-size:clamp(17px,1.9vw,20px);color:#0b2545}
+.dswap .drawer{margin:0;padding:0;border:0;background:none}
+.meal-t,.dswap{text-align:left}
+
+/* three-way swipe: No (small) / Yes / LOVE IT (big) */
+.tb3{align-items:flex-end;gap:clamp(18px,4vw,40px)!important}
+.tbw{display:grid;justify-items:center;gap:6px}
+.tbw span{font-size:16px;font-weight:800;color:#0b2545}
+body.bare #who .tb.tb-s{width:clamp(60px,7vw,70px);height:clamp(60px,7vw,70px);font-size:30px}
+body.bare #who .tb.love{width:clamp(110px,14vw,132px);height:clamp(110px,14vw,132px);font-size:clamp(56px,7vw,68px);background:radial-gradient(circle at 35% 30%,#fffbd0,#fff200 45%,#ffb800);color:#0b2545;border:4px solid #0b2545;box-shadow:0 8px 0 #0b2545,0 0 0 6px rgba(255,242,0,.45),0 18px 34px rgba(255,184,0,.45);animation:lovep 1.6s ease-in-out infinite}
+body.bare #who .tb.love:active{transform:translateY(6px);box-shadow:0 2px 0 #0b2545}
+.tbw:last-child span{color:#b36b00;font-size:18px;letter-spacing:.02em}
+@keyframes lovep{50%{box-shadow:0 8px 0 #0b2545,0 0 0 12px rgba(255,242,0,.25),0 18px 34px rgba(255,184,0,.45)}}
+.gi-love{background:linear-gradient(180deg,#fffbd0,#fff200)!important;border-color:#ffb800!important}
+.gi-love i{background:#ffb800!important;color:#fff!important}
+@media (prefers-reduced-motion:reduce){body.bare #who .tb.love{animation:none}}
+
+.kp-star{display:flex;align-items:center;gap:10px;margin:12px 0 2px;padding:10px 14px;border-radius:16px;background:linear-gradient(90deg,#fff200,#fffbd0);border:2px solid #ffb800;font-size:clamp(16px,1.7vw,19px);font-weight:800;color:#0b2545}
+.kp-star span{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#ffb800;color:#fff;font-size:20px;flex:none;box-shadow:0 0 0 4px rgba(255,242,0,.5)}
+.kp-love .kp-p{outline:4px solid #ffb800;outline-offset:2px;box-shadow:0 0 18px rgba(255,200,0,.7)}
+.kp-love::after{content:'★';position:absolute;top:-8px;left:-6px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#ffb800;color:#fff;font-size:16px;border:2px solid #fff;z-index:1}
+.dp-no{display:block;padding:8px 12px;border-radius:12px;background:#ffd2e6;color:#a3004f;font-weight:800;font-size:15px}
+
+#ppgate{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:20px;background:rgba(11,37,69,.35);backdrop-filter:blur(10px)}
+.pp-card{display:grid;gap:12px;justify-items:center;width:min(100%,420px);padding:28px;border-radius:28px;background:rgba(255,255,255,.92);border:2px solid #fff;box-shadow:0 30px 80px rgba(10,60,120,.3);text-align:center;color:#0b2545}
+.pp-card b{font-size:26px}.pp-card p{margin:0;font-size:17px;color:#1d3a5c}
+.pp-card input{width:100%;min-height:56px;font-size:22px;text-align:center;border:3px solid #0b2545;border-radius:16px;padding:0 14px}
+.pp-card .cta{min-height:64px;width:100%;font-size:22px;margin-top:4px}
+</style>
+</main>
+
+<footer id="foot" hidden class="wrap mute" style="font-size:13px;padding-block:20px 40px;border-top:1px solid var(--line)">Targets are US daily recommendations by age and sex; packs stay under safe upper limits. No dairy, leafy greens or fish, except salmon in Van's packs. Food values are approximate averages. Not medical advice.</footer>
+
+<script>
+{
+const F=[{"n":"Eggland's Best egg","d":[0,"","Eggland's egg","Eggland's eggs"],"c":"eggs","v":[80,0,6,5,0.15,0.02,0.3,1.44,1,0.08,45,1,147,28,0.9,6,69,0.65,99,15,0.04,0.01,60,0,0.12],"k":60},{"n":"Goose egg","d":[0,"","goose egg","goose eggs"],"c":"eggs","v":[269,0,0,1.9,0,0.21,0.55,4.957,2.7,0.27,109,7.3,380,86,5.2,23,302,1.9,300,53,0.09,0.06,0,0,0.07],"k":266},{"n":"Duck egg","d":[0,"","duck egg","duck eggs"],"c":"eggs","v":[136,0,1.5,0.94,0,0.11,0.28,2.307,1.3,0.18,56,3.8,184,45,2.7,12,155,1.0,154,25.5,0.04,0.03,0,0,0.05],"k":130},{"n":"Quail egg","d":[0,"","quail egg","quail eggs"],"c":"eggs","v":[14,0,0,0,0,0,0.07,0.317,0.16,0,6,0.14,24,6,0.33,1,12,0.13,20,2.9,0,0,0,0,0.005],"k":14},{"n":"Beans, cooked","d":[1,"cup","beans","beans"],"c":"base","v":[1,0,0,0.15,5.7,0.42,0.1,3.87,0.42,0.12,256,0,56,46,3.6,120,611,1.9,241,2,0.36,0.76,0,15,0.18],"k":227},{"n":"Calcium-set tofu","d":[0.5,"cup","tofu","tofu"],"c":"base","v":[0,0,0,0,3,0.2,0,5.667,0,0.12,37,0,35,400,3.35,73,299,2,239,22,0.48,1.5,0,2.9,0.37],"k":180},{"n":"Fortified oat milk","d":[1,"cup","oat milk","oat milk"],"c":"base","v":[0,0,3.6,0,0,0,0.6,0.333,0,0,0,1.2,0,350,0,0,390,0,270,0,0,0,0,2,0],"k":120},{"n":"Maitake","d":[1,"cup","maitake","maitake"],"c":"mush","v":[0,0,20,0,0,0.1,0.17,4.767,0.19,0.04,15,0,36,0,0.2,7,143,0.5,52,1.5,0.18,0.04,0,1.9,0],"k":22},{"n":"Baby bella (sunned)","d":[1,"cup","baby bella (sunned)","baby bella (sunned)"],"c":"mush","v":[0,0,7,0,0,0,0.35,2.867,1.08,0.08,18,0.07,13,13,0.3,6,322,0.8,86,18.7,0.36,0.1,0,0.4,0],"k":16},{"n":"Walnuts","d":[1,"oz","walnuts","walnuts"],"c":"nuts","v":[0,0.4,0,0.2,0.8,0.1,0.04,1.1,0.16,0.15,28,0,11,28,0.8,45,125,0.9,98,1.4,0.45,0.97,0,1.9,2.5],"k":185},{"n":"Almonds","d":[1,"oz","almonds","almonds"],"c":"nuts","v":[0,0,0,7.3,0,0,0.32,2.0,0,0,12,0,0,76,1.1,77,208,0.9,137,0,0.29,0.6,0,3.5,0],"k":164},{"n":"Pili nuts","d":[1,"oz","pili nuts","pili nuts"],"c":"nuts","v":[0,0,0,7.4,0,0.26,0,1.0,0,0.03,17,0,0,41,1.0,85,142,0.84,161,0,0.27,0.65,0,0.5,0],"k":200},{"n":"Sunflower seeds","d":[1,"oz","sunflower seeds","sunflower seeds"],"c":"nuts","v":[0,0,0,7.4,0,0.41,0.1,3.933,0.3,0.38,64,0,15,22,1.5,91,180,1.4,185,15,0.5,0.55,0,2.4,0.02],"k":165},{"n":"Pumpkin seeds","d":[1,"oz","pumpkin seeds","pumpkin seeds"],"c":"nuts","v":[0,0,0,0.6,2,0,0.04,4.067,0,0.03,16,0,0,13,2.3,156,223,2.2,333,2.6,0.36,1.3,0,1.7,0.05],"k":160},{"n":"Whole sesame seeds","d":[1,"oz","sesame","sesame"],"c":"nuts","v":[0,0,0,0,0,0.22,0.07,3.133,0,0.22,27,0,0,277,4.1,99,131,2.2,176,9.6,1.15,0.69,0,3.3,0.1],"k":160},{"n":"Chia seeds","d":[2,"tbsp","chia","chia"],"c":"nuts","v":[0,0,0,0,0,0.17,0.05,4.5,0,0,0,0,0,179,2.2,95,115,1.3,244,15,0.26,0.76,0,9.8,5.0],"k":138},{"n":"Poppy seeds","d":[1,"tbsp","poppy seeds","poppy seeds"],"c":"nuts","v":[0,0,0,0,0,0,0,0.267,0,0,0,0,0,126,0.8,30,63,0.7,76,0,0.13,0.6,0,1.7,0.02],"k":46},{"n":"Brazil nut","d":[0,"","brazil nut","brazil nuts"],"c":"nuts","v":[0,0,0,0,0,0,0,0.117,0,0,0,0,0,8,0,19,0,0,36,68,0.09,0,0,0,0],"k":33},{"n":"Pine nuts","d":[1,"oz","pine nuts","pine nuts"],"c":"nuts","v":[0,0,0,2.6,15,0.1,0,1.7,0,0,10,0,0,0,1.6,71,169,1.8,163,0,0.37,2.5,0,1.0,0.05],"k":191},{"n":"Cashews","d":[1,"oz","cashews","cashews"],"c":"nuts","v":[0,0,0,0,9.7,0.12,0,1.333,0,0.12,7,0,0,10,1.9,82,187,1.6,168,5.6,0.62,0.46,0,0.9,0.02],"k":157},{"n":"Hazelnuts","d":[1,"oz","hazelnuts","hazelnuts"],"c":"nuts","v":[0,0,0,4.3,4,0.18,0,0.917,0,0.16,32,0,0,32,1.3,46,193,0.7,81,0,0.48,1.75,0,2.7,0.02],"k":178},{"n":"Pistachios","d":[1,"oz","pistachios","pistachios"],"c":"nuts","v":[7,0,0,0.6,3.7,0.24,0,1.167,0,0.48,14,0,0,30,1.1,34,285,0.6,139,0,0.37,0.34,0,3,0.07],"k":159},{"n":"Blueberries","d":[1,"cup","blueberries","blueberries"],"c":"fruit","v":[4,14.4,0,0.84,28.6,0.06,0.06,0.6,0.18,0.08,9,0,9,9,0.4,9,114,0.24,18,0,0.08,0.5,0,3.6,0.08],"k":84},{"n":"Kiwi","d":[0,"","kiwi","kiwis"],"c":"fruit","v":[0,64,0,1.0,27.8,0,0,0.0,0,0.04,17,0,0,23,0,12,215,0,0,0,0.09,0,0,2.1,0.04],"k":42},{"n":"Orange","d":[0,"","orange","oranges"],"c":"fruit","v":[20,98,0,0,0,0.16,0,0.0,0.46,0.11,55,0,0,74,0,18,333,0,0,0,0,0,0,4.4,0],"k":86},{"n":"Avocado","d":[0,"","avocado","avocadoes"],"c":"fruit","v":[14,20,0,4.2,42,0,0,4.233,2.8,0.52,162,0,28,24,1.1,58,974,1.3,104,0,0.38,0.28,0,13.4,0.25],"k":322},{"n":"Sweet potato","d":[0,"","sweet potato","sweet potatoes"],"c":"veg","v":[1096,22,0,0.8,0,0.12,0.12,2.283,1.0,0.33,7,0,15,43,0.8,31,542,0.4,62,0,0.18,0.56,0,3.8,0],"k":103},{"n":"Red bell pepper","d":[0,"","red bell pepper","red bell peppers"],"c":"veg","v":[188,152,0,1.9,6,0,0,1.2,0,0.36,56,0,0,0,0,0,250,0,0,0,0,0,0,2.6,0],"k":31},{"n":"Medjool date","d":[0,"","date","dates"],"c":"fruit","v":[0,0,0,0,0.6,0,0,0.4,0.19,0.06,4,0,2.4,15,0.2,13,167,0.1,15,0,0.09,0.07,0,1.6,0],"k":66},{"n":"Dried fig","d":[0,"","dried fig","dried figs"],"c":"fruit","v":[0,0,0,0,1.3,0,0,0.0,0,0,0,0,0,13.5,0.17,5.7,57,0,0,0,0,0,0,0.8,0],"k":21},{"n":"Prune","d":[0,"","prune","prunes"],"c":"fruit","v":[4,0,0,0,5.6,0,0,0.0,0,0.02,0,0,0,0,0,0,69,0,0,0,0.03,0.03,0,0.7,0],"k":23},{"n":"Guava","d":[0,"","guava","guavas"],"c":"fruit","v":[17,126,0,0,1.4,0,0,0.0,0,0,27,0,0,0,0,12,229,0,0,0,0.13,0,0,3,0],"k":37},{"n":"Passion fruit","d":[0,"","passion fruit","passion fruits"],"c":"fruit","v":[11,5,0,0,0,0,0,0.27,0,0,0,0,0,0,0.29,5,63,0,0,0,0,0,0,1.9,0],"k":17},{"n":"Dried mulberries","d":[1,"oz","dried mulberries","dried mulberries"],"c":"fruit","v":[0,50,0,0,8,0,0,0.0,0,0,0,0,0,100,2.0,0,280,0,0,0,0,0,0,4,0],"k":90},{"n":"Sea buckthorn purée","d":[1,"tbsp","sea buckthorn","sea buckthorn"],"c":"fruit","v":[30,60,0,0.5,0,0,0,0.0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.5,0],"k":12},{"n":"Baobab pulp","d":[20,"g","baobab","baobab"],"c":"fruit","v":[0,45,0,0,0,0.05,0,0.0,0,0,0,0,0,70,0.4,33,450,0,0,0,0,0.14,0,9,0],"k":50},{"n":"Acerola cherry","d":[0,"","acerola cherry","acerola cherrys"],"c":"fruit","v":[2,84,0,0,0,0,0,0.0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"k":2},{"n":"Iodized salt","d":[0.25,"tsp","iodized salt","iodized salt"],"c":"salt","v":[0,0,0,0,0,0,0,0.0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,76,0,0],"k":0},{"n":"Strawberries","d":[1,"cup","strawberries","strawberries"],"c":"fruit","v":[0,89,0,0,3.3,0,0,0.0,0,0.07,36,0,0,24,0.6,20,233,0,0,0,0,0.59,0,3,0.1],"k":49},{"n":"Raspberries","d":[1,"cup","raspberries","raspberries"],"c":"fruit","v":[0,32,0,1.07,9.6,0,0,0.0,0,0,26,0,0,31,0.85,27,186,0,0,0,0.11,0.82,0,8,0.15],"k":64},{"n":"Blackberries","d":[1,"cup","blackberries","blackberries"],"c":"fruit","v":[16,30,0,1.68,29,0,0,0.0,0,0,36,0,0,42,0.89,29,233,0,0,0,0.24,0.93,0,7.6,0.14],"k":62},{"n":"Black currants","d":[1,"cup","black currants","black currants"],"c":"fruit","v":[13,203,0,1.1,0,0,0,0.0,0.45,0.07,0,0,0,62,1.73,27,361,0,0,0,0.1,0.29,0,5,0],"k":71},{"n":"Gooseberries","d":[1,"cup","gooseberries","gooseberries"],"c":"fruit","v":[22,42,0,0.56,0,0,0,0.0,0,0,9,0,0,37,0,0,297,0,0,0,0.1,0.22,0,6.5,0],"k":66},{"n":"Elderberries, cooked","d":[1,"cup","elderberries (cooked)","elderberries (cooked)"],"c":"fruit","v":[44,52,0,0,0,0,0,0.0,0,0.33,0,0,0,55,2.3,0,406,0,0,0,0.09,0,0,10,0],"k":106},{"n":"Fresh mulberries","d":[1,"cup","fresh mulberries","fresh mulberries"],"c":"fruit","v":[0,51,0,0,10.9,0,0.14,0.0,0,0,0,0,0,55,2.59,25,272,0,0,0,0,0,0,2.4,0],"k":60},{"n":"Cranberries","d":[1,"cup","cranberries","cranberries"],"c":"fruit","v":[0,14,0,1.3,5,0,0,0.0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.27,0,3.6,0],"k":46},{"n":"Golden berries","d":[1,"cup","golden berries","golden berries"],"c":"fruit","v":[50,15.4,0,0,0,0.15,0,3.9,0,0,0,0,0,0,1.4,0,0,0,56,0,0,0,0,0,0],"k":74},{"n":"Cherries","d":[1,"cup","cherries","cherries"],"c":"fruit","v":[0,11,0,0,0,0,0,0.0,0,0,0,0,0,0,0,0,342,0,0,0,0.09,0,0,3.2,0],"k":97},{"n":"Papaya","d":[1,"cup","papaya","papaya"],"c":"fruit","v":[68,88,0,0.4,3.8,0,0,0.0,0,0,54,0,0,29,0,30,264,0,0,0,0,0,0,2.5,0],"k":62},{"n":"Mango","d":[1,"cup","mango","mango"],"c":"fruit","v":[89,60,0,1.5,6.9,0,0,0.0,0,0.2,71,0,0,0,0,17,277,0,0,0,0.18,0,0,2.6,0.08],"k":99},{"n":"Pineapple","d":[1,"cup","pineapple","pineapple"],"c":"fruit","v":[0,79,0,0,0,0.13,0,0.0,0,0.18,30,0,0,0,0,20,180,0,0,0,0.18,1.5,0,2.3,0],"k":82},{"n":"Banana","d":[0,"","banana","bananas"],"c":"fruit","v":[0,10,0,0,0,0,0.09,0.0,0,0.43,24,0,0,0,0,32,422,0,0,0,0,0.32,0,3.1,0],"k":105},{"n":"Grapefruit","d":[0,"","grapefruit","grapefruits"],"c":"fruit","v":[143,76,0,0,0,0,0,0.0,0,0,32,0,0,54,0,22,332,0,0,0,0,0,0,4,0],"k":104},{"n":"Clementine","d":[0,"","clementine","clementines"],"c":"fruit","v":[0,36,0,0,0,0,0,0.0,0,0,18,0,0,22,0,0,131,0,0,0,0,0,0,1.3,0],"k":35},{"n":"Pomegranate","d":[0,"","pomegranate","pomegranates"],"c":"fruit","v":[0,29,0,1.7,46,0.19,0,0.0,0,0.21,107,0,0,0,0,34,666,0,0,0,0.45,0,0,11,0],"k":234},{"n":"Carrot","d":[0,"","carrot","carrots"],"c":"veg","v":[509,3.6,0,0,8,0,0,0.0,0,0.08,0,0,0,0,0,0,195,0,0,0,0,0,0,1.7,0],"k":25},{"n":"Butternut squash, roasted","d":[1,"cup","butternut squash","butternut squash"],"c":"veg","v":[1144,31,0,2.6,2,0.15,0,2.0,0,0.25,39,0,0,84,1.2,59,582,0,0,0,0,0.35,0,6.6,0],"k":82},{"n":"Pumpkin purée","d":[1,"cup","pumpkin purée","pumpkin purée"],"c":"veg","v":[1906,10,0,2.6,39,0,0.13,0.0,0,0,0,0,0,64,3.4,56,505,0,0,0,0.27,0.36,0,7,0],"k":83},{"n":"Cantaloupe","d":[1,"cup","cantaloupe","cantaloupe"],"c":"fruit","v":[270,59,0,0,4,0,0,0.0,0,0.12,34,0,0,0,0,19,427,0,0,0,0,0,0,1.4,0],"k":54},{"n":"Dried apricots","d":[1,"oz","dried apricots","dried apricots"],"c":"fruit","v":[50,0,0,1.2,0,0,0,0.0,0,0,0,0,0,0,0.75,0,325,0,0,0,0.1,0,0,2,0],"k":67},{"n":"Wheat germ oil","d":[1,"tbsp","wheat germ oil","wheat germ oil"],"c":"extra","v":[0,0,0,20.3,3.8,0,0,0.0,0,0,0,0,2.7,0,0,0,0,0,0,0,0,0,0,0,0.94],"k":120},{"n":"Fortified soy milk","d":[1,"cup","soy milk","soy milk"],"c":"base","v":[150,0,2.9,0,0,0,0.5,1.667,0,0,21,2.7,0,300,0,39,300,0.6,105,7,0,0,0,1,0.2],"k":100},{"n":"Fortified orange juice","d":[1,"cup","fortified OJ","fortified OJ"],"c":"base","v":[0,124,2.5,0,0,0.22,0,0.0,0,0.1,74,0,0,350,0,27,450,0,0,0,0,0,0,0,0],"k":117},{"n":"Red palm oil","d":[1,"tbsp","red palm oil","red palm oil"],"c":"extra","v":[476,0,0,2,0,0,0,0.0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.03],"k":120},{"n":"Soybean oil","d":[1,"tbsp","soybean oil","soybean oil"],"c":"extra","v":[0,0,0,1.1,25,0,0,0.0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.9],"k":120},{"n":"Lichen D3 drop","d":[0,"","lichen D3 drop","lichen D3 drops"],"c":"extra","v":[0,0,25,0,0,0,0,0.0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"k":0},{"n":"Vitamin D bread","d":[3,"slices","vitamin d bread","vitamin d bread"],"c":"extra","v":[0,0,10,0,0,0.5,0.3,6.067,0,0,170,0,0,150,3.6,25,115,0.7,100,25,0,0.5,0,2.7,0],"k":265},{"n":"Ground flaxseed","d":[2,"tbsp","ground flaxseed","ground flaxseed"],"c":"nuts","v":[0,0,0,0,0,0.23,0,0.9,0,0.07,12,0,0,36,0.8,55,114,0.6,90,3.5,0.17,0.35,0,3.8,3.2],"k":75},{"n":"Hemp hearts","d":[3,"tbsp","hemp hearts","hemp hearts"],"c":"nuts","v":[0,0,0,0.3,0,0.38,0,4.8,0,0.18,33,0,0,21,2.4,210,360,3,495,0,0.48,2.3,0,1.2,2.6],"k":166},{"n":"Salmon (e.g. Trader Joe's)","d":[1,"oz","salmon","salmon"],"c":"base","v":[14,0,3.7,0,0,0.06,0.04,3.467,0.43,0.18,7,0.8,26,3,0.1,8,109,0.12,70,11.6,0.01,0,0,0,0.03],"k":58},{"n":"Chicken nuggets","d":[4,"","chicken nuggets","chicken nuggets"],"c":"base","v":[0,0,0,0.8,5,0.06,0.06,5.5,0.5,0.2,20,0.1,30,10,0.6,15,170,0.6,150,10,0.05,0.1,0,0.5,0.15],"k":190},{"n":"Whole milk","d":[1,"cup","whole milk","whole milk"],"c":"base","v":[79,0,2.9,0,0,0.1,0.41,2.033,0.9,0.09,12,1.1,34,276,0,24,322,0.9,205,9,0,0,85,0,0.05],"k":149},{"n":"Black bean brownie","d":[0,"","black bean brownie","black bean brownies"],"c":"base","v":[20.125,0.0,1.5,1.915,3.45,0.058,0.254,0.844,0.302,0.035,43.25,0.25,43.75,29.07,1.373,37.81,189.758,0.913,86.002,4.033,0.226,0.661,15.0,3.112,0.041],"k":148},{"n":"Edamame","d":[1,"cup","edamame","edamame"],"c":"base","v":[14,9.5,0,1.1,41,0.31,0.24,5.233,0.6,0.16,482,0,87,98,3.5,99,676,2.1,262,1.2,0.54,1.6,0,8,0.55],"k":188},{"n":"Cacao nibs","d":[1,"oz","cacao nibs","cacao nibs"],"c":"nuts","v":[0,0,0,0.1,1,0.02,0.03,0.967,0,0,6,0,0,19,1.96,75,215,0.93,103,2,0.56,0.54,0,8,0.01],"k":175},{"n":"Pecans","d":[1,"oz","pecans","pecans"],"c":"nuts","v":[1,0.3,0,0.4,1,0.19,0.04,0.763,0.24,0.06,6,0,11,20,0.7,34,116,1.3,79,1.1,0.34,1.3,0,2.7,0.28],"k":196},{"n":"Macadamias","d":[1,"oz","macadamias","macadamias"],"c":"nuts","v":[0,0,0,0.15,0,0.34,0.05,1.017,0.2,0.08,3,0,13,24,1.0,37,104,0.4,53,1.0,0.21,1.2,0,2.4,0.06],"k":204},{"n":"Peanut butter","d":[2,"tbsp","peanut butter","peanut butter"],"c":"nuts","v":[0,0,0,2.9,0,0.05,0.06,5.4,0.36,0.18,24,0,20,15,0.6,54,179,0.9,107,1.7,0.15,0.5,0,1.6,0.02],"k":190},{"n":"Watermelon seeds","d":[1,"oz","watermelon seeds","watermelon seeds"],"c":"nuts","v":[0,0,0,0,0,0.05,0.04,2.833,0,0,16,0,0,15,2.0,146,181,2.9,214,0,0.19,0.45,0,0,0.0],"k":158},{"n":"Watermelon","d":[1,"cup","watermelon","watermelon"],"c":"fruit","v":[43,12.3,0,0.08,0,0.05,0.03,0.45,0.34,0.07,5,0,6,11,0.37,15,170,0.15,17,0.6,0.06,0.06,0,0.6,0],"k":46},{"n":"Apple","d":[0,"","apple","apples"],"c":"fruit","v":[5,8.4,0,0.33,4,0.03,0.05,0.19,0.11,0.07,5,0,6,11,0.22,9,195,0.07,20,0,0.05,0.06,0,4.4,0.02],"k":95},{"n":"Lean ground beef","d":[3,"oz","lean ground beef","lean ground beef"],"c":"base","v":[0,0,0,0.4,1,0.04,0.15,8.8,0.55,0.3,7,2.2,70,10,2.3,19,300,5.6,180,18,0.07,0.01,0,0,0.02],"k":184},{"n":"Ground turkey","d":[3,"oz","ground turkey","ground turkey"],"c":"base","v":[0,0,0,0,0,0,0.2,10.7,0.8,0.35,8,1.1,70,20,1.2,22,260,3.2,190,25,0.06,0,0,0,0.02],"k":180},{"n":"Chicken drumstick","d":[3,"oz","chicken drumstick meat","chicken drumstick meat"],"c":"base","v":[0,0,0,0,0,0,0.2,9.4,1.0,0.33,7,0.3,66,10,1.1,20,220,2.4,160,22,0.07,0,0,0,0.02],"k":145},{"n":"Green peas","d":[1,"cup","green peas","green peas"],"c":"veg","v":[67,22.7,0,0.2,41,0.41,0.24,4.2,0.24,0.35,101,0,44,43,2.5,62,434,1.9,187,3,0.28,0.84,0,8.8,0.03],"k":134},{"n":"Sweet corn","d":[1,"cup","sweet corn","sweet corn"],"c":"veg","v":[21,9,0,0.1,0.5,0.15,0.09,3.4,1.3,0.23,38,0,47,4,0.74,43,359,1.0,128,0.3,0.08,0.27,0,4.6,0.03],"k":177},{"n":"Broccoli","d":[1,"cup","broccoli","broccoli"],"c":"veg","v":[120,101,0,2.3,220,0.1,0.19,1.2,0.96,0.31,168,0,63,62,1.0,33,457,0.7,105,2.5,0.1,0.3,0,5.1,0.19],"k":55},{"n":"Cauliflower","d":[1,"cup","cauliflower","cauliflower"],"c":"veg","v":[0,55,0,0.1,17,0,0,0,0.63,0.2,55,0,49,20,0,11,176,0,40,0,0,0.16,0,2.9,0.04],"k":29},{"n":"Chickpeas","d":[1,"cup","chickpeas","chickpeas"],"c":"base","v":[2,2,0,0.6,6.6,0.19,0.1,3.2,0.47,0.23,282,0,70,80,4.7,79,477,2.5,276,6,0.58,1.7,0,12.5,0.07],"k":269},{"n":"Rolled oats","d":[0.5,"cup","rolled oats (dry)","rolled oats (dry)"],"c":"base","v":[0,0,0,0.17,0,0.19,0.06,1.6,0.46,0.05,13,0,16,21,1.7,55,145,1.5,166,11.5,0.16,1.97,0,4,0.04],"k":150},{"n":"Fortified cereal","d":[1,"cup","fortified cereal","fortified cereal"],"c":"base","v":[90,6,2,0,0,0.3,0.3,4,0,0.4,100,0.6,10,100,8,30,150,3.75,100,0,0.1,0.7,0,3,0.02],"k":110},{"n":"Popcorn","d":[3,"cups","popcorn","popcorn"],"c":"base","v":[0,0,0,0.1,0.3,0.02,0.02,0.7,0,0.05,7,0,3,0,0.8,35,79,0.8,87,2,0.07,0.3,0,3.5,0.0],"k":93}];
+const P=[{"g":"Starter packs","s":"Goose & berries","tags":["Starter packs"],"it":[[1,2],[5,2],[7,2],[12,1],[22,2],[23,3],[26,2],[37,3]],"n":8,"k":1600,"o":1.2,"id":1},{"g":"Starter packs","s":"Duck & mulberry","tags":["Starter packs"],"it":[[2,3],[5,2],[7,2],[12,2],[23,3],[26,2],[33,2],[37,3]],"n":8,"k":1640,"o":1.1,"id":2},{"g":"Starter packs","s":"Goose & avocado","tags":["Starter packs"],"it":[[1,2],[5,2],[7,2],[11,1],[25,1],[23,2],[26,2],[37,3]],"n":8,"k":1750,"o":1.2,"id":3},{"g":"Starter packs","s":"Duck & baby bella","tags":["Starter packs"],"it":[[2,3],[5,2],[8,2],[12,2],[25,1],[23,2],[26,2],[37,3]],"n":8,"k":1720,"o":1.3,"id":4},{"g":"Starter packs","s":"Goose + duck","tags":["Starter packs"],"it":[[1,2],[2,2],[5,2],[7,2],[12,1],[25,1],[23,2],[37,3]],"n":8,"k":1770,"o":1.3,"id":5},{"g":"Starter packs","s":"Seven-food day","tags":["Starter packs"],"it":[[0,3],[5,2],[7,2],[14,2],[23,2],[25,1],[26,2]],"n":7,"k":1520,"o":1.6,"id":6},{"g":"Starter packs","s":"No-cook seeds","tags":["Starter packs","No mushrooms"],"it":[[0,4],[12,2],[14,2],[15,2],[23,3],[25,1],[26,1]],"n":7,"k":1720,"o":11.1,"id":7},{"g":"By egg type","s":"Goose eggs","tags":["By egg type"],"it":[[1,2],[5,2],[7,2],[12,1],[22,2],[23,3],[26,1],[37,3]],"n":8,"k":1500,"o":1.2,"id":8},{"g":"By egg type","s":"Goose eggs","tags":["By egg type"],"it":[[1,2],[5,2],[7,2],[11,1],[23,2],[25,1],[26,1],[37,3]],"n":8,"k":1640,"o":1.2,"id":9},{"g":"By egg type","s":"Goose eggs","tags":["By egg type","No kiwi","Needs walnuts"],"it":[[1,1],[6,1],[8,2],[14,2],[20,2],[22,2],[25,1],[26,2],[37,3]],"n":9,"k":1790,"o":0.7,"id":10},{"g":"By egg type","s":"Goose eggs","tags":["By egg type"],"it":[[1,2],[4,1],[5,2],[7,2],[10,2],[23,3],[27,1],[32,4],[37,3]],"n":9,"k":1720,"o":1.2,"id":11},{"g":"By egg type","s":"Goose eggs","tags":["By egg type","Needs walnuts"],"it":[[1,2],[7,1],[12,2],[14,2],[23,3],[26,2],[33,2],[37,3]],"n":8,"k":1720,"o":0.5,"id":12},{"g":"By egg type","s":"Goose eggs","tags":["By egg type","No kiwi"],"it":[[1,2],[5,2],[7,2],[10,1],[18,2],[22,2],[24,2],[27,1],[37,3]],"n":9,"k":1850,"o":1.1,"id":13},{"g":"By egg type","s":"Goose eggs","tags":["By egg type"],"it":[[1,2],[6,1],[8,2],[12,2],[15,2],[23,3],[26,2],[30,3],[37,3]],"n":9,"k":1690,"o":10.3,"id":14},{"g":"By egg type","s":"Goose eggs","tags":["By egg type"],"it":[[1,2],[7,2],[14,2],[15,2],[20,2],[23,3],[27,1],[31,3],[37,3]],"n":9,"k":1800,"o":10.5,"id":15},{"g":"By egg type","s":"Goose eggs","tags":["By egg type","No kiwi","Needs walnuts"],"it":[[1,2],[6,2],[8,2],[11,2],[13,2],[22,2],[25,1],[26,2],[37,3]],"n":9,"k":2220,"o":0.7,"id":16},{"g":"By egg type","s":"Goose eggs","tags":["By egg type","Needs walnuts"],"it":[[1,2],[5,2],[7,2],[12,2],[23,3],[27,1],[29,4],[34,2],[37,3]],"n":9,"k":1530,"o":1,"id":17},{"g":"By egg type","s":"Goose eggs","tags":["By egg type","No kiwi","Needs walnuts"],"it":[[1,2],[4,2],[6,2],[8,2],[18,2],[22,2],[25,1],[26,2],[37,3]],"n":9,"k":2340,"o":1,"id":18},{"g":"By egg type","s":"Goose eggs","tags":["By egg type","Needs walnuts"],"it":[[1,2],[5,2],[7,2],[20,2],[23,3],[26,2],[28,4],[37,3]],"n":8,"k":1890,"o":1,"id":19},{"g":"By egg type","s":"Goose eggs","tags":["By egg type","No kiwi"],"it":[[1,2],[5,2],[7,2],[11,1],[18,2],[22,2],[24,2],[27,1],[37,3]],"n":9,"k":1890,"o":1.1,"id":20},{"g":"By egg type","s":"Goose eggs","tags":["By egg type","Needs walnuts"],"it":[[1,2],[6,2],[8,2],[12,2],[19,2],[23,3],[26,2],[28,4],[37,3]],"n":9,"k":2040,"o":0.3,"id":21},{"g":"By egg type","s":"Duck eggs","tags":["By egg type"],"it":[[2,3],[5,2],[7,2],[12,2],[23,3],[26,2],[30,2],[37,3]],"n":8,"k":1500,"o":1.1,"id":22},{"g":"By egg type","s":"Duck eggs · Fewest foods","tags":["By egg type","Needs walnuts","Fewest foods"],"it":[[2,3],[8,2],[12,2],[14,2],[23,3],[26,2],[33,2],[37,3]],"n":8,"k":1580,"o":0.5,"id":23},{"g":"By egg type","s":"Duck eggs","tags":["By egg type","No kiwi"],"it":[[2,3],[5,2],[7,2],[10,1],[22,2],[25,1],[26,2],[37,3]],"n":8,"k":1650,"o":1.3,"id":24},{"g":"By egg type","s":"Duck eggs","tags":["By egg type","No kiwi","Needs walnuts"],"it":[[2,3],[8,2],[11,1],[14,2],[16,2],[22,2],[25,1],[26,2],[37,3]],"n":9,"k":1730,"o":0.8,"id":25},{"g":"By egg type","s":"Duck eggs","tags":["By egg type","Needs walnuts"],"it":[[2,3],[4,2],[6,2],[7,2],[20,2],[23,3],[26,2],[27,1],[37,3]],"n":9,"k":1850,"o":0.7,"id":26},{"g":"By egg type","s":"Duck eggs","tags":["By egg type"],"it":[[2,3],[5,2],[7,2],[12,2],[19,1],[23,3],[26,2],[37,3]],"n":8,"k":1610,"o":1.1,"id":27},{"g":"By egg type","s":"Duck eggs · Summer","tags":["By egg type","No kiwi","Summer"],"it":[[2,3],[5,2],[8,2],[12,1],[22,2],[25,1],[26,2],[37,3]],"n":8,"k":1640,"o":1.3,"id":28},{"g":"By egg type","s":"Duck eggs","tags":["By egg type","Needs walnuts"],"it":[[2,3],[8,2],[10,2],[14,2],[18,2],[23,3],[24,2],[26,2],[37,3]],"n":9,"k":1960,"o":0.6,"id":29},{"g":"By egg type","s":"Duck eggs","tags":["By egg type","Needs walnuts"],"it":[[2,3],[4,1],[6,2],[7,2],[13,2],[20,2],[23,3],[26,2],[37,3]],"n":9,"k":1910,"o":0.6,"id":30},{"g":"By egg type","s":"Duck eggs","tags":["By egg type","No kiwi"],"it":[[2,3],[5,2],[7,2],[11,2],[22,2],[25,1],[26,2],[37,3]],"n":8,"k":1890,"o":1.3,"id":31},{"g":"By egg type","s":"Duck eggs","tags":["By egg type"],"it":[[2,3],[4,2],[8,2],[10,2],[15,2],[23,3],[26,2],[33,2],[37,3]],"n":9,"k":1990,"o":10.6,"id":32},{"g":"By egg type","s":"Duck eggs","tags":["By egg type","No kiwi"],"it":[[2,3],[5,2],[8,2],[12,2],[22,2],[26,2],[30,6],[31,2],[37,3]],"n":9,"k":1700,"o":1.1,"id":33},{"g":"By egg type","s":"Duck eggs","tags":["By egg type","No kiwi","Needs walnuts"],"it":[[2,3],[7,1],[11,1],[14,2],[16,2],[22,2],[25,1],[26,2],[37,3]],"n":9,"k":1720,"o":0.8,"id":34},{"g":"By egg type","s":"Quail eggs","tags":["By egg type","Needs walnuts"],"it":[[3,11],[4,2],[6,2],[7,2],[12,2],[23,3],[26,2],[33,2],[37,3]],"n":9,"k":1730,"o":0.6,"id":35},{"g":"By egg type","s":"Quail eggs","tags":["By egg type"],"it":[[3,10],[4,2],[5,2],[6,1],[8,2],[12,2],[23,3],[26,2],[37,3]],"n":9,"k":1770,"o":1.3,"id":36},{"g":"By egg type","s":"Quail eggs","tags":["By egg type"],"it":[[3,11],[4,2],[5,2],[6,1],[7,2],[12,2],[23,3],[26,2],[37,3]],"n":9,"k":1790,"o":1.3,"id":37},{"g":"By egg type","s":"Mixed goose + duck · Almonds · Fewest foods","tags":["By egg type","By nut or seed","Fewest foods"],"it":[[1,2],[2,2],[5,2],[7,2],[10,1],[23,2],[25,1],[37,3]],"n":8,"k":1770,"o":1.3,"id":38},{"g":"By egg type","s":"Mixed goose + duck","tags":["By egg type","No kiwi","Needs walnuts"],"it":[[1,2],[2,2],[6,2],[7,2],[18,2],[22,2],[25,1],[35,2],[37,3]],"n":9,"k":2050,"o":0.8,"id":39},{"g":"By egg type","s":"Mixed goose + duck","tags":["By egg type"],"it":[[1,2],[2,2],[8,2],[10,2],[14,2],[15,2],[23,3],[30,3],[37,3]],"n":9,"k":1940,"o":10.6,"id":40},{"g":"By egg type","s":"Mixed goose + duck","tags":["By egg type"],"it":[[1,2],[2,2],[8,2],[12,2],[15,2],[16,2],[23,3],[33,2],[37,3]],"n":9,"k":1830,"o":10.4,"id":41},{"g":"By egg type","s":"Mixed goose + duck","tags":["By egg type","Needs walnuts"],"it":[[1,2],[2,2],[7,2],[12,2],[14,2],[23,3],[33,2],[37,3]],"n":8,"k":1790,"o":0.6,"id":42},{"g":"By egg type","s":"Mixed goose + duck","tags":["By egg type","Needs walnuts"],"it":[[1,2],[2,3],[7,2],[13,2],[14,2],[20,2],[23,3],[29,6],[37,3]],"n":9,"k":2210,"o":0.8,"id":43},{"g":"By egg type","s":"Mixed goose + duck","tags":["By egg type","No kiwi"],"it":[[1,2],[2,3],[5,2],[7,2],[18,2],[25,1],[30,4],[34,2],[37,3]],"n":9,"k":2150,"o":1.4,"id":44},{"g":"By egg type","s":"Mixed goose + duck","tags":["By egg type"],"it":[[1,2],[2,2],[6,1],[8,2],[12,2],[15,2],[19,2],[23,3],[37,3]],"n":9,"k":1990,"o":10.4,"id":45},{"g":"By egg type","s":"Mixed goose + duck","tags":["By egg type","No kiwi","Needs walnuts"],"it":[[1,2],[2,2],[8,2],[10,2],[14,2],[22,2],[25,1],[35,1],[37,3]],"n":9,"k":2010,"o":0.9,"id":46},{"g":"By egg type","s":"Mixed goose + duck","tags":["By egg type","No kiwi","Needs walnuts"],"it":[[1,2],[2,3],[6,2],[8,2],[12,2],[22,2],[25,1],[36,1],[37,3]],"n":9,"k":2020,"o":0.7,"id":47},{"g":"By egg type","s":"Eggland's Best","tags":["By egg type"],"it":[[0,3],[5,2],[7,2],[14,2],[23,2],[25,1],[26,1]],"n":7,"k":1410,"o":1.6,"id":48},{"g":"By egg type","s":"Eggland's Best","tags":["By egg type","No kiwi"],"it":[[0,4],[8,1],[14,2],[15,2],[22,2],[25,1],[26,2]],"n":7,"k":1550,"o":11.1,"id":49},{"g":"By egg type","s":"Eggland's Best","tags":["By egg type"],"it":[[0,3],[4,2],[5,2],[7,2],[23,3],[26,2],[33,1]],"n":7,"k":1460,"o":1.6,"id":50},{"g":"By egg type","s":"Eggland's Best","tags":["By egg type","No mushrooms"],"it":[[0,4],[12,2],[14,2],[15,2],[19,2],[23,3],[26,2]],"n":7,"k":1810,"o":10.9,"id":51},{"g":"By egg type","s":"Eggland's Best","tags":["By egg type","No kiwi","No mushrooms"],"it":[[0,4],[5,2],[12,2],[13,2],[22,2],[25,1],[26,2]],"n":7,"k":1950,"o":1.8,"id":52},{"g":"By egg type","s":"Eggland's Best","tags":["By egg type"],"it":[[0,3],[4,2],[5,2],[7,2],[16,2],[23,3],[26,2]],"n":7,"k":1460,"o":1.6,"id":53},{"g":"By egg type","s":"Eggland's Best","tags":["By egg type","No kiwi","No mushrooms"],"it":[[0,4],[14,2],[15,2],[21,1],[22,2],[25,1],[26,2]],"n":7,"k":1690,"o":11.2,"id":54},{"g":"By egg type","s":"Eggland's Best","tags":["By egg type","No kiwi"],"it":[[0,3],[4,2],[6,2],[8,2],[18,2],[25,1],[26,2],[33,2]],"n":8,"k":2000,"o":1.1,"id":55},{"g":"By egg type","s":"Eggland's Best","tags":["By egg type"],"it":[[0,4],[4,2],[5,2],[7,2],[23,3],[26,2],[32,2]],"n":7,"k":1460,"o":1.7,"id":56},{"g":"By egg type","s":"Eggland's Best","tags":["By egg type","No kiwi","No mushrooms"],"it":[[0,4],[10,1],[14,2],[15,2],[22,2],[25,1],[26,2]],"n":7,"k":1700,"o":11.1,"id":57},{"g":"By berry","s":"Strawberries","tags":["By berry"],"it":[[2,3],[5,2],[7,2],[12,2],[23,3],[26,1],[37,3],[38,3]],"n":8,"k":1500,"o":1.4,"id":58},{"g":"By berry","s":"Strawberries","tags":["By berry"],"it":[[1,2],[5,2],[7,2],[10,2],[23,3],[26,2],[37,3],[38,3]],"n":8,"k":1740,"o":1.3,"id":59},{"g":"By berry","s":"Strawberries","tags":["By berry"],"it":[[1,2],[2,2],[7,2],[14,1],[15,2],[20,2],[23,3],[37,3],[38,3]],"n":9,"k":1900,"o":10.8,"id":60},{"g":"By berry","s":"Raspberries","tags":["By berry"],"it":[[2,3],[5,2],[7,2],[12,2],[23,3],[26,1],[37,3],[39,1]],"n":8,"k":1420,"o":1.2,"id":61},{"g":"By berry","s":"Raspberries","tags":["By berry","Needs walnuts"],"it":[[1,2],[7,2],[10,2],[14,2],[23,3],[26,2],[37,3],[39,3]],"n":8,"k":1750,"o":0.9,"id":62},{"g":"By berry","s":"Raspberries","tags":["By berry","No kiwi"],"it":[[1,2],[2,3],[6,1],[8,2],[15,2],[18,2],[25,1],[37,3],[39,3]],"n":9,"k":2250,"o":11.1,"id":63},{"g":"By berry","s":"Blackberries · Sunflower seeds · Fewest foods · Summer","tags":["By berry","No kiwi","By nut or seed","Fewest foods","Summer"],"it":[[2,3],[5,2],[7,2],[12,1],[26,1],[27,1],[37,3],[40,3]],"n":8,"k":1280,"o":1.3,"id":64},{"g":"By berry","s":"Blackberries","tags":["By berry","Needs walnuts"],"it":[[2,3],[7,2],[10,2],[14,2],[23,3],[26,2],[37,3],[40,3]],"n":8,"k":1600,"o":0.9,"id":65},{"g":"By berry","s":"Blackberries","tags":["By berry","No kiwi"],"it":[[1,2],[3,12],[6,1],[8,2],[12,2],[15,2],[30,4],[37,3],[40,3]],"n":9,"k":1740,"o":10.7,"id":66},{"g":"By berry","s":"Black currants","tags":["By berry"],"it":[[2,3],[5,2],[7,2],[12,2],[23,3],[26,1],[30,2],[37,3],[41,1]],"n":9,"k":1470,"o":1.1,"id":67},{"g":"By berry","s":"Black currants","tags":["By berry"],"it":[[1,2],[2,3],[8,2],[14,2],[15,2],[18,2],[23,3],[37,3],[41,2]],"n":9,"k":2200,"o":10.7,"id":68},{"g":"By berry","s":"Black currants","tags":["By berry"],"it":[[1,2],[2,2],[5,2],[7,2],[23,3],[25,1],[27,1],[37,3],[41,2]],"n":9,"k":1820,"o":1.4,"id":69},{"g":"By berry","s":"Gooseberries","tags":["By berry"],"it":[[2,3],[5,2],[7,2],[12,2],[23,3],[26,2],[30,2],[37,3],[42,1]],"n":9,"k":1570,"o":1.1,"id":70},{"g":"By berry","s":"Gooseberries","tags":["By berry","Needs walnuts"],"it":[[1,2],[4,2],[7,2],[10,2],[14,2],[23,3],[27,1],[37,3],[42,2]],"n":9,"k":1970,"o":0.8,"id":71},{"g":"By berry","s":"Gooseberries","tags":["By berry"],"it":[[2,3],[5,2],[8,2],[12,2],[23,2],[25,1],[26,1],[37,3],[42,1]],"n":9,"k":1690,"o":1.3,"id":72},{"g":"By berry","s":"Elderberries","tags":["By berry"],"it":[[2,3],[5,2],[7,2],[12,2],[23,3],[26,1],[30,2],[37,3],[43,1]],"n":9,"k":1500,"o":1.1,"id":73},{"g":"By berry","s":"Elderberries","tags":["By berry"],"it":[[1,2],[5,1],[7,2],[15,2],[20,2],[23,3],[27,1],[37,3],[43,1]],"n":9,"k":1650,"o":10.7,"id":74},{"g":"By berry","s":"Elderberries","tags":["By berry","Needs walnuts"],"it":[[1,2],[6,2],[8,2],[12,2],[23,3],[25,1],[26,1],[37,3],[43,2]],"n":9,"k":1900,"o":0.6,"id":75},{"g":"By berry","s":"Fresh mulberries","tags":["By berry"],"it":[[2,3],[5,2],[7,2],[12,2],[23,3],[26,1],[37,3],[44,2]],"n":8,"k":1470,"o":1.1,"id":76},{"g":"By berry","s":"Fresh mulberries","tags":["By berry","No kiwi","Needs walnuts"],"it":[[1,2],[2,2],[8,2],[10,1],[14,2],[18,2],[25,1],[37,3],[44,3]],"n":9,"k":2190,"o":0.8,"id":77},{"g":"By berry","s":"Fresh mulberries","tags":["By berry","Needs walnuts"],"it":[[1,2],[2,3],[7,2],[12,2],[14,2],[23,3],[37,3],[44,3]],"n":8,"k":1920,"o":0.7,"id":78},{"g":"By berry","s":"Golden berries","tags":["By berry"],"it":[[2,3],[5,2],[7,1],[12,2],[23,3],[26,2],[30,2],[37,3],[46,1]],"n":9,"k":1550,"o":1.1,"id":79},{"g":"By berry","s":"Golden berries","tags":["By berry","Needs walnuts"],"it":[[1,2],[4,2],[6,2],[8,2],[20,2],[23,3],[27,1],[37,3],[46,2]],"n":9,"k":1920,"o":0.7,"id":80},{"g":"By berry","s":"Golden berries","tags":["By berry"],"it":[[1,1],[2,3],[5,2],[7,1],[10,1],[23,2],[25,1],[37,3],[46,2]],"n":9,"k":1760,"o":1.3,"id":81},{"g":"By berry","s":"Cranberries · Winter","tags":["By berry","Needs walnuts","Winter"],"it":[[1,2],[5,2],[7,2],[12,1],[23,3],[26,2],[37,3],[45,2]],"n":8,"k":1520,"o":1,"id":82},{"g":"By berry","s":"Cranberries","tags":["By berry"],"it":[[1,2],[2,3],[8,2],[14,2],[15,2],[18,2],[23,3],[37,3],[45,2]],"n":9,"k":2150,"o":10.7,"id":83},{"g":"By berry","s":"Cranberries","tags":["By berry","No kiwi"],"it":[[2,3],[5,2],[7,2],[20,2],[25,1],[26,2],[30,6],[37,3],[45,2]],"n":9,"k":1910,"o":1.2,"id":84},{"g":"By berry","s":"Cherries","tags":["By berry"],"it":[[2,3],[5,2],[7,2],[12,2],[23,3],[26,2],[30,2],[37,3],[47,1]],"n":9,"k":1600,"o":1.1,"id":85},{"g":"By berry","s":"Cherries","tags":["By berry","Needs walnuts"],"it":[[1,2],[2,3],[7,2],[10,2],[14,2],[23,3],[25,1],[37,3],[47,1]],"n":9,"k":2160,"o":0.9,"id":86},{"g":"By berry","s":"Cherries","tags":["By berry"],"it":[[2,3],[5,2],[8,2],[12,2],[18,1],[23,3],[26,2],[37,3],[47,1]],"n":9,"k":1730,"o":1.1,"id":87},{"g":"By nut or seed","s":"Walnuts","tags":["By nut or seed"],"it":[[2,3],[5,2],[7,2],[9,1],[23,3],[25,1],[26,2],[37,3],[40,3]],"n":9,"k":1820,"o":4.2,"id":88},{"g":"By nut or seed","s":"Walnuts","tags":["By nut or seed","No kiwi"],"it":[[1,2],[5,2],[7,2],[9,1],[22,2],[25,1],[27,1],[37,3],[40,3]],"n":9,"k":1830,"o":4.2,"id":89},{"g":"By nut or seed","s":"Almonds","tags":["By nut or seed","No kiwi"],"it":[[1,2],[5,2],[7,2],[10,1],[26,2],[27,1],[37,3],[40,3]],"n":8,"k":1520,"o":1.3,"id":90},{"g":"By nut or seed","s":"Pili nuts","tags":["By nut or seed","No kiwi"],"it":[[2,3],[5,2],[7,2],[11,1],[25,1],[26,1],[37,3],[40,2]],"n":8,"k":1540,"o":1.4,"id":91},{"g":"By nut or seed","s":"Pili nuts","tags":["By nut or seed","No kiwi"],"it":[[1,2],[5,2],[7,2],[8,2],[11,2],[27,1],[37,3],[40,3]],"n":8,"k":1580,"o":1.3,"id":92},{"g":"By nut or seed","s":"Sunflower seeds","tags":["By nut or seed"],"it":[[2,3],[5,2],[8,2],[12,2],[22,1],[23,3],[26,2],[37,3]],"n":8,"k":1530,"o":1.1,"id":93},{"g":"By nut or seed","s":"Pumpkin seeds","tags":["By nut or seed","No kiwi"],"it":[[1,2],[2,3],[5,2],[7,2],[13,2],[25,1],[37,3],[40,3]],"n":8,"k":2150,"o":1.8,"id":94},{"g":"By nut or seed","s":"Pumpkin seeds","tags":["By nut or seed"],"it":[[1,2],[5,2],[7,2],[13,1],[23,3],[26,2],[37,3],[40,3],[45,2]],"n":9,"k":1710,"o":1.5,"id":95},{"g":"By nut or seed","s":"Whole sesame seeds","tags":["By nut or seed"],"it":[[1,2],[7,2],[14,2],[23,3],[26,2],[37,3],[39,3],[40,3]],"n":8,"k":1610,"o":1.3,"id":96},{"g":"By nut or seed","s":"Whole sesame seeds · No tofu","tags":["By nut or seed","No kiwi","No tofu"],"it":[[1,2],[2,3],[7,2],[14,2],[25,1],[37,3],[40,3],[41,2]],"n":8,"k":1940,"o":1.2,"id":97},{"g":"By nut or seed","s":"Chia seeds","tags":["By nut or seed"],"it":[[1,2],[5,1],[7,2],[15,1],[23,3],[26,2],[37,3],[39,3],[40,3]],"n":9,"k":1600,"o":6.5,"id":98},{"g":"By nut or seed","s":"Chia seeds","tags":["By nut or seed","No kiwi"],"it":[[1,2],[2,3],[6,1],[8,2],[15,2],[22,2],[25,1],[37,3],[40,3]],"n":9,"k":2030,"o":11.1,"id":99},{"g":"By nut or seed","s":"Poppy seeds","tags":["By nut or seed","No kiwi"],"it":[[1,2],[5,2],[7,2],[16,1],[25,1],[26,2],[27,1],[37,3],[40,3]],"n":9,"k":1730,"o":1.6,"id":100},{"g":"By nut or seed","s":"Poppy seeds","tags":["By nut or seed","No kiwi"],"it":[[1,2],[2,2],[5,2],[7,2],[16,1],[22,2],[25,1],[37,3],[40,3]],"n":9,"k":1920,"o":1.8,"id":101},{"g":"By nut or seed","s":"Pine nuts","tags":["By nut or seed"],"it":[[2,3],[5,2],[7,2],[18,2],[23,3],[25,1],[26,2],[37,3]],"n":8,"k":1830,"o":1.4,"id":102},{"g":"By nut or seed","s":"Pine nuts","tags":["By nut or seed","No kiwi","Needs walnuts"],"it":[[1,2],[2,2],[6,2],[7,2],[18,2],[26,2],[37,3],[40,3]],"n":8,"k":1850,"o":0.8,"id":103},{"g":"By nut or seed","s":"Cashews","tags":["By nut or seed"],"it":[[2,3],[5,2],[7,2],[19,1],[23,3],[25,1],[26,2],[37,3],[40,3]],"n":9,"k":1790,"o":1.7,"id":104},{"g":"By nut or seed","s":"Cashews","tags":["By nut or seed","No kiwi"],"it":[[1,2],[5,2],[7,2],[19,1],[22,2],[25,1],[27,1],[37,3],[40,3]],"n":9,"k":1800,"o":1.7,"id":105},{"g":"By nut or seed","s":"Hazelnuts","tags":["By nut or seed","No kiwi"],"it":[[2,3],[5,2],[7,2],[8,2],[20,2],[26,1],[37,3],[40,3]],"n":8,"k":1470,"o":1.4,"id":106},{"g":"By nut or seed","s":"Hazelnuts","tags":["By nut or seed"],"it":[[2,3],[5,2],[7,2],[20,2],[23,2],[25,1],[26,2],[37,3]],"n":8,"k":1760,"o":1.3,"id":107},{"g":"By nut or seed","s":"Pistachios","tags":["By nut or seed","No kiwi"],"it":[[2,3],[5,2],[7,2],[21,1],[25,1],[26,1],[37,3],[39,3],[40,3]],"n":9,"k":1760,"o":2.1,"id":108},{"g":"By nut or seed","s":"Pistachios","tags":["By nut or seed","No kiwi"],"it":[[1,2],[5,2],[7,2],[21,1],[22,2],[25,1],[27,1],[37,3],[40,3]],"n":9,"k":1800,"o":1.8,"id":109},{"g":"Tropical","s":"Tropical","tags":["Tropical","No kiwi"],"it":[[1,2],[5,2],[7,2],[16,1],[18,2],[25,1],[37,3],[48,2],[49,2]],"n":9,"k":2010,"o":1.4,"id":110},{"g":"Tropical","s":"Tropical","tags":["Tropical","No kiwi"],"it":[[2,3],[5,2],[8,2],[18,2],[21,2],[25,1],[26,2],[37,3],[49,2]],"n":9,"k":2210,"o":1.5,"id":111},{"g":"Tropical","s":"Tropical","tags":["Tropical","No kiwi","Needs walnuts"],"it":[[1,2],[2,3],[6,2],[7,2],[18,2],[19,2],[25,1],[37,3],[48,2]],"n":9,"k":2350,"o":0.7,"id":112},{"g":"Tropical","s":"Tropical","tags":["Tropical","No kiwi"],"it":[[1,2],[3,3],[4,2],[5,2],[7,2],[18,2],[25,1],[37,3],[49,2]],"n":9,"k":2330,"o":1.8,"id":113},{"g":"Tropical","s":"Tropical","tags":["Tropical","No kiwi"],"it":[[1,1],[2,3],[5,2],[7,2],[18,2],[21,2],[25,1],[37,3],[49,2]],"n":9,"k":2280,"o":1.6,"id":114},{"g":"No tofu","s":"No tofu","tags":["No tofu","No kiwi","Needs walnuts"],"it":[[2,2],[7,2],[12,2],[14,2],[26,2],[33,2],[37,3],[40,3]],"n":8,"k":1530,"o":0.8,"id":115},{"g":"No tofu","s":"No tofu","tags":["No tofu","Needs walnuts"],"it":[[1,2],[2,3],[7,2],[10,2],[14,2],[22,2],[23,3],[37,3]],"n":8,"k":1910,"o":0.8,"id":116},{"g":"No tofu","s":"No tofu","tags":["No tofu","No kiwi","Needs walnuts"],"it":[[1,2],[6,2],[8,2],[12,2],[18,2],[26,2],[37,3],[40,3]],"n":8,"k":1910,"o":0.7,"id":117},{"g":"No tofu","s":"No tofu","tags":["No tofu"],"it":[[1,2],[6,2],[8,2],[15,2],[20,2],[23,3],[37,3],[46,2],[49,2]],"n":9,"k":1910,"o":10.5,"id":118},{"g":"No mushrooms","s":"No mushrooms","tags":["No mushrooms","No kiwi"],"it":[[0,3],[5,2],[12,2],[26,2],[40,3],[44,1],[46,2]],"n":7,"k":1470,"o":1.6,"id":119},{"g":"No mushrooms","s":"No mushrooms","tags":["No mushrooms","No kiwi"],"it":[[0,4],[3,2],[14,2],[15,2],[22,2],[25,1],[26,2]],"n":7,"k":1560,"o":11.1,"id":120},{"g":"No mushrooms","s":"No mushrooms","tags":["No mushrooms"],"it":[[0,4],[4,1],[5,2],[13,2],[23,3],[26,2],[46,2]],"n":7,"k":1630,"o":1.6,"id":121},{"g":"No mushrooms","s":"No mushrooms · Almost no-cook","tags":["No mushrooms","No kiwi","Almost no-cook"],"it":[[0,3],[1,2],[6,2],[12,2],[18,2],[40,3],[46,2]],"n":7,"k":2000,"o":1.1,"id":122},{"g":"No mushrooms","s":"No mushrooms","tags":["No mushrooms","No kiwi"],"it":[[0,4],[14,2],[15,2],[18,1],[25,1],[26,2],[54,1]],"n":7,"k":1790,"o":11,"id":123},{"g":"Lowest calories","s":"Lowest calories","tags":["Lowest calories","No kiwi"],"it":[[2,2],[3,8],[5,2],[7,2],[12,1],[26,1],[27,1],[37,3],[40,3]],"n":9,"k":1260,"o":1.3,"id":124},{"g":"Lowest calories","s":"Lowest calories","tags":["Lowest calories","Needs walnuts"],"it":[[2,3],[8,2],[12,2],[14,2],[16,2],[22,2],[23,2],[26,1],[37,3]],"n":9,"k":1520,"o":0.7,"id":125},{"g":"Lowest calories","s":"Lowest calories","tags":["Lowest calories","No kiwi"],"it":[[2,3],[5,2],[8,2],[11,1],[27,1],[37,3],[40,3],[46,2],[49,1]],"n":9,"k":1450,"o":1.4,"id":126},{"g":"Lowest calories","s":"Lowest calories","tags":["Lowest calories"],"it":[[1,2],[2,3],[6,1],[7,2],[10,1],[15,2],[23,2],[37,3],[54,1]],"n":9,"k":1840,"o":10.4,"id":127},{"g":"Lowest calories","s":"Lowest calories","tags":["Lowest calories","No kiwi"],"it":[[2,3],[7,2],[14,2],[26,2],[37,3],[39,3],[40,3],[41,2],[45,2]],"n":9,"k":1570,"o":1.2,"id":128},{"g":"Fewest foods","s":"Fewest foods","tags":["Fewest foods","No kiwi","Needs walnuts"],"it":[[1,2],[2,2],[6,2],[7,2],[12,2],[22,2],[37,3],[40,3]],"n":8,"k":1760,"o":0.9,"id":129},{"g":"Fewest foods","s":"Fewest foods","tags":["Fewest foods","No kiwi"],"it":[[2,3],[5,2],[8,2],[20,2],[26,1],[37,3],[40,3],[46,2]],"n":8,"k":1580,"o":1.4,"id":130},{"g":"Almost no-cook","s":"Almost no-cook","tags":["Almost no-cook","No kiwi","No mushrooms"],"it":[[0,4],[2,3],[5,1],[15,2],[25,1],[40,3],[46,2]],"n":7,"k":1740,"o":11.7,"id":131},{"g":"Almost no-cook","s":"Almost no-cook","tags":["Almost no-cook","No kiwi","No mushrooms"],"it":[[0,4],[2,3],[12,2],[14,2],[40,3],[44,3],[46,2]],"n":7,"k":1790,"o":1.3,"id":132},{"g":"Almost no-cook","s":"Almost no-cook","tags":["Almost no-cook","No mushrooms"],"it":[[0,4],[2,3],[4,2],[5,2],[15,2],[23,3],[46,2]],"n":7,"k":1990,"o":11.8,"id":133},{"g":"Almost no-cook","s":"Almost no-cook","tags":["Almost no-cook","No kiwi","No mushrooms"],"it":[[0,3],[2,3],[14,2],[15,2],[22,2],[25,1],[27,1],[28,4]],"n":8,"k":1950,"o":11.1,"id":134},{"g":"Summer","s":"Summer · Duck eggs · Goose + duck","tags":["Summer","No kiwi"],"it":[[2,3],[7,2],[10,2],[14,2],[26,2],[37,3],[39,2],[40,3]],"n":8,"k":1600,"o":1.1,"id":135},{"g":"Summer","s":"Summer","tags":["Summer","No kiwi","Needs walnuts"],"it":[[1,2],[2,2],[6,2],[7,2],[12,2],[18,1],[37,3],[40,3]],"n":8,"k":1780,"o":0.8,"id":136},{"g":"Summer","s":"Summer","tags":["Summer","No kiwi"],"it":[[1,2],[2,3],[4,2],[8,2],[10,2],[15,2],[22,2],[37,3],[44,3]],"n":9,"k":2360,"o":10.8,"id":137},{"g":"Winter","s":"Winter","tags":["Winter"],"it":[[2,2],[4,2],[5,2],[8,2],[12,2],[23,3],[26,2],[37,3]],"n":8,"k":1770,"o":1.4,"id":138},{"g":"Winter","s":"Winter","tags":["Winter"],"it":[[1,2],[2,2],[7,2],[10,1],[14,2],[15,1],[23,2],[37,3],[54,1]],"n":9,"k":1780,"o":5.5,"id":139},{"g":"Winter","s":"Winter","tags":["Winter"],"it":[[1,2],[2,3],[6,1],[7,2],[15,2],[18,1],[20,1],[23,3],[37,3]],"n":9,"k":1860,"o":10.5,"id":140},{"g":"Winter","s":"Winter","tags":["Winter"],"it":[[1,2],[5,2],[7,2],[13,1],[20,2],[23,3],[26,2],[37,3]],"n":8,"k":1780,"o":1.1,"id":141},{"g":"No kiwi","s":"Goose eggs · Goose + duck","tags":["No kiwi","Needs walnuts"],"it":[[1,2],[7,2],[14,2],[37,3],[40,2],[56,2],[57,2]],"n":7,"k":1350,"o":0.6,"id":142},{"g":"No kiwi","s":"Goose eggs","tags":["No kiwi"],"it":[[1,2],[5,2],[7,2],[25,1],[37,3],[40,2],[56,2]],"n":7,"k":1550,"o":1.4,"id":143},{"g":"No kiwi","s":"Goose eggs · No kiwi, no blackberries","tags":["No kiwi"],"it":[[1,2],[6,1],[8,2],[12,2],[15,2],[37,3],[39,3],[57,2]],"n":8,"k":1650,"o":10.6,"id":144},{"g":"No kiwi","s":"Goose eggs","tags":["No kiwi"],"it":[[1,2],[5,2],[7,2],[12,2],[22,2],[37,3],[44,2],[55,2]],"n":8,"k":1600,"o":1.1,"id":145},{"g":"No kiwi","s":"Goose eggs","tags":["No kiwi","Needs walnuts"],"it":[[1,2],[7,2],[11,1],[14,2],[26,2],[33,2],[37,3],[40,3]],"n":8,"k":1670,"o":0.8,"id":146},{"g":"No kiwi","s":"Duck eggs · Goose + duck · No kiwi, no blackberries","tags":["No kiwi"],"it":[[2,3],[5,2],[7,2],[25,1],[37,3],[56,2],[57,2]],"n":7,"k":1450,"o":1.1,"id":147},{"g":"No kiwi","s":"Duck eggs","tags":["No kiwi"],"it":[[2,3],[8,2],[12,2],[14,2],[15,2],[37,3],[40,3],[55,2]],"n":8,"k":1580,"o":10.8,"id":148},{"g":"No kiwi","s":"Duck eggs","tags":["No kiwi"],"it":[[2,3],[5,2],[8,2],[18,2],[22,2],[27,1],[37,3],[56,2]],"n":8,"k":1530,"o":1.1,"id":149},{"g":"No kiwi","s":"Duck eggs","tags":["No kiwi","Needs walnuts"],"it":[[2,3],[4,2],[6,2],[7,2],[12,2],[37,3],[44,2],[57,2]],"n":8,"k":1740,"o":0.6,"id":150},{"g":"No kiwi","s":"Goose + duck","tags":["No kiwi"],"it":[[1,2],[6,2],[8,2],[12,2],[15,2],[37,3],[40,3],[55,2]],"n":8,"k":1650,"o":10.6,"id":151},{"g":"No kiwi","s":"Goose + duck · No kiwi, no blackberries","tags":["No kiwi"],"it":[[2,3],[5,2],[8,2],[12,2],[22,2],[26,2],[37,3],[54,1]],"n":8,"k":1720,"o":1.1,"id":152},{"g":"No kiwi","s":"Eggland's Best","tags":["No kiwi"],"it":[[0,3],[4,2],[5,2],[7,2],[26,2],[40,3]],"n":6,"k":1430,"o":1.9,"id":153},{"g":"No kiwi","s":"Eggland's Best","tags":["No kiwi","No mushrooms"],"it":[[0,4],[14,2],[15,2],[22,2],[25,1],[56,2]],"n":6,"k":1490,"o":11.1,"id":154},{"g":"No kiwi","s":"Eggland's Best","tags":["No kiwi"],"it":[[0,4],[5,2],[8,2],[12,2],[39,2],[46,2],[57,2]],"n":7,"k":1400,"o":1.6,"id":155},{"g":"No kiwi","s":"Eggland's Best","tags":["No kiwi","Needs walnuts"],"it":[[0,4],[7,2],[12,2],[14,2],[24,2],[44,3],[57,2]],"n":7,"k":1450,"o":0.7,"id":156},{"g":"No kiwi","s":"Eggland's Best","tags":["No kiwi"],"it":[[0,4],[5,2],[8,2],[21,1],[40,3],[46,2],[56,2]],"n":7,"k":1290,"o":1.7,"id":157},{"g":"No kiwi","s":"No kiwi, no blackberries","tags":["No kiwi","Needs walnuts"],"it":[[1,2],[7,2],[14,2],[37,3],[39,3],[56,2],[57,2]],"n":7,"k":1420,"o":0.8,"id":158},{"g":"No kiwi","s":"No kiwi, no blackberries","tags":["No kiwi","Needs walnuts"],"it":[[1,2],[7,2],[14,2],[20,2],[22,2],[37,3],[44,3],[56,2]],"n":8,"k":1760,"o":0.5,"id":159},{"g":"New options","s":"No mushrooms · Eggland's · No mushrooms, no kiwi · Fewest foods (all options)","tags":["New options","No kiwi","No mushrooms"],"it":[[0,4],[4,2],[5,2],[26,2],[40,3]],"n":5,"k":1450,"o":2,"id":160},{"g":"New options","s":"No mushrooms · Eggland's · Duck + Eggland's · No mushrooms, no kiwi · Fewest foods (all options)","tags":["New options","No kiwi","No mushrooms","Needs walnuts"],"it":[[0,4],[2,3],[14,2],[22,1],[56,2],[57,2]],"n":6,"k":1360,"o":0.9,"id":161},{"g":"New options","s":"No mushrooms · Eggland's · Goose + Eggland's · Fewest foods (all options)","tags":["New options","No mushrooms"],"it":[[0,4],[1,2],[4,2],[5,2],[23,3]],"n":5,"k":1710,"o":1.8,"id":162},{"g":"New options","s":"No mushrooms · Eggland's","tags":["New options","No kiwi","No mushrooms"],"it":[[0,3],[2,3],[12,2],[33,2],[40,3],[61,2]],"n":6,"k":1470,"o":1.4,"id":163},{"g":"New options","s":"No mushrooms · Eggland's · Duck + Eggland's · Fewest foods (all options)","tags":["New options","No kiwi","No mushrooms","Needs walnuts"],"it":[[0,3],[2,3],[14,2],[54,1],[57,2],[62,1]],"n":6,"k":1410,"o":0.7,"id":164},{"g":"New options","s":"No mushrooms · Eggland's · Goose + Eggland's · Fewest foods (all options)","tags":["New options","No kiwi","No mushrooms"],"it":[[0,4],[1,2],[19,2],[22,2],[39,3],[62,2]],"n":6,"k":1680,"o":1.3,"id":165},{"g":"New options","s":"Goose + Eggland's","tags":["New options","No kiwi","No mushrooms","Needs walnuts"],"it":[[0,3],[1,2],[14,2],[40,2],[56,2],[57,1]],"n":6,"k":1400,"o":1,"id":166},{"g":"New options","s":"Goose + Eggland's","tags":["New options","No kiwi","No mushrooms"],"it":[[0,3],[1,2],[12,2],[40,3],[44,2],[61,2]],"n":6,"k":1550,"o":1.4,"id":167},{"g":"New options","s":"Goose + Eggland's","tags":["New options","No kiwi","No mushrooms","Needs walnuts"],"it":[[0,4],[1,2],[14,2],[24,2],[55,3],[57,2]],"n":6,"k":1500,"o":0.8,"id":168},{"g":"New options","s":"Duck + Eggland's","tags":["New options","No kiwi","No mushrooms"],"it":[[0,3],[2,1],[4,1],[5,2],[26,2],[40,3]],"n":6,"k":1290,"o":1.8,"id":169},{"g":"New options","s":"Duck + Eggland's · Fewest foods (all options)","tags":["New options","No kiwi","No mushrooms"],"it":[[0,3],[2,3],[12,2],[40,3],[44,3],[61,2]],"n":6,"k":1470,"o":1.4,"id":170},{"g":"New options","s":"Duck + Eggland's","tags":["New options","No mushrooms"],"it":[[0,3],[2,3],[4,1],[5,2],[23,3],[55,3]],"n":6,"k":1360,"o":1.6,"id":171},{"g":"New options","s":"No mushrooms · lichen D3","tags":["New options","No mushrooms","Needs walnuts"],"it":[[1,2],[5,2],[12,2],[23,2],[37,3],[57,2],[65,1]],"n":7,"k":1470,"o":1,"id":172},{"g":"New options","s":"No mushrooms · lichen D3","tags":["New options","No kiwi","No mushrooms"],"it":[[1,2],[5,2],[20,2],[26,2],[37,3],[40,3],[65,1]],"n":7,"k":1640,"o":1.3,"id":173},{"g":"New options","s":"No mushrooms · lichen D3","tags":["New options","No kiwi","No mushrooms","Needs walnuts"],"it":[[1,1],[2,3],[14,2],[37,3],[39,2],[56,2],[57,2],[65,1]],"n":8,"k":1430,"o":0.7,"id":174},{"g":"New options","s":"No mushrooms · lichen D3","tags":["New options","No kiwi","No mushrooms","Needs walnuts"],"it":[[1,2],[4,2],[10,2],[22,2],[37,3],[55,4],[62,2],[65,1]],"n":8,"k":1820,"o":0.7,"id":175},{"g":"New options","s":"No mushrooms · lichen D3","tags":["New options","No kiwi","No mushrooms"],"it":[[1,2],[5,2],[12,2],[37,3],[40,3],[58,2],[65,1]],"n":7,"k":1520,"o":1.3,"id":176},{"g":"New options","s":"No mushrooms · lichen D3","tags":["New options","No mushrooms"],"it":[[1,2],[11,2],[14,2],[23,3],[25,1],[37,3],[61,2],[65,1]],"n":8,"k":1900,"o":1.1,"id":177},{"g":"New options","s":"Vitamin D bread","tags":["New options","No kiwi","No mushrooms","Needs walnuts"],"it":[[0,4],[14,2],[25,1],[56,2],[57,2],[66,1]],"n":6,"k":1480,"o":0.9,"id":178},{"g":"New options","s":"Vitamin D bread","tags":["New options","No kiwi","No mushrooms"],"it":[[0,4],[5,2],[19,2],[26,2],[40,3],[66,1]],"n":6,"k":1570,"o":1.7,"id":179},{"g":"New options","s":"Vitamin D bread","tags":["New options","No mushrooms"],"it":[[0,3],[4,2],[5,2],[23,3],[26,2],[66,1]],"n":6,"k":1590,"o":1.6,"id":180},{"g":"New options","s":"Vitamin D bread","tags":["New options","No kiwi","No mushrooms"],"it":[[0,4],[1,2],[14,2],[40,3],[58,3],[66,1]],"n":6,"k":1700,"o":1.2,"id":181},{"g":"New options","s":"Vitamin D bread","tags":["New options","No kiwi","No mushrooms","Needs walnuts"],"it":[[0,4],[2,2],[12,2],[44,2],[57,2],[61,2],[66,1]],"n":7,"k":1580,"o":1,"id":182},{"g":"New options","s":"Wheat germ oil","tags":["New options","No kiwi","No mushrooms"],"it":[[0,4],[4,2],[5,2],[26,2],[40,3],[60,1]],"n":6,"k":1570,"o":2.9,"id":183},{"g":"New options","s":"Wheat germ oil","tags":["New options","No kiwi","No mushrooms"],"it":[[0,3],[1,2],[14,2],[40,3],[56,2],[60,2]],"n":6,"k":1620,"o":3,"id":184},{"g":"New options","s":"Wheat germ oil","tags":["New options"],"it":[[0,4],[5,2],[8,2],[12,2],[23,2],[57,2],[60,1]],"n":7,"k":1330,"o":2.3,"id":185},{"g":"New options","s":"Wheat germ oil","tags":["New options","No kiwi","No mushrooms"],"it":[[0,4],[1,2],[19,2],[22,2],[39,3],[60,1],[62,2]],"n":7,"k":1800,"o":2.2,"id":186},{"g":"New options","s":"Wheat germ oil","tags":["New options","No kiwi","No mushrooms"],"it":[[0,3],[1,2],[14,2],[24,2],[44,2],[57,2],[60,1]],"n":7,"k":1610,"o":1.6,"id":187},{"g":"New options","s":"Wheat germ oil","tags":["New options","No mushrooms"],"it":[[0,4],[1,2],[15,2],[21,2],[23,3],[60,2],[61,2]],"n":7,"k":1930,"o":13.2,"id":188},{"g":"New options","s":"Red palm oil (no orange veg)","tags":["New options","No mushrooms"],"it":[[0,4],[2,3],[4,2],[5,2],[23,3],[63,1]],"n":6,"k":1690,"o":1.9,"id":189},{"g":"New options","s":"Red palm oil (no orange veg)","tags":["New options","No kiwi","No mushrooms"],"it":[[0,4],[12,2],[14,2],[40,3],[41,2],[44,3],[63,1]],"n":7,"k":1520,"o":1.2,"id":190},{"g":"New options","s":"Red palm oil (no orange veg)","tags":["New options","No kiwi","No mushrooms"],"it":[[0,4],[1,2],[19,2],[22,2],[39,3],[62,2],[63,1]],"n":7,"k":1800,"o":1.3,"id":191},{"g":"New options","s":"Red palm oil (no orange veg)","tags":["New options","No kiwi","No mushrooms"],"it":[[0,3],[2,2],[5,2],[21,2],[35,2],[40,3],[63,1]],"n":7,"k":1520,"o":1.8,"id":192},{"g":"New options","s":"Red palm oil (no orange veg)","tags":["New options","No mushrooms"],"it":[[0,4],[1,2],[4,2],[23,3],[38,3],[61,2],[63,1]],"n":7,"k":1820,"o":1.8,"id":193},{"g":"New options","s":"Oil trio","tags":["New options","No kiwi","No mushrooms"],"it":[[0,4],[5,2],[12,2],[24,2],[57,2],[60,1],[63,1],[64,1]],"n":8,"k":1630,"o":3.1,"id":194},{"g":"New options","s":"Oil trio","tags":["New options","No kiwi","No mushrooms"],"it":[[0,3],[1,2],[14,2],[40,3],[56,2],[60,1],[63,1],[64,1]],"n":8,"k":1740,"o":3,"id":195},{"g":"New options","s":"Oil trio","tags":["New options","No kiwi","No mushrooms"],"it":[[0,4],[2,3],[4,2],[38,3],[60,1],[62,2],[63,1],[64,3]],"n":8,"k":2060,"o":5,"id":196},{"g":"New options","s":"Oil trio","tags":["New options","No kiwi","No mushrooms"],"it":[[0,4],[5,2],[12,2],[25,1],[44,3],[60,1],[63,1],[64,1]],"n":8,"k":1790,"o":3.4,"id":197},{"g":"New options","s":"Oil trio","tags":["New options","No kiwi","No mushrooms"],"it":[[0,3],[2,3],[5,2],[54,1],[56,2],[60,1],[63,1],[64,2]],"n":8,"k":1810,"o":4,"id":198},{"g":"New options","s":"Pumpkin or squash","tags":["New options"],"it":[[0,4],[5,2],[8,2],[12,2],[23,2],[57,2]],"n":6,"k":1210,"o":1.3,"id":199},{"g":"New options","s":"Pumpkin or squash","tags":["New options","No kiwi","No mushrooms"],"it":[[0,4],[2,3],[14,2],[22,1],[40,3],[56,2]],"n":6,"k":1380,"o":1.3,"id":200},{"g":"New options","s":"Pumpkin or squash","tags":["New options","No kiwi","No mushrooms","Needs walnuts"],"it":[[0,4],[2,3],[4,2],[55,2],[57,2],[62,2]],"n":6,"k":1530,"o":1,"id":201},{"g":"New options","s":"Pumpkin or squash","tags":["New options","No kiwi","No mushrooms"],"it":[[0,3],[2,3],[5,2],[54,1],[56,2],[64,2]],"n":6,"k":1570,"o":3,"id":202},{"g":"New options","s":"Pumpkin or squash","tags":["New options","No kiwi","No mushrooms","Needs walnuts"],"it":[[0,3],[1,2],[14,2],[24,2],[44,2],[57,2]],"n":6,"k":1490,"o":0.7,"id":203},{"g":"New options","s":"No mushrooms, no kiwi","tags":["New options","No kiwi","No mushrooms"],"it":[[0,3],[5,2],[12,2],[25,1],[44,3],[55,3]],"n":6,"k":1450,"o":1.4,"id":204},{"g":"New options","s":"No mushrooms, no kiwi","tags":["New options","No kiwi","No mushrooms","Needs walnuts"],"it":[[0,3],[1,2],[19,2],[21,1],[40,3],[62,2]],"n":6,"k":1600,"o":1,"id":205},{"g":"New options","s":"No mushrooms, no kiwi","tags":["New options","No kiwi","No mushrooms"],"it":[[0,4],[2,3],[12,2],[39,3],[57,2],[61,2]],"n":6,"k":1520,"o":1.5,"id":206},{"g":"New options","s":"No mushrooms, no kiwi","tags":["New options","No kiwi","No mushrooms","Needs walnuts"],"it":[[0,4],[1,2],[14,2],[24,2],[30,4],[57,2]],"n":6,"k":1520,"o":0.8,"id":207},{"g":"Kids' favorites","s":"Dean · mango · ages 4-8","tags":["Kids' favorites","No kiwi","No mushrooms"],"it":[[0,3],[14,2],[22,2],[35,2],[49,2],[71,1]],"n":6,"k":1115,"o":0.93,"id":208},{"g":"Kids' favorites","s":"Dean · mango · ages 4-8","tags":["Kids' favorites"],"it":[[2,3],[8,1],[23,2],[39,3],[49,1],[71,3]],"n":6,"k":1228,"o":0.91,"id":210},{"g":"Kids' favorites","s":"Dean · mango · ages 4-8","tags":["Kids' favorites","No kiwi","No mushrooms"],"it":[[0,4],[1,1],[6,2],[40,2],[49,2],[67,2]],"n":6,"k":1218,"o":7.39,"id":211},{"g":"Kids' favorites","s":"Dean · mango · ages 4-8","tags":["Kids' favorites","No kiwi"],"it":[[2,3],[7,1],[25,1],[38,3],[49,1],[71,3]],"n":6,"k":1427,"o":0.93,"id":212},{"g":"Kids' favorites","s":"Dean · mango · ages 4-8","tags":["Kids' favorites","No kiwi","No mushrooms"],"it":[[2,3],[35,2],[49,1],[64,2],[71,3],[72,2]],"n":6,"k":1572,"o":2.26,"id":213},{"g":"Kids' favorites","s":"Dean · mango · ages 4-8","tags":["Kids' favorites","No mushrooms"],"it":[[0,4],[6,2],[14,1],[23,2],[49,1],[67,2],[72,2]],"n":7,"k":1269,"o":7.22,"id":215},{"g":"Kids' favorites","s":"Dean · mango + nuggets · ages 4-8","tags":["Kids' favorites","No kiwi","No mushrooms"],"it":[[2,3],[6,1],[40,3],[49,1],[70,1],[71,3]],"n":6,"k":1432,"o":0.95,"id":216},{"g":"Kids' favorites","s":"Dean · mango + nuggets · ages 4-8","tags":["Kids' favorites","No mushrooms"],"it":[[0,4],[14,2],[23,3],[35,2],[49,1],[56,2],[70,1]],"n":7,"k":1239,"o":1.03,"id":217},{"g":"Kids' favorites","s":"Dean · mango + nuggets · ages 4-8","tags":["Kids' favorites","No kiwi","No mushrooms"],"it":[[0,4],[6,2],[14,1],[49,2],[54,1],[70,1],[72,2]],"n":7,"k":1558,"o":0.97,"id":218},{"g":"Kids' favorites","s":"Van · salmon · ages 4-8","tags":["Kids' favorites","No mushrooms"],"it":[[2,3],[23,3],[39,3],[69,1],[71,3]],"n":5,"k":1213,"o":0.9,"id":220},{"g":"Kids' favorites","s":"Van · salmon · ages 4-8","tags":["Kids' favorites","No kiwi","No mushrooms"],"it":[[2,3],[40,3],[49,2],[69,1],[71,3]],"n":5,"k":1279,"o":0.91,"id":221},{"g":"Kids' favorites","s":"Van · salmon · ages 4-8","tags":["Kids' favorites","No kiwi","No mushrooms"],"it":[[0,4],[14,2],[16,2],[35,2],[55,4],[64,2],[69,1]],"n":7,"k":1150,"o":2.55,"id":222},{"g":"Kids' favorites","s":"Van · salmon · ages 4-8","tags":["Kids' favorites","No kiwi","No mushrooms"],"it":[[0,4],[5,1],[6,1],[22,2],[43,2],[56,1],[69,2]],"n":7,"k":1118,"o":1.07,"id":223},{"g":"Kids' favorites","s":"Van · salmon · ages 4-8","tags":["Kids' favorites","No kiwi","No mushrooms"],"it":[[2,2],[16,2],[35,2],[64,3],[69,2],[71,2],[72,2]],"n":7,"k":1522,"o":3.08,"id":224},{"g":"Kids' favorites","s":"Van · salmon · ages 4-8","tags":["Kids' favorites","No mushrooms"],"it":[[0,4],[6,2],[23,2],[43,2],[67,2],[69,1],[72,2]],"n":7,"k":1280,"o":7.07,"id":225},{"g":"Kids' favorites","s":"Van · salmon + nuggets · ages 4-8","tags":["Kids' favorites","No mushrooms"],"it":[[2,3],[23,1],[39,3],[69,1],[70,1],[71,3]],"n":6,"k":1319,"o":0.97,"id":226},{"g":"Kids' favorites","s":"Van · salmon + nuggets · ages 4-8","tags":["Kids' favorites","No kiwi","No mushrooms"],"it":[[0,4],[6,2],[14,1],[22,2],[56,2],[69,1],[70,1]],"n":7,"k":1220,"o":0.92,"id":227},{"g":"Kids' favorites","s":"Van · salmon + nuggets · ages 4-8","tags":["Kids' favorites","No mushrooms"],"it":[[0,4],[6,2],[16,1],[23,2],[56,2],[69,1],[70,2],[72,2]],"n":8,"k":1508,"o":0.99,"id":228},{"g":"Kids' favorites","s":"Nuggets · ages 4-8","tags":["Kids' favorites","No mushrooms"],"it":[[0,4],[6,1],[14,2],[23,2],[56,2],[70,1]],"n":6,"k":1118,"o":0.91,"id":229},{"g":"Kids' favorites","s":"Nuggets · ages 4-8","tags":["Kids' favorites","No kiwi"],"it":[[2,3],[7,2],[22,2],[39,2],[70,1],[71,3]],"n":6,"k":1367,"o":0.91,"id":230},{"g":"Kids' favorites","s":"Nuggets · ages 4-8","tags":["Kids' favorites","No mushrooms"],"it":[[0,4],[6,2],[23,2],[56,2],[67,2],[70,1],[72,2]],"n":7,"k":1364,"o":7.19,"id":231},{"g":"Kids' favorites","s":"Dean · burger day · ages 4-8","tags":["Kids' favorites","Burger day"],"it":[[0,2],[5,1],[6,1],[23,1],[25,1],[56,1],[66,1]],"n":7,"k":1131,"o":0.9,"id":232},{"g":"Kids' favorites","s":"Dean · burger day · ages 4-8","tags":["Kids' favorites","Burger day"],"it":[[0,2],[6,2],[14,1],[25,1],[40,1],[56,2],[67,1]],"n":7,"k":1143,"o":3.93,"id":233},{"g":"Kids' favorites","s":"Dean · burger day · ages 4-8","tags":["Kids' favorites","Burger day"],"it":[[0,2],[6,2],[14,1],[25,1],[55,2],[66,1],[67,1]],"n":7,"k":1232,"o":3.79,"id":234},{"g":"Strawberry packs","s":"Strawberries","tags":["Strawberry packs"],"it":[[0,4],[14,2],[16,1],[23,3],[26,2],[38,2],[40,2],[68,2]],"n":8,"k":1492,"o":6.5,"id":235},{"g":"Strawberry packs","s":"Strawberries","tags":["Strawberry packs","No kiwi"],"it":[[0,4],[2,3],[5,2],[12,2],[38,3],[40,3],[55,4]],"n":7,"k":1753,"o":2.13,"id":236},{"g":"Strawberry packs","s":"Strawberries","tags":["Strawberry packs","No kiwi"],"it":[[0,4],[5,2],[7,2],[19,2],[22,2],[25,1],[38,2],[56,2]],"n":8,"k":1710,"o":1.87,"id":237},{"g":"Strawberry packs","s":"Strawberries","tags":["Strawberry packs"],"it":[[0,4],[14,2],[18,2],[23,3],[26,2],[33,2],[38,3],[67,2]],"n":8,"k":1751,"o":7.6,"id":238},{"g":"Strawberry packs","s":"Strawberries","tags":["Strawberry packs","No kiwi"],"it":[[0,4],[1,2],[6,2],[27,1],[38,2],[40,3],[54,1],[68,2]],"n":8,"k":1893,"o":6.44,"id":239},{"g":"Strawberry packs","s":"Strawberries","tags":["Strawberry packs"],"it":[[0,4],[2,3],[5,2],[12,2],[23,3],[38,3],[39,3],[58,1]],"n":8,"k":1839,"o":2.28,"id":240},{"g":"Strawberry packs","s":"Strawberries","tags":["Strawberry packs","No kiwi"],"it":[[0,4],[1,2],[14,2],[22,2],[38,3],[44,3],[55,4],[67,2]],"n":8,"k":1837,"o":7.68,"id":241},{"g":"Kids' favorites","s":"Dean · mango · ages 4-8","tags":["Kids' favorites","Strawberries","No mushrooms"],"it":[[0,3],[14,2],[23,2],[35,1],[38,1],[49,2],[71,1]],"n":7,"k":1030,"o":0.95,"id":242},{"g":"Kids' favorites","s":"Dean · mango · ages 4-8","tags":["Kids' favorites","Strawberries","No kiwi"],"it":[[2,3],[7,1],[25,1],[38,3],[49,1],[71,3]],"n":6,"k":1427,"o":0.93,"id":243},{"g":"Kids' favorites","s":"Van · salmon · ages 4-8","tags":["Kids' favorites","Strawberries","No mushrooms"],"it":[[2,3],[23,3],[38,2],[39,2],[69,1],[71,3]],"n":6,"k":1247,"o":0.95,"id":244},{"g":"Kids' favorites","s":"Van · salmon · ages 4-8","tags":["Kids' favorites","Strawberries","No kiwi","No mushrooms"],"it":[[0,4],[6,1],[14,2],[27,1],[38,2],[54,1],[69,1]],"n":7,"k":1101,"o":0.91,"id":245},{"g":"Kids' favorites","s":"Nuggets · ages 4-8","tags":["Kids' favorites","Strawberries","No mushrooms"],"it":[[0,3],[14,2],[23,2],[38,1],[56,2],[70,1],[71,1]],"n":7,"k":1136,"o":0.94,"id":246},{"g":"Nuts & new foods","s":"Edamame","tags":["Nuts & new foods","New foods","No kiwi"],"it":[[0,3],[5,2],[16,2],[26,2],[40,2],[73,2]],"n":6,"k":1338,"o":2.52,"id":247},{"g":"Nuts & new foods","s":"Edamame","tags":["Nuts & new foods","New foods"],"it":[[0,4],[8,2],[14,2],[23,3],[56,2],[73,2]],"n":6,"k":1258,"o":1.9,"id":248},{"g":"Nuts & new foods","s":"Edamame","tags":["Nuts & new foods","New foods","No kiwi"],"it":[[0,4],[5,2],[25,1],[56,2],[73,2]],"n":5,"k":1462,"o":2.57,"id":249},{"g":"Nuts & new foods","s":"Edamame","tags":["Nuts & new foods","New foods","No kiwi"],"it":[[0,4],[7,2],[14,2],[16,1],[44,3],[55,4],[73,2]],"n":7,"k":1306,"o":1.8,"id":250},{"g":"Nuts & new foods","s":"Cacao","tags":["Nuts & new foods","New foods","No kiwi"],"it":[[0,4],[5,2],[26,2],[40,2],[73,2],[74,1]],"n":6,"k":1481,"o":2.61,"id":251},{"g":"Nuts & new foods","s":"Cacao","tags":["Nuts & new foods","New foods","No kiwi"],"it":[[0,4],[5,2],[22,2],[56,2],[73,2],[74,1]],"n":6,"k":1483,"o":2.49,"id":252},{"g":"Nuts & new foods","s":"Cacao","tags":["Nuts & new foods","New foods"],"it":[[0,3],[14,2],[16,1],[23,3],[26,2],[73,2],[74,1]],"n":7,"k":1429,"o":1.81,"id":253},{"g":"Nuts & new foods","s":"Pecans","tags":["Nuts & new foods","New foods","No kiwi"],"it":[[0,3],[5,2],[26,2],[40,2],[73,2],[75,1]],"n":6,"k":1442,"o":2.76,"id":254},{"g":"Nuts & new foods","s":"Pecans","tags":["Nuts & new foods","New foods"],"it":[[0,4],[14,2],[23,3],[56,2],[73,2],[75,2]],"n":6,"k":1618,"o":2.46,"id":255},{"g":"Nuts & new foods","s":"Macadamias","tags":["Nuts & new foods","New foods"],"it":[[0,3],[14,2],[16,2],[23,3],[26,2],[73,2],[76,1]],"n":7,"k":1504,"o":1.88,"id":256},{"g":"Nuts & new foods","s":"Macadamias","tags":["Nuts & new foods","New foods","No kiwi"],"it":[[0,4],[5,2],[25,1],[56,2],[73,2],[76,1]],"n":6,"k":1666,"o":2.63,"id":257},{"g":"Nuts & new foods","s":"Watermelon seeds","tags":["Nuts & new foods","New foods","No kiwi"],"it":[[0,3],[5,2],[26,2],[40,2],[73,2],[78,1]],"n":6,"k":1404,"o":2.48,"id":258},{"g":"Nuts & new foods","s":"Watermelon seeds","tags":["Nuts & new foods","New foods","No kiwi"],"it":[[0,4],[5,2],[22,2],[56,2],[73,2],[78,1]],"n":6,"k":1466,"o":2.48,"id":259},{"g":"Kids' favorites","s":"Dean · mango · ages 4-8","tags":["Kids' favorites","New foods","No kiwi"],"it":[[2,3],[7,2],[40,2],[49,1],[67,1],[71,3],[77,1]],"n":7,"k":1369,"o":3.88,"id":260},{"g":"Kids' favorites","s":"Dean · mango · ages 4-8","tags":["Kids' favorites","New foods","No kiwi","No mushrooms"],"it":[[0,4],[6,2],[14,2],[22,2],[49,1],[55,3],[77,1]],"n":7,"k":1332,"o":0.94,"id":261},{"g":"Kids' favorites","s":"Van · salmon · ages 4-8","tags":["Kids' favorites","New foods","No kiwi","No mushrooms"],"it":[[2,3],[25,1],[39,2],[69,1],[71,3],[77,1]],"n":6,"k":1535,"o":0.9,"id":262},{"g":"Kids' favorites","s":"Van · salmon · ages 4-8","tags":["Kids' favorites","New foods","No kiwi","No mushrooms"],"it":[[0,4],[6,2],[14,2],[40,1],[55,4],[69,2],[77,1]],"n":7,"k":1268,"o":0.9,"id":263},{"g":"Kids' favorites","s":"Nuggets · ages 4-8","tags":["Kids' favorites","New foods","No mushrooms"],"it":[[0,3],[14,2],[23,3],[56,2],[70,1],[71,1],[77,1]],"n":7,"k":1319,"o":0.9,"id":264},{"g":"Kids' favorites","s":"Nuggets · ages 4-8","tags":["Kids' favorites","New foods","No kiwi","No mushrooms"],"it":[[0,3],[2,2],[6,2],[24,2],[40,2],[70,1],[77,1]],"n":7,"k":1356,"o":0.91,"id":265},{"g":"Kids' favorites","s":"Dean · mango · ages 4-8","tags":["Kids' favorites","New foods","No kiwi"],"it":[[2,3],[8,1],[40,2],[49,1],[67,1],[71,3],[74,1]],"n":7,"k":1326,"o":3.87,"id":266},{"g":"Kids' favorites","s":"Van · salmon · ages 4-8","tags":["Kids' favorites","New foods","No mushrooms"],"it":[[0,4],[5,1],[6,1],[23,2],[56,2],[69,1],[74,1]],"n":7,"k":1021,"o":0.97,"id":267},{"g":"Kids' favorites","s":"Nuggets · ages 4-8","tags":["Kids' favorites","New foods","No mushrooms"],"it":[[0,3],[5,1],[6,1],[23,2],[56,2],[70,1],[74,1]],"n":7,"k":1093,"o":0.97,"id":268},{"g":"Kids' favorites","s":"Dean · mango · ages 4-8","tags":["Kids' favorites","Family foods","No kiwi"],"it":[[7,1],[39,2],[49,1],[71,3],[86,2],[90,1]],"n":6,"k":916,"o":0.93,"id":269},{"g":"Kids' favorites","s":"Dean · mango · ages 4-8","tags":["Kids' favorites","Family foods","No kiwi","No mushrooms"],"it":[[0,4],[6,2],[49,1],[84,2],[86,2],[87,2]],"n":6,"k":1015,"o":1.08,"id":270},{"g":"Kids' favorites","s":"Dean · mango · ages 4-8","tags":["Kids' favorites","Family foods","No kiwi","No mushrooms"],"it":[[0,4],[6,2],[40,1],[49,2],[87,2],[90,2]],"n":6,"k":1018,"o":0.9,"id":271},{"g":"Kids' favorites","s":"Dean · mango · ages 4-8","tags":["Kids' favorites","Family foods","No kiwi"],"it":[[4,2],[8,2],[49,1],[59,1],[71,3],[86,2]],"n":6,"k":1209,"o":0.97,"id":272},{"g":"Kids' favorites","s":"Van · salmon · ages 4-8","tags":["Kids' favorites","Family foods","No kiwi","No mushrooms"],"it":[[2,3],[25,1],[38,3],[58,1],[69,1],[71,3],[80,1]],"n":7,"k":1513,"o":0.9,"id":273},{"g":"Kids' favorites","s":"Van · salmon · ages 4-8","tags":["Kids' favorites","Family foods","No mushrooms"],"it":[[0,4],[6,2],[23,3],[67,2],[69,1],[79,2],[88,1]],"n":7,"k":1175,"o":7.1,"id":274},{"g":"Kids' favorites","s":"Van · salmon · ages 4-8","tags":["Kids' favorites","Family foods","No kiwi","No mushrooms"],"it":[[0,4],[6,2],[40,2],[56,2],[69,3],[81,1],[85,1]],"n":7,"k":1303,"o":0.9,"id":275},{"g":"Kids' favorites","s":"Van · salmon · ages 4-8","tags":["Kids' favorites","Family foods","No kiwi","No mushrooms"],"it":[[0,4],[6,2],[9,1],[24,2],[69,1],[83,1],[84,2]],"n":7,"k":1308,"o":3.09,"id":276},{"g":"Kids' favorites","s":"Nuggets · ages 4-8","tags":["Kids' favorites","Family foods","No kiwi","No mushrooms"],"it":[[0,3],[14,2],[22,2],[28,1],[51,1],[52,2],[70,1],[71,1]],"n":8,"k":1386,"o":0.92,"id":277},{"g":"Kids' favorites","s":"Nuggets · ages 4-8","tags":["Kids' favorites","Family foods","No kiwi","No mushrooms"],"it":[[0,4],[6,2],[26,1],[70,1],[86,2],[88,1]],"n":6,"k":1152,"o":1.08,"id":278},{"g":"Kids' favorites","s":"Nuggets · ages 4-8","tags":["Kids' favorites","Family foods","No kiwi","No mushrooms"],"it":[[0,4],[5,1],[6,2],[55,4],[70,1],[84,1],[91,1]],"n":7,"k":1177,"o":1.03,"id":279},{"g":"Kids' favorites","s":"Family foods · ages 4-8","tags":["Kids' favorites","Family foods","No kiwi","No mushrooms"],"it":[[0,4],[6,2],[47,2],[86,2],[90,2]],"n":5,"k":1004,"o":0.9,"id":280},{"g":"Kids' favorites","s":"Family foods · ages 4-8","tags":["Kids' favorites","Family foods","No kiwi","No mushrooms"],"it":[[0,4],[4,2],[6,2],[53,4],[58,3],[79,2],[87,2]],"n":7,"k":1386,"o":0.92,"id":281},{"g":"Kids' favorites","s":"Family foods · ages 4-8","tags":["Kids' favorites","Family foods","No kiwi","No mushrooms"],"it":[[0,3],[6,2],[9,1],[71,1],[82,1],[84,2],[91,1]],"n":7,"k":1295,"o":2.99,"id":282},{"g":"Kids' favorites","s":"Family foods · ages 4-8","tags":["Kids' favorites","Family foods","No kiwi","No mushrooms"],"it":[[0,4],[6,2],[21,2],[28,4],[81,1],[86,2]],"n":6,"k":1356,"o":1.02,"id":283},{"g":"Kids' favorites","s":"Family foods · ages 4-8","tags":["Kids' favorites","Family foods","No kiwi","No mushrooms"],"it":[[0,4],[6,1],[14,2],[22,2],[58,1],[83,1],[85,2]],"n":7,"k":1401,"o":0.92,"id":284}];
+const FR=[{"n":"Eggland's Best egg","s":"1","k":60,"t":"B12 42%, iodine 40%, vitamin D 40%, choline 35%","c":"eggs"},{"n":"Goose egg","s":"1","k":266,"t":"B12 304%, selenium 96%, choline 89%, B5 54%","c":"eggs"},{"n":"Duck egg","s":"1","k":130,"t":"B12 158%, selenium 46%, choline 43%, B5 26%","c":"eggs"},{"n":"Quail egg","s":"1","k":14,"t":"","c":"eggs"},{"n":"Beans, cooked","s":"1 cup","k":227,"t":"folate 64%, fiber 60%, manganese 42%, copper 40%","c":"base"},{"n":"Calcium-set tofu","s":"½ cup","k":180,"t":"manganese 83%, copper 53%, niacin 40%, selenium 40%","c":"base"},{"n":"Fortified oat milk","s":"1 cup","k":120,"t":"B2 55%, B12 50%, phosphorus 39%, calcium 35%","c":"base"},{"n":"Maitake","s":"1 cup","k":22,"t":"vitamin D 133%, niacin 34%, copper 20%, B2 15%","c":"mush"},{"n":"Baby bella (sunned)","s":"1 cup","k":16,"t":"vitamin D 47%, copper 40%, selenium 34%, B2 32%","c":"mush"},{"n":"Walnuts","s":"1 oz","k":185,"t":"omega-3 227%, manganese 54%, copper 50%","c":"nuts"},{"n":"Almonds","s":"1 oz","k":164,"t":"vitamin E 49%, manganese 33%, copper 32%, B2 29%","c":"nuts"},{"n":"Pili nuts","s":"1 oz","k":200,"t":"vitamin E 49%, manganese 36%, copper 30%, magnesium 27%","c":"nuts"},{"n":"Sunflower seeds","s":"1 oz","k":165,"t":"copper 56%, vitamin E 49%, B1 37%, manganese 31%","c":"nuts"},{"n":"Pumpkin seeds","s":"1 oz","k":160,"t":"manganese 72%, magnesium 49%, phosphorus 48%, copper 40%","c":"nuts"},{"n":"Whole sesame seeds","s":"1 oz","k":160,"t":"copper 128%, manganese 38%, magnesium 31%, calcium 28%","c":"nuts"},{"n":"Chia seeds","s":"2 tbsp","k":138,"t":"omega-3 455%, manganese 42%, fiber 39%, phosphorus 35%","c":"nuts"},{"n":"Poppy seeds","s":"1 tbsp","k":46,"t":"manganese 33%","c":"nuts"},{"n":"Brazil nut","s":"1","k":33,"t":"selenium 124%","c":"nuts"},{"n":"Pine nuts","s":"1 oz","k":191,"t":"manganese 139%, copper 41%, phosphorus 23%, zinc 22%","c":"nuts"},{"n":"Cashews","s":"1 oz","k":157,"t":"copper 69%, magnesium 26%, manganese 26%, phosphorus 24%","c":"nuts"},{"n":"Hazelnuts","s":"1 oz","k":178,"t":"manganese 97%, copper 53%, vitamin E 29%, B1 16%","c":"nuts"},{"n":"Pistachios","s":"1 oz","k":159,"t":"copper 41%, B6 37%, B1 22%, phosphorus 20%","c":"nuts"},{"n":"Blueberries","s":"1 cup","k":84,"t":"vitamin K 32%, manganese 28%, vitamin C 19%","c":"fruit"},{"n":"Kiwi","s":"1","k":42,"t":"vitamin C 85%, vitamin K 31%","c":"fruit"},{"n":"Orange","s":"1 large","k":86,"t":"vitamin C 131%, fiber 18%","c":"fruit"},{"n":"Avocado","s":"1 whole","k":322,"t":"B5 56%, fiber 54%, vitamin K 47%, copper 42%","c":"fruit"},{"n":"Sweet potato","s":"1 medium","k":103,"t":"vitamin A 157%, manganese 31%, vitamin C 29%, B6 25%","c":"veg"},{"n":"Red bell pepper","s":"1 whole","k":31,"t":"vitamin C 203%, B6 28%, vitamin A 27%","c":"veg"},{"n":"Medjool date","s":"1","k":66,"t":"","c":"fruit"},{"n":"Dried fig","s":"1","k":21,"t":"","c":"fruit"},{"n":"Prune","s":"1","k":23,"t":"","c":"fruit"},{"n":"Guava","s":"1","k":37,"t":"vitamin C 168%","c":"fruit"},{"n":"Passion fruit","s":"1","k":17,"t":"","c":"fruit"},{"n":"Dried mulberries","s":"1 oz","k":90,"t":"vitamin C 67%, fiber 16%","c":"fruit"},{"n":"Sea buckthorn purée","s":"1 tbsp","k":12,"t":"vitamin C 80%","c":"fruit"},{"n":"Baobab pulp","s":"20 g","k":50,"t":"vitamin C 60%, fiber 36%, potassium 17%","c":"fruit"},{"n":"Acerola cherry","s":"1","k":2,"t":"vitamin C 112%","c":"fruit"},{"n":"Iodized salt","s":"¼ tsp","k":0,"t":"iodine 51%","c":"salt"},{"n":"Strawberries","s":"1 cup","k":49,"t":"vitamin C 119%, manganese 33%","c":"fruit"},{"n":"Raspberries","s":"1 cup","k":64,"t":"manganese 46%, vitamin C 43%, fiber 32%","c":"fruit"},{"n":"Blackberries","s":"1 cup","k":62,"t":"manganese 52%, vitamin C 40%, vitamin K 32%, fiber 30%","c":"fruit"},{"n":"Black currants","s":"1 cup","k":71,"t":"vitamin C 271%, fiber 20%, manganese 16%","c":"fruit"},{"n":"Gooseberries","s":"1 cup","k":66,"t":"vitamin C 56%, fiber 26%","c":"fruit"},{"n":"Elderberries, cooked","s":"1 cup","k":106,"t":"vitamin C 69%, fiber 40%, B6 25%, potassium 16%","c":"fruit"},{"n":"Fresh mulberries","s":"1 cup","k":60,"t":"vitamin C 68%","c":"fruit"},{"n":"Cranberries","s":"1 cup","k":46,"t":"vitamin C 19%, manganese 15%","c":"fruit"},{"n":"Golden berries","s":"1 cup","k":74,"t":"niacin 28%, vitamin C 21%","c":"fruit"},{"n":"Cherries","s":"1 cup","k":97,"t":"","c":"fruit"},{"n":"Papaya","s":"1 cup","k":62,"t":"vitamin C 117%","c":"fruit"},{"n":"Mango","s":"1 cup","k":99,"t":"vitamin C 80%, copper 20%, folate 18%, B6 15%","c":"fruit"},{"n":"Pineapple","s":"1 cup","k":82,"t":"vitamin C 105%, manganese 83%, copper 20%","c":"fruit"},{"n":"Banana","s":"1 medium","k":105,"t":"B6 33%, manganese 18%, potassium 16%","c":"fruit"},{"n":"Grapefruit","s":"1 whole","k":104,"t":"vitamin C 101%, vitamin A 20%, fiber 16%","c":"fruit"},{"n":"Clementine","s":"1","k":35,"t":"vitamin C 48%","c":"fruit"},{"n":"Pomegranate","s":"1 whole","k":234,"t":"vitamin K 51%, copper 50%, fiber 44%, vitamin C 39%","c":"fruit"},{"n":"Carrot","s":"1 medium","k":25,"t":"vitamin A 73%","c":"veg"},{"n":"Butternut squash, roasted","s":"1 cup","k":82,"t":"vitamin A 163%, vitamin C 41%, fiber 26%, potassium 22%","c":"veg"},{"n":"Pumpkin purée","s":"1 cup","k":83,"t":"vitamin A 272%, vitamin K 43%, copper 30%, fiber 28%","c":"veg"},{"n":"Cantaloupe","s":"1 cup","k":54,"t":"vitamin C 79%, vitamin A 39%, potassium 16%","c":"fruit"},{"n":"Dried apricots","s":"1 oz","k":67,"t":"","c":"fruit"},{"n":"Wheat germ oil","s":"1 tbsp","k":120,"t":"omega-3 85%, vitamin E 135%","c":"extra"},{"n":"Fortified soy milk","s":"1 cup","k":100,"t":"B12 113%, B2 45%, calcium 30%, vitamin A 21%","c":"base"},{"n":"Fortified orange juice","s":"1 cup","k":117,"t":"vitamin C 165%, calcium 35%, B1 20%, folate 18%","c":"base"},{"n":"Red palm oil","s":"1 tbsp","k":120,"t":"vitamin A 68%","c":"extra"},{"n":"Soybean oil","s":"1 tbsp","k":120,"t":"omega-3 82%, vitamin K 28%","c":"extra"},{"n":"Lichen D3 drop","s":"1 drop","k":0,"t":"vitamin D 167%","c":"extra"},{"n":"Vitamin D bread","s":"3 slices","k":265,"t":"vitamin D 67%, selenium 45%, B1 45%, niacin 43%","c":"extra"},{"n":"Ground flaxseed","s":"2 tbsp","k":75,"t":"omega-3 291%, B1 21%, manganese 19%, copper 19%","c":"nuts"},{"n":"Hemp hearts","s":"3 tbsp","k":166,"t":"omega-3 236%, manganese 128%, phosphorus 71%, magnesium 66%","c":"nuts"},{"n":"Salmon (e.g. Trader Joe's)","s":"1 oz cooked","k":58,"t":"vitamin D 25%, B12 33%, selenium 21%, plus DHA/EPA omega-3","c":"base"},{"n":"Chicken nuggets","s":"4 nuggets","k":190,"t":"niacin 39%, phosphorus 21% (protein; mostly a fun calorie item)","c":"base"},{"n":"Whole milk (kids)","s":"1 cup","k":149,"t":"calcium 28%, iodine 57%, B12 46%, vitamin D 19%, B2 37%","c":"base"},{"n":"Black bean brownie","s":"1","k":148,"t":"Magnesium 29%, folate 22%, iron 14%, fiber 12%","c":"base"},{"n":"Edamame","s":"1 cup","k":188,"t":"Folate 121%, vitamin K 46%, manganese 70%, fiber 29%","c":"base"},{"n":"Cacao nibs","s":"1 oz","k":175,"t":"Copper 62%, magnesium 18%, manganese 23%, fiber 29%","c":"nuts"},{"n":"Pecans","s":"1 oz","k":196,"t":"Manganese 57%, copper 38%, zinc 12%","c":"nuts"},{"n":"Macadamias","s":"1 oz","k":204,"t":"Manganese 52%, thiamin 28%, copper 23%","c":"nuts"},{"n":"Peanut butter","s":"2 tbsp","k":190,"t":"Niacin 34%, vitamin E 19%, magnesium 13%","c":"nuts"},{"n":"Watermelon seeds","s":"1 oz","k":158,"t":"Magnesium 35%, zinc 26%, phosphorus 31%","c":"nuts"},{"n":"Watermelon","s":"1 cup","k":46,"t":"","c":"fruit"},{"n":"Apple","s":"1 apple","k":95,"t":"","c":"fruit"},{"n":"Lean ground beef","s":"1 3 oz","k":184,"t":"","c":"base"},{"n":"Ground turkey","s":"1 3 oz","k":180,"t":"","c":"base"},{"n":"Chicken drumstick","s":"1 3 oz","k":145,"t":"","c":"base"},{"n":"Green peas","s":"1 cup","k":134,"t":"","c":"veg"},{"n":"Sweet corn","s":"1 cup","k":177,"t":"","c":"veg"},{"n":"Broccoli","s":"1 cup","k":55,"t":"","c":"veg"},{"n":"Cauliflower","s":"1 cup","k":29,"t":"","c":"veg"},{"n":"Chickpeas","s":"1 cup","k":269,"t":"","c":"base"},{"n":"Rolled oats","s":"1 ½ cup dry","k":150,"t":"","c":"base"},{"n":"Fortified cereal","s":"1 cup","k":110,"t":"","c":"base"},{"n":"Popcorn","s":"1 3 cups","k":93,"t":"","c":"base"}];
+const MAXU=[4, 2, 3, 12, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 2, 1, 2, 1, 5, 6, 6, 3, 4, 2, 2, 2, 5, 3, 3, 3, 3, 2, 2, 2, 3, 2, 2, 2, 2, 2, 2, 3, 2, 4, 1, 4, 2, 2, 3, 2, 2, 2, 2, 2, 3, 1, 1, 2, 2, 3, 2, 3, 2, 2, 1, 2, 2, 2, 2, 3, 2, 2, 2, 2, 2, 2, 2, 2, 1, 2, 2, 2];
+const DRI={'1-3':[300,15,15,6,30,.5,.5,6,2,.5,150,.9,200,700,7,80,2000,3,460,20,.34,1.2,90,19,.7],'4-8':[400,25,15,7,55,.6,.6,8,3,.6,200,1.2,250,1000,10,130,2300,5,500,30,.44,1.5,90,25,.9],'m9':[600,45,15,11,60,.9,.9,12,4,1,300,1.8,375,1300,8,240,2500,8,1250,40,.7,1.9,120,31,1.2],'f9':[600,45,15,11,60,.9,.9,12,4,1,300,1.8,375,1300,8,240,2300,8,1250,40,.7,1.6,120,26,1],'m14':[900,75,15,15,75,1.2,1.3,16,5,1.3,400,2.4,550,1300,11,410,3000,11,1250,55,.89,2.2,150,38,1.6],'f14':[700,65,15,15,75,1,1,14,5,1.2,400,2.4,400,1300,15,360,2300,9,1250,55,.89,1.6,150,26,1.1],'m19':[900,90,15,15,120,1.2,1.3,16,5,1.3,400,2.4,550,1000,8,420,3400,11,700,55,.9,2.3,150,38,1.6],'f19':[700,75,15,15,90,1.1,1.1,14,5,1.3,400,2.4,425,1000,18,320,2600,8,700,55,.9,1.8,150,25,1.1],'m51':[900,90,15,15,120,1.2,1.3,16,5,1.7,400,2.4,550,1000,8,420,3400,11,700,55,.9,2.3,150,30,1.6],'f51':[700,75,15,15,90,1.1,1.1,14,5,1.5,400,2.4,425,1200,8,320,2600,8,700,55,.9,1.8,150,21,1.1]};
+const ULS={'1-3':{2:63,13:2500,14:40,17:7,19:90,20:1,21:2,22:200},'4-8':{2:75,13:2500,14:40,17:12,19:150,20:3,21:3,22:300},'9':{2:100,13:3000,14:40,17:23,19:280,20:5,21:6,22:600},'14':{2:100,13:3000,14:45,17:34,19:400,20:8,21:9,22:900},'ad':{2:100,13:2500,14:45,17:40,19:400,20:10,21:11,22:1100}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=s=>document.querySelector(s);
+const PI={};P.forEach(p=>PI[p.id]=p);
+const EGGS=new Set(F.map((f,i)=>f.c==='eggs'?i:-1).filter(i=>i>=0));
+
+const MILK=new Set(F.map((f,i)=>/oat milk|soy milk|Whole milk/i.test(f.n)?i:-1).filter(i=>i>=0));const WHOLE=F.findIndex(f=>f.n==='Whole milk'),SOY=F.findIndex(f=>/soy milk/i.test(f.n));
+const milkCups=items=>items.filter(([i])=>MILK.has(i)).reduce((s,[,q])=>s+q,0);
+
+const kidName=s=>String(s).replace(/(\d+ )?avocado(e?s)?/i,(m,n)=>`${n||''}avocado${n&&+n>1?'s':''} (blended into a smoothie)`).replace(/ \(e\.g\. [^)]*\)/,'').replace(/(calcium-set )?tofu/i,()=>`crispy tofu (${tStyles()})`).replace(/^Black bean brownie$/,'Brownies').replace(/black bean brownie/gi,'brownie').replace(/^(\d+) tbsp poppy seeds$/,(m,n)=>`poppy seed muffin (${n} tbsp seeds)`).replace(/fortified OJ|fortified orange juice/gi,'orange juice').replace(/^Fortified /,'').replace(/ fortified /,' ');
+const SEEDS=new Set(F.map((f,i)=>/seed|sesame|poppy|flax|hemp|chia/i.test(f.n)?i:-1).filter(i=>i>=0));
+// foods we work into kids' food ourselves: never asked, dislikes ignored
+const PUSH=new Set(F.map((f,i)=>/seed|sesame|poppy|flax|hemp|chia|maitake|bella|oil|tofu|baobab|buckthorn|elderberr|lichen|salt|butternut|dried mulberr|avocado/i.test(f.n)?i:-1).filter(i=>i>=0));
+const eggCount=items=>items.filter(([i])=>EGGS.has(i)).reduce((s,[,q])=>s+q,0);
+
+const KN=['vitamin A','vitamin C','vitamin D','vitamin E','vitamin K','B1','B2','niacin','B5','B6','folate','B12','choline','calcium','iron','magnesium','potassium','zinc','phosphorus','selenium','copper','manganese','iodine','fiber','omega-3'];
+const CAT={eggs:'Eggs',base:'Protein & drinks',mush:'Mushrooms',nuts:'Nuts & seeds',veg:'Vegetables',fruit:'Fruit',extra:'Oils & extras',salt:'Pantry'};
+const MEM=[['case','Case','m'],['lindsay','Lindsay','f'],['van','Van','m'],['dean','Dean','m']];
+const KIDKEYS=new Set(['van','dean']);
+const FAV={dean:/mango/i,van:/salmon/i};
+const ACT=['Mostly sitting','Lightly active','Active','Very active'];
+const NOKID=F.map((f,i)=>/Edamame|Pumpkin purée|Chia seeds|orange juice|mulberr|currant|gooseberr|golden berr|passion|acerola|guava|dried fig|prune|quail/i.test(f.n)?i:-1).filter(i=>i>=0);
+const SALT=F.findIndex(f=>f.n==='Iodized salt'),D3=F.findIndex(f=>/Lichen/.test(f.n));
+const blank=(n,s)=>({name:n,sex:s,age:'',ft:'',inch:'',lb:'',act:1,packs:[null,null],locked:false,avoid:[],likes:[],dislikes:[],tasted:false});
+const TS=[[-3,'popcorn','Popcorn bites','Popcorn tofu','tofupopcorn'],[-4,'nuggets','Crispy nuggets','Ritz tofu nuggets','tofunuggets'],[-5,'cinnamon','Cinnamon sticks','Cinnamon tofu sticks','tofucinnamon']];
+const TSI=f=>TS.find(t=>t[0]===f);const PBJ=-6;const TOFU=F.findIndex(f=>/tofu/i.test(f.n));
+const tStyles=()=>{const m=fam[cur]||{},L=(m.tofuLikes||[]);const ok=TS.filter(t=>!L.length||L.includes(t[1]));return ok.map(t=>t[2].toLowerCase()).join(', ').replace(/, ([^,]*)$/,' or $1')};
+const normM=(base,x)=>{const m={...base};if(!x||typeof x!=='object')return m;for(const k of['sex','age','ft','inch','lb','act'])if(x[k]!==undefined)m[k]=String(x[k]).slice(0,6);m.sex=m.sex==='m'?'m':'f';m.locked=!!x.locked;m.packs=[0,1].map(s=>{const p=x.packs&&x.packs[s];if(!p||!Array.isArray(p.items))return null;const items=p.items.filter(a=>Array.isArray(a)&&F[a[0]]&&Number.isInteger(+a[1])&&+a[1]>0&&+a[1]<50).map(a=>[+a[0],+a[1]]);const swaps=Array.isArray(p.swaps)?p.swaps.filter(s=>s&&Array.isArray(s.out)&&F[s.out[0]]&&Array.isArray(s.in)&&s.in.every(a=>Array.isArray(a)&&F[a[0]])).map(s=>({out:[+s.out[0],+s.out[1]||1],in:s.in.map(a=>[+a[0],+a[1]||1]),at:+s.at||0})).slice(-20):[];return{id:+p.id||0,items,edited:!!p.edited,swaps,burger:!!p.burger}});m.avoid=Array.isArray(x.avoid)?x.avoid.filter(a=>F[a]).map(Number):[];m.likes=Array.isArray(x.likes)?x.likes.filter(a=>F[a]).map(Number):[];m.dislikes=Array.isArray(x.dislikes)?x.dislikes.filter(a=>F[a]).map(Number):[];m.tasted=!!x.tasted;m.noEggs=!!x.noEggs;const tk=TS.map(t=>t[1]);m.pbj=['yes','no'].includes(x.pbj)?x.pbj:'';m.loves=Array.isArray(x.loves)?x.loves.filter(a=>F[a]).map(Number):[];m.loveX=Array.isArray(x.loveX)?x.loveX.filter(a=>[-3,-4,-5,-6].includes(+a)).map(Number):[];m.smoothie=Array.isArray(x.smoothie)?x.smoothie.filter(a=>['banana','honey','pb','cocoa','vanilla','cinnamon','ice','dates'].includes(a)):[];m.tofuLikes=Array.isArray(x.tofuLikes)?x.tofuLikes.filter(a=>tk.includes(a)):[];m.tofuNo=Array.isArray(x.tofuNo)?x.tofuNo.filter(a=>tk.includes(a)):[];return m};
+let fam={};MEM.forEach(([k,n,s])=>fam[k]=blank(n,s));
+const KNOWN_AGE={van:'8',dean:'8'};const fillAge=()=>{for(const k in KNOWN_AGE)if(fam[k]&&!+fam[k].age)fam[k].age=KNOWN_AGE[k]};fillAge();
+try{const s=JSON.parse(localStorage.getItem('mpv2fam')||'null');if(s)MEM.forEach(([k])=>{if(s[k])fam[k]=normM(fam[k],s[k])})}catch(e){}
+fillAge();
+let cur='lindsay';try{const c=localStorage.getItem('mpv2cur');if(fam[c])cur=c}catch(e){}
+const ui={editing:{},showForm:{},swap:null,swapMore:false,choose:null,more:{}};
+
+// ---------- targets & calories ----------
+const isKid=(k,m)=>+m.age?+m.age<19:KIDKEYS.has(k);
+const group=m=>{const a=+m.age,f=m.sex!=='m';if(!a)return f?'f19':'m19';if(a<4)return'1-3';if(a<9)return'4-8';if(a<14)return f?'f9':'m9';if(a<19)return f?'f14':'m14';if(a<51)return f?'f19':'m19';return f?'f51':'m51'};
+const ulOf=g=>g==='1-3'||g==='4-8'?ULS[g]:/9$/.test(g)?ULS['9']:/14$/.test(g)?ULS['14']:ULS.ad;
+const hasStats=m=>+m.age&&+m.lb&&(+m.ft||+m.inch);
+function baseline(m){const a=+m.age,lb=+m.lb,h=(+m.ft||0)*12+(+m.inch||0);if(!a||!lb||!h)return null;const kg=lb*.4536,cm=h*2.54,ht=cm/100,act=+m.act||0;
+ if(a>=19){const r=10*kg+6.25*cm-5*a+(m.sex==='m'?5:-161);return Math.round(r*[1.2,1.375,1.55,1.725][act]/10)*10}
+ if(a<3)return Math.round((89*kg-80)/10)*10;
+ if(m.sex==='m'){const pa=[1,1.13,1.26,1.42][act];return Math.round((88.5-61.9*a+pa*(26.7*kg+903*ht)+(a<9?20:25))/10)*10}
+ const pa=[1,1.16,1.31,1.56][act];return Math.round((135.3-30.8*a+pa*(10*kg+934*ht)+(a<9?20:25))/10)*10}
+const FRAC={.25:'¼',.5:'½',.75:'¾'};
+const num=x=>{const w=Math.floor(x),r=+(x-w).toFixed(2);return ((w||!FRAC[r]?String(w):'')+(FRAC[r]||(r?'.'+String(r).split('.')[1]:'')))||'0'};
+const PERCUP=[[/^Blueberr/,110],[/^Raspberr/,65],[/^Blackberr/,30],[/^Strawberr/,12],[/^Fresh mulberr/,60],[/^Cherr/,17],[/^Black currant/,110],[/^Gooseberr/,30],[/^Cranberr/,90],[/^Golden berr/,35]];
+function label(i,q){const [m,u,l,pl]=F[i].d;if(m){const x=q*m;let s=`${num(x)} ${u==='cup'&&x>1?'cups':u} ${l}`.replace(/\s+/g,' ');if(u==='cup'){const pc=PERCUP.find(([r])=>r.test(F[i].n));if(pc)s+=` (about ${Math.round(x*pc[1]/5)*5})`}return s}return `${q} ${q>1?pl:l}`}
+const kcalOf=items=>Math.round(items.reduce((s,[i,q])=>s+F[i].k*q,0));
+function sums(items){const t=new Array(25).fill(0);for(const [i,q] of items){const v=F[i].v;for(let j=0;j<25;j++)t[j]+=v[j]*q}return t}
+function check(m,items){const g=group(m),d=DRI[g],u=ulOf(g),t=sums(items);const short=[],over=[];d.forEach((v,j)=>{if(t[j]<v*.995)short.push([j,Math.round(100*t[j]/v)])});for(const j in u)if(t[j]>u[j])over.push(+j);return{short,over}}
+
+// ---------- persistence ----------
+let db=null,timers={};
+function saveLocal(){try{localStorage.setItem('mpv2fam',JSON.stringify(fam));localStorage.setItem('mpv2cur',cur)}catch(e){}}
+function savedNote(t){const el=$('#savedNote');if(el)el.textContent=t}
+function save(k){saveLocal();if(!db){savedNote('Saved on this device');return}clearTimeout(timers[k]);savedNote('Saving…');timers[k]=setTimeout(()=>{db.collection('family').doc(k).set(JSON.parse(JSON.stringify(fam[k]))).then(()=>{delete timers[k];savedNote('Saved for the whole family')}).catch(()=>{delete timers[k];savedNote('Saved on this device only')})},700)}
+// ---- hosted mode (linsmeetsworld.com/powerpacks): same db shape, backed by /api/powerpacks + a family passcode ----
+const HOSTED=!(window.claude&&window.claude.use);
+function hostedDb(code){const H={'x-family-code':code,'content-type':'application/json'};const subs=[];let last='';
+ const pull=()=>fetch('/api/powerpacks/family',{headers:H,cache:'no-store'}).then(r=>{if(r.status===401){try{localStorage.removeItem('pp-code')}catch(e){}askCode('That passcode didn’t work. Try again.');throw new Error('code')}if(!r.ok)throw new Error('http');return r.json()}).then(o=>{const t=JSON.stringify(o);if(t===last)return;last=t;const snap={docs:Object.keys(o).map(id=>({id,data:()=>o[id]}))};subs.forEach(f=>f(snap))});
+ setInterval(()=>{if(!document.hidden)pull().catch(()=>{})},15000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)pull().catch(()=>{})});
+ return{collection:()=>({doc:id=>({set:obj=>fetch('/api/powerpacks/family/'+encodeURIComponent(id),{method:'PUT',headers:H,body:JSON.stringify(obj)}).then(r=>{if(!r.ok)throw new Error('http')})}),onSnapshot:(cb,err)=>{subs.push(cb);pull().catch(e=>err&&err(e))}})}}
+function askCode(msg){if(document.getElementById('ppgate'))return;const g=document.createElement('div');g.id='ppgate';g.innerHTML='<form class="pp-card"><b>Family passcode</b><p></p><input type="password" autocomplete="current-password" aria-label="Family passcode" required><button class="cta" type="submit">Open</button></form>';g.querySelector('p').textContent=msg||'Enter the family passcode to see and save your power packs.';document.body.appendChild(g);const f=g.querySelector('form');setTimeout(()=>g.querySelector('input').focus(),50);
+ f.addEventListener('submit',e=>{e.preventDefault();const v=g.querySelector('input').value.trim();if(!v)return;try{localStorage.setItem('pp-code',v)}catch(_){ }g.remove();startHosted(v)})}
+function startHosted(code){const d=hostedDb(code);db=d;d.collection('family').onSnapshot(s=>{let ch=false;s.docs.forEach(doc=>{if(timers[doc.id]||!fam[doc.id])return;fam[doc.id]=normM(fam[doc.id],JSON.parse(JSON.stringify(doc.data())));ch=true});if(ch){fillAge();saveLocal();const a=document.activeElement;if(!(a&&a.closest&&a.closest('.form')))renderPlan()}},()=>{})}
+if(HOSTED){let c='';try{c=localStorage.getItem('pp-code')||''}catch(e){}if(c)startHosted(c);else setTimeout(()=>askCode(),0)}
+if(!HOSTED)try{const u=window.claude&&window.claude.use&&window.claude.use('db');if(u&&u.then)u.then(d=>{if(!d)return;db=d;const to=setTimeout(()=>{},10000);
+ d.collection('family').onSnapshot(s=>{clearTimeout(to);let ch=false;s.docs.forEach(doc=>{if(timers[doc.id]||!fam[doc.id])return;fam[doc.id]=normM(fam[doc.id],JSON.parse(JSON.stringify(doc.data())));ch=true});if(ch){fillAge();saveLocal();const a=document.activeElement;if(!(a&&a.closest&&a.closest('.form')))renderPlan()}},()=>clearTimeout(to))}).catch(()=>{})}catch(e){}
+
+// ---------- suggestions ----------
+function band(m){const a=+m.age;return !a?null:a<9?'4-8':'9-13'}
+function suggestions(k,slot){const m=fam[k],kid=isKid(k,m),b=band(m),other=m.packs[1-slot],av=new Set(m.avoid||[]);
+ let pool=P.filter(p=>kid?p.g==="Kids' favorites"&&(!b||p.s.includes('ages '+b))&&(!FAV.van.test(p.s)||k==='van'):p.g!=="Kids' favorites");
+ const dis=new Set((m.dislikes||[]).filter(i=>!(kid&&PUSH.has(i)))),lik=new Set(m.likes||[]);pool=pool.filter(p=>(!other||other.id!==p.id)&&!p.it.some(([i])=>av.has(i)));{const ok=pool.filter(p=>!p.it.some(([i])=>dis.has(i)));if(ok.length>=3)pool=ok}
+ const fav=FAV[k];
+ const sc=p=>{const r=check(m,p.it);let s=(r.short.length+r.over.length)*1000+p.n*80+p.k/10;if(fav&&[...lik].some(i=>i>=0&&F[i]&&fav.test(F[i].n))&&fav.test(p.s+p.it.map(([i])=>F[i].n).join(' ')))s-=600;if(p.it.some(([i])=>/Goose|Duck/.test(F[i].n)))s-=250;s-=(kid?450:140)*p.it.filter(([i])=>lik.has(i)).length;{const lv=new Set(m.loves||[]);s-=3000*p.it.filter(([i])=>lv.has(i)).length}if(other){const os=new Set(other.items.map(([i])=>i));s+=90*p.it.filter(([i])=>os.has(i)&&i!==SALT&&!EGGS.has(i)).length}s+=900*p.it.filter(([i])=>dis.has(i)).length;if(k==='dean'&&!kid)s+=0;return s};
+ let ranked=pool.map(p=>[sc(p),p]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);{const lv=new Set(m.loves||[]);if(lv.size){const orb=ranked.filter(p=>p.it.some(([i])=>lv.has(i)));if(orb.length>=2)ranked=orb}}
+ const out=[],seen=new Set();for(const p of ranked){const sig=p.it.slice(0,3).map(a=>a[0]).sort().join();if(seen.has(sig))continue;seen.add(sig);out.push(p);if(out.length>=(ui.more[slot]?12:4))break}
+ return out}
+const short=(p,kid)=>{if(!kid)return p.it.map(([i,q])=>label(i,q)).join(' · ');const e=eggCount(p.it),mk=milkCups(p.it);return [...(e?[`${e} eggs`]:[]),...(mk?[`${mk} cup${mk>1?'s':''} milk`]:[]),...p.it.filter(([i])=>!EGGS.has(i)&&!MILK.has(i)&&!PUSH.has(i)).map(([i,q])=>kidName(label(i,q)))].join(' · ')};
+function title(p,kid){const eg=p.it.filter(([i])=>F[i].c==='eggs').map(([i])=>F[i].d[2].replace(/ eggs?$/,''));
+ const rest=p.it.filter(([i])=>['fruit','veg','base','mush'].includes(F[i].c)&&!(kid&&PUSH.has(i))).sort((a,b)=>F[b[0]].k*b[1]-F[a[0]].k*a[1]).slice(0,2).map(([i])=>kid&&MILK.has(i)?'milk':kid?kidName(F[i].d[3]):F[i].d[3].replace(/^fortified /,''));
+ const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+ let t=(eg.length?(kid?'eggs':eg.join(' + ')+' eggs'):'')+(rest.length?(eg.length?', ':'')+rest.join(' & '):'');
+ if(p.g==="Kids' favorites"){const f=/Family foods/.test(p.s)?'Family foods':/burger day/.test(p.s)?'Burger day':/mango/.test(p.s)?'Mango day':/salmon/.test(p.s)?'Salmon day':'Nugget day';t=f+(/nuggets/.test(p.s)&&!/^Nugget/.test(f)?' + nuggets':'')+': '+t}
+ return cap(t)}
+
+// ---------- swap engine ----------
+function addTo(base,i,q){const t=base.slice(),v=F[i].v;for(let j=0;j<25;j++)t[j]+=v[j]*q;return t}
+function meets(m,t,ala0){const g=group(m),d=DRI[g],u=ulOf(g);for(let j=0;j<24;j++)if(t[j]<d[j]*.995)return false;for(const j in u)if(t[j]>u[j])return false;return ala0>=d[24]?t[24]>=d[24]*.995:t[24]>=ala0-1e-9}
+function swapOptions(k,items,row){const m=fam[k];const [x,qx]=items[row],d=DRI[group(m)],ala0=sums(items)[24];
+ const baseItems=items.filter((_,r)=>r!==row),base=sums(baseItems),have={};baseItems.forEach(([i,q])=>have[i]=(have[i]||0)+q);
+ const gaps=[];for(let j=0;j<25;j++)if(base[j]<d[j]*.995&&(j<24||ala0>=d[24]))gaps.push(j);
+ const role=F[x].v.map((v,j)=>[v*qx/d[j],j]).filter(a=>a[0]>=.12).sort((a,b)=>b[0]-a[0]).slice(0,3).map(a=>a[1]);
+ const res={x,qx,role,gaps,base:baseItems,remove:meets(m,base,ala0),fewer:null,opts:[]};
+ for(let q=qx-1;q>=1;q--){if(meets(m,addTo(base,x,q),ala0))res.fewer=q;else break}
+ const avoid=new Set([...(isKid(k,m)?[SOY]:[WHOLE]),...(m.avoid||[]),...(m.dislikes||[]).filter(i=>!(isKid(k,m)&&PUSH.has(i)))]);if(isKid(k,m))NOKID.forEach(i=>avoid.add(i));if(k!=='van')F.forEach((f,i)=>{if(/Salmon/.test(f.n))avoid.add(i)});F.forEach((f,i)=>{if((/oil$/i.test(f.n)&&!/oil$/i.test(F[x].n))||(!isKid(k,m)&&/brownie|nugget/i.test(f.n))||/Quail/.test(f.n)||/Pumpkin purée|Lichen|buckthorn|Acerola|Golden berr|Gooseberr|currant|Elderberr|Baobab|Red palm|Wheat germ/i.test(f.n))avoid.add(i)});
+ const room=i=>MAXU[i]-(have[i]||0);
+ const cand=F.map((_,i)=>i).filter(i=>i!==x&&!avoid.has(i)&&(i!==SALT||gaps.includes(22))&&(i!==D3||gaps.includes(2))&&room(i)>0);
+ const singles=[];for(const c of cand)for(let q=1;q<=room(c);q++){if(meets(m,addTo(base,c,q),ala0)){singles.push([[c,q]]);break}}
+ const solo=new Set(singles.map(s=>s[0][0]));const pairs=[];
+ const gs=i=>{let s=0;const v=F[i].v;for(const j of (gaps.length?gaps:role)){const need=Math.max(d[j]-base[j],d[j]*.05);s+=Math.min(1,v[j]/need)}return s/Math.max(1,F[i].k/100)};
+ if(singles.length<4){const pool=cand.filter(i=>!solo.has(i)).sort((a,b)=>gs(b)-gs(a)).slice(0,24);
+  for(let a=0;a<pool.length;a++)for(let b=a+1;b<pool.length;b++){const A=pool[a],B=pool[b];let done=false;
+   for(let tot=2;tot<=room(A)+room(B)&&!done;tot++)for(let qa=Math.max(1,tot-room(B));qa<=Math.min(room(A),tot-1)&&!done;qa++){if(meets(m,addTo(addTo(base,A,qa),B,tot-qa),ala0)){pairs.push([[A,qa],[B,tot-qa]]);done=true}}}}
+ const odd=i=>EXOTIC.test(F[i].n)||/oil|seed|sesame|flax|hemp|tofu|Pili|Brazil|Maitake|bella/i.test(F[i].n);
+ const score=o=>{let s=1000*o.length;o.forEach(([i,q])=>{s+=F[i].k*q;if(have[i])s-=150;if(F[i].c==='extra')s+=150;if(odd(i))s+=500;if(F[i].c===F[x].c)s-=400;if((m.loves||[]).includes(i))s-=600});return s};
+ const S=singles.sort((a,b)=>score(a)-score(b)),Pr=pairs.sort((a,b)=>score(a)-score(b));
+ res.opts=S.length>=2?S:[...S,...Pr.slice(0,3-S.length)];
+ return res}
+
+// ---------- plan render (steps) ----------
+const STEPS=[['who','Person'],['stats','Stats'],['pickA','Day A'],['pickB','Day B'],['review','Review']];
+ui.step='home';
+function statusOf(k){const m=fam[k];if(m.locked)return['Done ✓','st-locked'];if(!hasStats(m))return['Start',''];const n=m.packs.filter(Boolean).length;return n===2?['Ready','']:[n+' of 2','']}
+function nextStep(k){const m=fam[k];if(!hasStats(m)){ui.q=!+m.age?0:!(+m.ft||+m.inch)?1:2;return'stats'}if(m.locked||m.packs.every(Boolean))return'review';if(!m.tasted)return'taste';return m.packs[0]?'pickB':'pickA'}
+function renderBar(){return;const s=ui.step==='day'?'review':ui.step,idx=STEPS.findIndex(x=>x[0]===s);$('#stepbar').innerHTML=STEPS.map(([k,t],i)=>`<li class="${i===idx?'on':i<idx?'done':''}">${i+1}. ${t}</li>`).join('')}
+function renderPeople(){} 
+function formHtml(m){return `<div class="form one">
+ <label>Sex<select id="f_sex"><option value="f" ${m.sex!=='m'?'selected':''}>Female</option><option value="m" ${m.sex==='m'?'selected':''}>Male</option></select></label>
+ <label>Age<input id="f_age" type="number" inputmode="numeric" min="1" max="110" value="${esc(m.age)}"></label>
+ <label>Height, ft<input id="f_ft" type="number" inputmode="numeric" min="2" max="8" value="${esc(m.ft)}"></label>
+ <label>Height, in<input id="f_inch" type="number" inputmode="numeric" min="0" max="11" value="${esc(m.inch)}"></label>
+ <label>Weight, lb<input id="f_lb" type="number" inputmode="numeric" min="15" max="600" value="${esc(m.lb)}"></label>
+ <label>Activity<select id="f_act">${ACT.map((a,i)=>`<option value="${i}" ${+m.act===i?'selected':''}>${a}</option>`).join('')}</select></label>
+ <button class="btn pri go" data-done-form="1" ${hasStats(m)?'':'disabled'}>Next</button></div>`}
+const back=(to,t)=>{const s=ui.step==='day'?'review':ui.step==='needs'?'stats':ui.step,i=STEPS.findIndex(x=>x[0]===s);return `<div class="backrow"><button class="back" data-step="${to}">← ${t}</button><span></span></div>`};
+const AV={case:['#f7ec1b','C','#1a1a1a'],lindsay:['#ff3fa4','L'],van:['#1e90ff','V'],dean:['#ff7a00','D']};
+const av=(k,s=36)=>{const [c,l,tc='#fff']=AV[k]||['#777','?'];return `<svg class="avatar" width="${s}" height="${s}" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="18" fill="${c}"/><text x="18" y="18" dy=".35em" font-size="19" font-weight="800" fill="${tc}" text-anchor="middle" font-family="Figtree,sans-serif">${l}</text></svg>`};
+const EXOTIC=/mulberr|golden berr|passion|currant|gooseberr|guava|acerola|pomegranate|papaya|cantaloupe|fig|prune|apricot|medjool|elderberr|baobab|buckthorn/i;
+function kswPanel(slot,p){const r=ui.ksw.res,x=p.it[ui.ksw.row][0];const opts=r.opts.slice(0,3);
+ return `<div class="ksw"><b>Instead of ${esc(isKid(cur,fam[cur])?kidName(F[x].d[3]||F[x].n):(F[x].d[3]||F[x].n).replace(/^fortified /,''))}, try:</b><div class="ksw-o">${r.remove?`<button class="ksw-b" data-kso="rm"><span class="ksw-p th-e">✕</span><span>Just skip it</span></button>`:''}${opts.map((o,j)=>`<button class="ksw-b" data-kso="${j}"><span class="ksw-ps">${o.map(([f])=>thumb(f,'ksw-p')).join('')}</span><span>${o.map(([f,q])=>esc(isKid(cur,fam[cur])?kidName(label(f,q)):label(f,q))).join(' + ')}</span></button>`).join('')||'<p>No easy swap for this one.</p>'}</div></div>`}
+const SMX=[['banana','🍌 Banana',105],['honey','🍯 Honey',60],['pb','🥜 Peanut butter',95],['cocoa','🍫 Cocoa',12],['vanilla','🌼 Vanilla',10],['cinnamon','✨ Cinnamon',6],['ice','🧊 Ice',0],['dates','🌴 A date',66]];
+const SMOOTHIE=/Cacao|berr|mango|avocado|banana|papaya|pineapple|cantaloupe|pomegranate|chia|flax|hemp|baobab|buckthorn|oat milk|soy milk|cherr|peach/i;
+const PROT=[[/ground beef/,22],[/Ground turkey/,23],[/drumstick/,22],[/Chickpeas/,15],[/Green peas/,9],[/Sweet corn/,5],[/Rolled oats/,5],[/Fortified cereal/,3],[/Broccoli/,4],[/Edamame/,17],[/Peanut butter/,7],[/Cacao/,4],[/Pecans/,3],[/Macadamia/,2],[/Watermelon seeds/,8],[/Eggland/,6],[/Goose egg/,19],[/Duck egg/,9],[/Quail/,1.2],[/Whole milk/,8],[/oat milk/,3],[/soy milk/,7],[/nugget/i,9],[/Salmon/,6],[/tofu/i,10],[/^Beans/,15],[/brownie/i,3],[/Sunflower|Almonds|Pumpkin seeds|Walnuts|sesame|Pili|Cashews|Pistachios|Hazelnuts|Brazil|Pine nuts/,6],[/Chia/,3],[/flax/i,2.6],[/Hemp/,10],[/Maitake|bella/,2],[/Sweet potato/,2]];
+const protOf=items=>Math.round(items.reduce((s,[i,q])=>{const r=PROT.find(([re])=>re.test(F[i].n));return s+(r?r[1]:0.8)*q},0));
+const BURGER={k:'dean',kcal:550,prot:28};
+const NUTSEED=/Pecans|Macadamia|Watermelon seeds|Sunflower|Pumpkin seeds|sesame|Almonds|Walnuts|Pili|Brazil|Pine nuts|Cashews|Hazelnuts|Pistachios|Hemp/i;
+function mealIdeas(items0,m){const KID=isKid(cur,m),n=i=>F[i].n;
+ const items=KID?items0.filter(([i])=>!PUSH.has(i)||/tofu|avocado/i.test(n(i))||MILK.has(i)||NUTSEED.test(n(i))):items0;
+ const has=re=>items.filter(([i])=>re.test(n(i))),L=arr=>arr.map(([i,q])=>KID?kidName(label(i,q)):label(i,q));const out=[];
+ const eg=items.filter(([i])=>EGGS.has(i)),mush=has(/Maitake|bella/),oil=has(/oil$/i),salt=has(/salt/i);
+ if(eg.length)out.push(['img/eggs.jpg','Scrambled eggs',`${eggCount(eg)} eggs${mush.length?' with sautéed mushrooms':''}${oil.length?', cooked in '+L(oil).join(' + '):''}${salt.length?', salted':''}`]);
+ else if(mush.length)out.push(['img/mushrooms.jpg','Sautéed mushrooms',L(mush).join(', ')]);
+ const milk=items.filter(([i])=>MILK.has(i)),mq=milk.reduce((s,[,q])=>s+q,0);
+ const sm=items.filter(([i])=>SMOOTHIE.test(n(i))&&!EGGS.has(i)&&!MILK.has(i)&&!NUTSEED.test(n(i)));
+ if(sm.length){const base=mq?[`1 cup ${KID?'milk':F[milk[0][0]].d[2].replace(/^fortified /,'')}`]:['water or ice'];out.push(['img/smoothie.jpg','Smoothie',[...base,...L(sm)].join(' + '),1])}
+ const left=mq-(sm.length&&mq?1:0);if(left>0)out.push(['img/milk.jpg',left>1?`${left} glasses of milk`:'Glass of milk','with meals']);
+ const tofu=has(/tofu/i);if(tofu.length){const L2=m.tofuLikes||[],st=TS.filter(t=>!L2.length||L2.includes(t[1]));out.push(['img/'+st[0][4]+'.jpg',KID?st[0][2]:'Crispy tofu',KID?(st.length>1?'or '+st.slice(1).map(t=>t[2].toLowerCase()).join(' or '):''):`${L(tofu).join('')} as ${st.map(t=>t[2].toLowerCase()).join(' or ')}`])}
+ const sal=has(/Salmon/);if(sal.length)out.push(['img/salmon.jpg','Salmon on crackers',L(sal).join('')]);
+ const nug=has(/nugget/i);if(nug.length)out.push(['img/nuggets.jpg','Nuggets',L(nug).join('')]);
+ const roast=has(/Sweet potato|Butternut|Carrot|Pumpkin pur|bell pepper/);if(roast.length)out.push([pic(roast[0][0]),'Roasted veggie fries',L(roast).join(' + ')]);
+ const eda=has(/Edamame/);if(eda.length)out.push(['img/edamame.jpg','Edamame','steamed and salted · '+L(eda).join('')]);
+ const pb=has(/Peanut butter/);if(pb.length)out.push(['img/pbj.jpg',KID?'PB&J':'Peanut butter',KID?`${L(pb).join('')} on bread with jelly`:`${L(pb).join('')} on toast or apple slices`]);
+ const meat=has(/ground beef|Ground turkey|drumstick/);if(meat.length)out.push([pic(meat[0][0]),'Meat',L(meat).join(' + ')]);
+ const veg=has(/Green peas|Sweet corn|Broccoli|Cauliflower/);if(veg.length)out.push([pic(veg[0][0]),'Veggies',L(veg).join(' + ')]);
+ const chk=has(/Chickpeas/);if(chk.length)out.push(['img/chickpeas.jpg','Crunchy chickpeas',L(chk).join('')]);
+ const bowl=has(/Rolled oats|Fortified cereal/);if(bowl.length)out.push([pic(bowl[0][0]),'Breakfast bowl',L(bowl).join(' + ')+(milk.length?' with milk':'')]);
+ const pop=has(/Popcorn/);if(pop.length)out.push(['img/popcorn.jpg','Popcorn',L(pop).join('')]);
+ const beans=has(/^Beans/);if(beans.length)out.push(['img/beans.jpg','Beans',L(beans).join('')]);
+ const fruit=items.filter(([i])=>/Watermelon$|^Apple|apricot|Medjool|Kiwi|Orange|Clementine|Grapefruit|Guava|Passion|Strawberr|Golden|date|fig|Prune|apricot/i.test(n(i))&&!SMOOTHIE.test(n(i)));if(fruit.length)out.push([pic(fruit[0][0]),'Fruit on the side',L(fruit).join(' + ')]);
+ const nuts=items.filter(([i])=>NUTSEED.test(n(i))),brown=has(/brownie/i),nutTxt=nuts.map(([i,q])=>label(i,q)).join(' + ');
+ if(brown.length)out.push(['img/brownie.jpg','Brownies for dessert',`${L(brown).join('')}${KID&&nuts.length?` (${nutTxt} baked in)`:''}`]);
+ if(nuts.length&&!(KID&&brown.length))out.push(KID?['img/candymix.jpg','Snack mix with M&Ms',nutTxt+' + M&Ms']:['img/trailmix.jpg','Trail mix',nutTxt+' + dark chocolate chips + coconut flakes']);
+ const poppy=has(/Poppy/);if(poppy.length)out.push(['img/muffin.jpg','Poppy seed muffin',`${label(poppy[0][0],poppy[0][1])} baked in`]);
+ const bread=has(/bread/i);if(bread.length)out.push(['img/toast.jpg','Toast',L(bread).join('').replace(/vitamin d /i,'vitamin D ')]);
+ const d3=has(/Lichen/);if(d3.length)out.push([null,'Vitamin D drop','1 drop']);
+ return out}
+function mealsHtml(items,m,burger){const ideas=mealIdeas(items,m).map(x=>[x[0],x[1],(x[2]||'').replace(/ \(blended into a smoothie\)/g,''),x[3]]);ideas.sort((a,b)=>(b[3]?1:0)-(a[3]?1:0));
+ const free=[...(burger?[['img/burger.jpg','Burger',`about ${BURGER.kcal} cal · ${BURGER.prot} g protein`]]:[]),...(m.pbj==='yes'?[['img/pbj.jpg','PB&J','about 350 cal']]:[])];
+ if(!ideas.length&&!free.length)return '';const sel=new Set(m.smoothie||[]);const extra=[...sel].reduce((s,k)=>s+((SMX.find(x=>x[0]===k)||[0,0,0])[2]),0);
+ const smx=`<div class="smx"><b>${isKid(cur,m)?'Add what you like:':'Your extras:'}</b><div class="smx-c">${SMX.map(([k,t])=>`<button class="smx-b${sel.has(k)?' on':''}" data-smx="${k}" aria-pressed="${sel.has(k)}">${t}</button>`).join('')}</div>${extra?`<p class="smx-n">+${extra} cal from free calories</p>`:''}</div>`;
+ const card=([img,t,d,isSm])=>`<div class="meal${isSm?' meal-sm':''}">${img?`<img class="meal-p" src="${img}" alt="" loading="lazy">`:'<span class="meal-p meal-x">🍽️</span>'}<div class="meal-t"><b>${esc(t)}</b>${d?`<i>${esc(d)}${isSm&&sel.size?` + ${[...sel].map(k=>SMX.find(x=>x[0]===k)[1].replace(/^\S+ /,'').toLowerCase()).join(', ')}`:''}</i>`:''}${isSm?smx:''}</div></div>`;
+ return `<div class="meals"><b class="meals-h">What it looks like</b><div class="meal-g">${ideas.map(card).join('')}</div>${free.length?`<b class="meals-h2">With your free calories</b><div class="meal-g meal-free">${free.map(card).join('')}</div>`:''}</div>`}
+function kidPickScreen(slot){const k=cur,m=fam[k],n=esc(m.name),b=baseline(m),keep=ui.more[slot];ui.more[slot]=true;let deck=suggestions(k,slot);ui.more[slot]=keep;
+ const bd=k===BURGER.k&&ui.burger&&ui.burger[slot];if(!bd)deck=deck.filter(p=>!/burger day/.test(p.s));if(bd){ui.more[slot]=true;const bp=P.filter(p=>/burger day/.test(p.s)&&!(m.packs[1-slot]&&m.packs[1-slot].id===p.id));deck=[...bp,...deck.filter(p=>!/burger day/.test(p.s))].sort((x,y)=>protOf(x.it)-protOf(y.it)).filter(p=>!p.it.some(([i])=>/nugget|Salmon|Goose/i.test(F[i].n))&&p.k<=b-BURGER.kcal+150);ui.more[slot]=keep;if(!deck.length)deck=suggestions(k,slot).sort((x,y)=>protOf(x.it)-protOf(y.it)).slice(0,3)}
+ const j=((ui.kpi&&ui.kpi[slot])||0)%Math.max(deck.length,1),p=deck[j];if(!p)return `<p class="gi-none">No packs fit. Tap Back.</p>`;
+ const KID=isKid(k,m),it=KID?[...(eggCount(p.it)?[[-1,`${eggCount(p.it)} eggs`]]:[]),...(milkCups(p.it)?[[-2,`${milkCups(p.it)} cup${milkCups(p.it)>1?'s':''} milk`]]:[]),...p.it.filter(([i])=>!EGGS.has(i)&&!MILK.has(i)&&!PUSH.has(i)).map(([i,q])=>[i,kidName(label(i,q))])]:p.it.filter(([i])=>i!==SALT&&i!==D3).map(([i,q])=>[i,label(i,q)]);
+ const left=b-p.k;
+ return `${back(m.packs.every(Boolean)?'review':'who',m.packs.every(Boolean)?'Back to plan':'Family')}
+ <h1 class="stepH">${KID?`${n}, pick your ${slot?'second':'first'} pack`:`Pick ${n}'s ${slot?'second':'first'} pack`}</h1>${k===BURGER.k?`<div class="bd-row"><button class="bd-tog${bd?' on':''}" data-burger="${slot}" aria-pressed="${!!bd}"><img src="img/burger.jpg" alt="">${bd?'Burger day: ON':'Burger day?'}</button>${bd?`<span class="bd-note">Lighter packs with less protein, so there's room for a burger.</span>`:''}</div>`:''}
+ <div class="kp"><div class="kp-top"><b>${esc(title(p,KID))}</b><span>${j+1} of ${deck.length}</span></div>
+ <div class="kp-foods">${it.map(([i,t])=>{const row=i>=0?p.it.findIndex(a=>a[0]===i):-1,on=ui.ksw&&ui.ksw.pid===p.id&&ui.ksw.row===row;const lvT=i>=0?(m.loves||[]).includes(i):i===-1?[...EGGS].some(x=>(m.loves||[]).includes(x)):i===-2?[...MILK].some(x=>(m.loves||[]).includes(x)):false;return `<div class="kp-f${on?' on':''}${lvT?' kp-love':''}">${thumb(i,'kp-p')}<span>${esc(t)}</span>${row>=0?`<button class="kswb fswap${on||EXOTIC.test(F[i].n)?' show':''}" data-ksw="${slot},${p.id},${row}">${on?'Close':'🔄 Find swap'}</button>`:''}</div>`}).join('')}</div>${ui.ksw&&ui.ksw.pid===p.id?kswPanel(slot,p):''}
+ ${(()=>{const lv=new Set(m.loves||[]);const L2=[...new Set(p.it.filter(([i])=>lv.has(i)).map(([i])=>EGGS.has(i)&&KID?'eggs':MILK.has(i)&&KID?'milk':(KID?kidName(F[i].d[3]||F[i].n):F[i].d[3]||F[i].n)))];return L2.length?`<div class="kp-star"><span>★</span>Built around ${esc(L2.join(', ').replace(/, ([^,]*)$/,' & $1'))}</div>`:''})()}
+ <div class="kp-cal"><b>${p.k.toLocaleString()} cal</b> · <span>${left>=0?left.toLocaleString()+' cal free':Math.abs(left).toLocaleString()+' over'}</span> · <span>about ${protOf(p.it)} g protein</span></div>${mealsHtml(p.it,m,bd)}</div>
+ <div class="tbtns"><button class="tb no" data-knext="${slot}" aria-label="Show another pack">✕</button><button class="tb yes" data-use="${p.id}" data-slot="${slot}" ${bd?'data-bd="1"':''} aria-label="Pick this pack">♥</button></div>
+ <div class="kp-lab"><span>Another pack</span><span>Pick it!</span></div>
+ <div class="acts" style="justify-content:center;margin-top:8px"><button class="lnk" data-useswap="${p.id}" data-slot="${slot}">Change a food</button></div>${KID?'':`<div class="sublinks"><button class="sublnk" data-browseall="${slot}">See all packs as a list</button></div>`}`}
+function pickScreen(slot){if(!ui.browse||ui.browse!==slot+1)return kidPickScreen(slot);const k=cur,m=fam[k],KID=isKid(k,m),b=baseline(m),sug=suggestions(k,slot).slice(0,ui.more[slot]?8:3);
+ return `${back(m.packs.every(Boolean)?'review':'who',m.packs.every(Boolean)?'Back to plan':'Family')}<h1 class="stepH hav">${av(k,44)}<span>${KID?`Pick your ${slot?'second':'first'} pack`:`Pick ${esc(m.name)}'s ${slot?'second':'first'} pack`}</span></h1>
+ <div class="picks one">${sug.map(p=>{const left=b?b-p.k:null;return `<button class="pick" data-use="${p.id}" data-slot="${slot}"><b>${esc(title(p,KID))}</b><span class="fl">${esc(short(p,KID))}</span><span class="meta">${p.k.toLocaleString()} cal${left!==null?` · <span class="left">${left>=0?left.toLocaleString()+' cal free':Math.abs(left).toLocaleString()+' over'}</span>`:''}</span></button>`}).join('')}</div>
+ <div class="acts" style="margin-top:10px">${ui.more[slot]?'':`<button class="lnk" data-more="${slot}">More</button>`}<button class="lnk" data-browse="${slot}">See all</button></div>`}
+function foodTiles(items,kid,cls='ft',slot){const out=[];if(kid){const e=eggCount(items),mk=milkCups(items);if(e)out.push([-1,`${e} eggs`]);if(mk)out.push([-2,`${mk} cup${mk>1?'s':''} milk`])}
+ items.forEach(([i,q],row)=>{if((kid&&(EGGS.has(i)||MILK.has(i)))||i===SALT||i===D3)return;out.push([i,kid?kidName(label(i,q)):label(i,q)+(i===TOFU?` (${tStyles()})`:''),row])});
+ const ex=items.filter(([i])=>i===SALT||i===D3).map(([i,q])=>label(i,q));
+ return `<div class="${cls}">${out.map(([i,t,row])=>`<div class="ft-f">${thumb(i,'ft-p')}<span>${esc(t)}</span>${slot!==undefined&&row!==undefined?`<button class="fswap${ui.swap&&ui.swap.slot===slot&&ui.swap.row===row?' show':''}" data-dsw="${slot},${row}">${ui.swap&&ui.swap.slot===slot&&ui.swap.row===row?'Close':'🔄 Find swap'}</button>`:''}</div>`).join('')}</div>${ex.length?`<p class="ft-ex">+ ${esc(ex.join(' + '))}</p>`:''}`}
+function calBar(kc,b){if(!b)return `<div class="cb-t"><b>${kc.toLocaleString()}</b> cal</div>`;const pct=Math.min(100,Math.round(kc/b*100)),over=kc>b;
+ return `<div class="cb"><div class="cb-bar"><i style="width:${pct}%"></i></div><div class="cb-t"><span><b>${kc.toLocaleString()}</b> pack</span><span class="${over?'cb-over':'cb-free'}"><b>${Math.abs(b-kc).toLocaleString()}</b> ${over?'over':'free'}</span></div></div>`}
+function daySum(slot){const m=fam[cur],pk=m.packs[slot],b=baseline(m),kc=kcalOf(pk.items),r=check(m,pk.items),src=PI[pk.id],n=r.short.length+r.over.length,KID=isKid(cur,m);const nos=[...new Set(pk.items.filter(([i])=>(m.dislikes||[]).includes(i)&&!(KID&&PUSH.has(i))).map(([i])=>F[i].d[3]||F[i].n))];
+ return `<button class="dpan" data-openday="${slot}"><div class="dp-h"><span class="dp-day">Day ${slot?'B':'A'}</span><span class="dp-st ${n?'bad':'ok'}">${n?`${n} to fix`:'✓ All covered'}</span></div>
+ <b class="dp-t">${esc(src?title(src,KID):'Custom')}${pk.edited?' · edited':''}</b>${nos.length?`<span class="dp-no">Has ${esc(nos.join(', '))}, which ${esc(m.name)} said no to. Open and pick a different pack.</span>`:''}${foodTiles(pk.items,KID,'ft ft-sm')}${calBar(kc,b)}<span class="dp-go">Open Day ${slot?'B':'A'} →</span></button>`}
+function reviewScreen(){const m=fam[cur],b=baseline(m);
+ return `${back('who','Family')}<h1 class="stepH hav">${av(cur,44)}<span>${esc(m.name)}'s plan</span></h1><p class="stepP">${b.toLocaleString()} calories a day</p>
+ <div class="sum2">${daySum(0)}${daySum(1)}</div>
+ <div class="lockrow">${m.locked?`<b class="lockd">✓ Locked in</b><button class="sublnk" data-unlock="1">Unlock to change</button>`:`<button class="btn pri lockbtn" data-lock="1">Lock in ${esc(m.name)}'s plan</button>`}<span class="saved" id="savedNote"></span></div>
+ ${m.locked?`<div class="acts" style="margin-top:14px;justify-content:center">${nextPerson()}</div>`:''}
+ <div class="sublinks">${m.locked?'':'<button class="sublnk" data-step="stats">Edit stats</button>'}<button class="sublnk" data-step="needs">Daily needs</button><button class="sublnk" data-retaste="1">Redo likes</button></div>`}
+function nextPerson(){const n=MEM.find(([k])=>k!==cur&&!fam[k].locked);return n?`<button class="btn pri qnext" data-mem="${n[0]}">Next: ${esc(fam[n[0]].name)} →</button>`:`<a class="btn pri" href="#shop" style="display:inline-flex;align-items:center;text-decoration:none">Everyone's in. See the shopping list</a>`}
+function dayScreen(slot){return `${back('review','Back to plan')}<div class="one">${dayCard(slot)}</div>`}
+function dayCard(slot){const k=cur,m=fam[k],pk=m.packs[slot],b=baseline(m),L=m.locked;
+ const kc=kcalOf(pk.items),left=b?b-kc:null,r=check(m,pk.items),ed=ui.editing[slot]&&!L,src=PI[pk.id];
+ const issues=[...r.short.map(([j,p])=>`${KN[j]} at ${p}%`),...r.over.map(j=>`too much ${KN[j]}`)];
+ const status=issues.length?`<div class="status warn"><details><summary>${issues.length} thing${issues.length>1?'s':''} to fix</summary><p style="margin:6px 0 0">${issues.map(esc).join(', ')}. Tap Edit, then Swap or − on a food.</p></details></div>`:`<div class="status ok">Every vitamin and mineral covered</div>`;
+ const last=pk.swaps&&pk.swaps.length?pk.swaps[pk.swaps.length-1]:null;
+ let list;
+ if(!ed)list=foodTiles(pk.items,isKid(k,m),'ft ft-lg',L?undefined:slot)+(ui.swap&&ui.swap.slot===slot?`<div class="dswap"><div class="dswap-h"><b>Swaps for ${esc((isKid(k,m)?kidName:(s=>s))(F[pk.items[ui.swap.row][0]].d[3]||F[pk.items[ui.swap.row][0]].n))}</b><button class="sublnk" data-dsw="${slot},${ui.swap.row}">Close</button></div>${drawer()}</div>`:'')+mealsHtml(pk.items,m,pk.burger);else if(false)list=`<ul class="foods">${pk.items.map(([i,q])=>`<li><span>${esc(label(i,q))}</span><span class="k">${Math.round(F[i].k*q)} cal</span></li>`).join('')}</ul>`;
+ else if(false){const e=eggCount(pk.items),ek=Math.round(pk.items.filter(([i])=>EGGS.has(i)).reduce((s,[i,q])=>s+F[i].k*q,0));list=`<ul class="foods">${e?`<li><span>${e} eggs <span class="k">any mix that meets the targets</span></span><span class="k">${ek} cal</span></li>`:''}${(()=>{const mk=milkCups(pk.items);return mk?`<li><span>${mk} cup${mk>1?'s':''} milk <span class="k">fortified, any kind that fits</span></span><span class="k">${Math.round(pk.items.filter(([i])=>MILK.has(i)).reduce((s,[i,q])=>s+F[i].k*q,0))} cal</span></li>`:''})()}${pk.items.filter(([i])=>!EGGS.has(i)&&!MILK.has(i)).map(([i,q])=>`<li><span>${esc(kidName(label(i,q)))}</span><span class="k">${Math.round(F[i].k*q)} cal</span></li>`).join('')}</ul>`}
+ else list=`${last?`<div class="undo">Swapped ${esc(F[last.out[0]].n.toLowerCase())}${last.in.length?' for '+last.in.map(([i,q])=>esc(label(i,q))).join(' + '):''}. <button class="lnk" data-undo="${slot}">Undo</button></div>`:''}<ul class="foods ed">${pk.items.map(([i,q],x)=>{const open=ui.swap&&ui.swap.slot===slot&&ui.swap.row===x;return `<li><div class="q"><button data-dq="${slot},${x}" aria-label="Less">−</button><button data-iq="${slot},${x}" aria-label="More" ${q>=MAXU[i]?'disabled':''}>+</button></div><span>${esc(label(i,q))}</span><button class="swb" data-sw="${slot},${x}" aria-expanded="${open}">Swap</button>${open?drawer():''}</li>`}).join('')}</ul>
+ <select class="sel" data-add="${slot}" aria-label="Add a food"><option value="">+ Add a food</option>${F.map((f,i)=>`<option value="${i}">${esc(f.n)}</option>`).join('')}</select>`;
+ return `<div class="day"><h2>Day ${slot?'B':'A'}${src?' · '+esc(title(src,isKid(k,m))):''}${pk.edited?' · edited':''}</h2>
+ ${calBar(kc,b)}
+ ${list}${status}
+ ${L?'':`<div class="acts">${ed?`<button class="btn pri" data-edit="${slot}">Done editing</button><button class="lnk" data-reset="${slot}">Reset</button>`:`<button class="btn" data-edit="${slot}">Edit or swap foods</button><button class="lnk" data-clear="${slot}">Pick a different pack</button>`}</div>`}</div>`}
+function drawer(){const r=ui.swap.res,m=fam[cur];const opts=r.opts.slice(0,ui.swapMore?12:3);
+ const why=r.role.length?`${esc(F[r.x].n)} ${/s$/.test(F[r.x].n)?'give':'gives'} ${esc(m.name)} ${r.role.map(j=>KN[j]).join(', ')}.`:`Not much depends on ${esc(F[r.x].n.toLowerCase())}.`;
+ return `<div class="drawer"><div class="why">${why}</div>
+ ${r.remove?`<button class="opt" data-so="rm"><b>Just remove it</b><span>still all covered</span></button>`:''}
+ ${r.fewer?`<button class="opt" data-so="few"><b>Use less: ${esc(label(r.x,r.fewer))}</b><span>still all covered</span></button>`:''}
+ ${opts.map((o,i)=>`<button class="opt" data-so="${i}"><b>${o.map(([f,q])=>esc(label(f,q))).join(' + ')}</b><span>${Math.round(o.reduce((s,[f,q])=>s+F[f].k*q,0))} cal</span></button>`).join('')}
+ ${!opts.length&&!r.remove&&!r.fewer?'<p style="margin:0">No simple swap. Try a different pack.</p>':''}
+ ${r.opts.length>3&&!ui.swapMore?'<button class="lnk" data-swmore="1">More options</button>':''}
+ <label class="av"><input type="checkbox" id="avoidcb" ${(m.avoid||[]).includes(r.x)?'checked':''}> Never suggest ${esc(F[r.x].n.toLowerCase())} for ${esc(m.name)}</label></div>`}
+
+const EMO=[[/brownie/i,'🍫'],[/egg/i,'🥚'],[/^Beans/,'🫘'],[/tofu/i,'⬜'],[/oat milk|soy milk/i,'🥛'],[/orange juice/i,'🧃'],[/Maitake|bella/i,'🍄'],[/Sunflower/,'🌻'],[/Pumpkin seeds/,'🎃'],[/Pumpkin purée|Butternut/,'🎃'],[/Almonds|Pili|Hazelnut|Brazil/,'🌰'],[/Walnut|Cashew|Pistachio|Pine/,'🥜'],[/sesame|Chia|Poppy|flax|Hemp/i,'🌾'],[/Blueberr|Blackberr|currant|Elderberr|mulberr|Gooseberr|Raspberr/i,'🫐'],[/Kiwi/,'🥝'],[/^Orange$|Clementine|Grapefruit/,'🍊'],[/Avocado/,'🥑'],[/Sweet potato/,'🍠'],[/bell pepper/,'🫑'],[/date/i,'🌴'],[/fig|Prune|apricot/i,'🍑'],[/Guava/,'🍐'],[/Passion/,'💜'],[/buckthorn|Golden berr/i,'🟠'],[/Baobab/,'🌳'],[/Acerola|Cherr|Cranberr/i,'🍒'],[/Strawberr/,'🍓'],[/Papaya|Cantaloupe/,'🍈'],[/Mango/,'🥭'],[/Pineapple/,'🍍'],[/Banana/,'🍌'],[/Pomegranate/,'🍎'],[/Carrot/,'🥕'],[/oil/i,'🫒'],[/Lichen/,'💧'],[/bread/i,'🍞'],[/Salmon/,'🐟'],[/nugget/i,'🍗'],[/salt/i,'🧂']];
+const PICS=[[/brownie/i,'brownie'],[/Watermelon$/,'watermelon'],[/^Apple/,'apple'],[/ground beef|Ground turkey/,'groundmeat'],[/drumstick/,'drumstick'],[/Green peas/,'peas'],[/Sweet corn/,'corn'],[/Broccoli/,'broccoli'],[/Cauliflower/,'cauliflower'],[/Chickpeas/,'chickpeas'],[/Rolled oats/,'oats'],[/Fortified cereal/,'cereal'],[/Popcorn/,'popcorn'],[/Banana/,'banana'],[/Pineapple/,'pineapple'],[/Cantaloupe/,'cantaloupe'],[/Medjool/,'dates'],[/Dried apricot/,'apricots'],[/Edamame/,'edamame'],[/Cacao/,'cacao'],[/Pecans/,'pecans'],[/Macadamia/,'macadamia'],[/Peanut butter/,'peanutbutter'],[/Watermelon seeds/,'watermelonseeds'],[/bread/i,'toast'],[/mulberr/i,'mulberries'],[/Poppy/,'muffin'],[/flax/i,'flax'],[/^Orange|Clementine|Grapefruit/,'oranges'],[/Carrot/,'carrots'],[/Strawberr/,'strawberries'],[/Pomegranate/,'pomegranate'],[/Golden berr/,'goldenberries'],[/Cherr|Acerola/,'cherries'],[/Papaya/,'papaya'],[/Duck egg|Quail egg/,'duck'],[/Goose egg/,'goose'],[/egg/i,'eggs'],[/oat milk|soy milk/i,'oatmilk'],[/milk/i,'milk'],[/nugget/i,'nuggets'],[/Salmon/,'salmon'],[/Mango/,'mango'],[/Kiwi/,'kiwi'],[/Blackberr/,'blackberries'],[/Raspberr/,'raspberries'],[/Blueberr/,'blueberries'],[/Avocado/,'avocado'],[/tofu/i,'tofu'],[/Maitake|bella/,'mushrooms'],[/Sweet potato/,'sweetpotato'],[/Pumpkin purée|Butternut/,'pumpkin'],[/^Beans/,'beans'],[/Sunflower/,'sunflower'],[/Chia/,'chia'],[/Almonds/,'almonds'],[/bell pepper/,'pepper']];
+const pic=i=>{if(i===PBJ)return 'img/pbj.jpg';if(TSI(i))return 'img/'+TSI(i)[4]+'.jpg';if(i===-1)return 'img/eggs.jpg';if(i===-2)return 'img/milk.jpg';const n=F[i]&&F[i].n||'';for(const [r,f] of PICS)if(r.test(n))return 'img/'+f+'.jpg';return null};
+const thumb=(i,cls='th')=>{const s=pic(i);return s?`<img class="${cls}" src="${s}" alt="" loading="lazy">`:`<span class="${cls} th-e">${emo(i)}</span>`};
+const emo=i=>{if(TSI(i))return '🍽️';if(i===-1)return '🥚';if(i===-2)return '🥛';const n=F[i].n;for(const [r,e] of EMO)if(r.test(n))return e;return '🍽️'};
+function tastePool(k){const m=fam[k],kid=isKid(k,m),b=band(m);const ps=P.filter(p=>kid?p.g==="Kids' favorites"&&(!b||p.s.includes('ages '+b))&&(!FAV.van.test(p.s)||k==='van'):p.g!=="Kids' favorites");
+ const cnt={};ps.forEach(p=>p.it.forEach(([i])=>{if(i===SALT||i===D3)return;if(kid&&PUSH.has(i))return;const key=kid&&EGGS.has(i)?-1:kid&&MILK.has(i)?-2:i;cnt[key]=(cnt[key]||0)+1}));
+ const out=Object.keys(cnt).map(Number).sort((a,b)=>cnt[b]-cnt[a]).slice(0,kid?6:10);const br=F.findIndex(f=>/brownie/i.test(f.n));if(TOFU>=0){const j=out.indexOf(TOFU);if(j>=0)out.splice(j,1)}out.splice(Math.min(3,out.length),0,...TS.map(t=>t[0]));if(kid)out.splice(Math.min(2,out.length),0,PBJ);{const force=['Strawberries','Cacao nibs',...(kid?['Black bean brownie','Broccoli','Green peas','Sweet corn','Apple','Watermelon','Pineapple','Banana','Fortified cereal','Lean ground beef','Chicken drumstick']:['Edamame','Pecans','Macadamias','Watermelon seeds'])];force.forEach((nm,j)=>{const sb=F.findIndex(f=>f.n===nm);if(sb>=0&&!out.includes(sb))out.splice(Math.min(6+j*(kid?1:2),out.length),0,sb)})}
+ if(kid){const fv=FAV[k],front=out.filter(i=>i>=0&&(/brownie|nugget/i.test(F[i].n)||(fv&&fv.test(F[i].n))));const rest=out.filter(i=>!front.includes(i));front.sort((a,b)=>(/brownie/i.test(F[b].n)?1:0)-(/brownie/i.test(F[a].n)?1:0));return [...front,...rest]}return out}
+function tasteScreen(){const m=fam[cur],n=esc(m.name);if(!ui.tpool||ui.tpoolFor!==cur){ui.tpool=tastePool(cur);ui.tpoolFor=cur;ui.ti=0;ui.thist=[]}
+ const pool=ui.tpool,i=ui.ti;
+ if(i>=pool.length){const L=(m.likes||[]).filter(x=>pool.includes(x)),D=(m.dislikes||[]).filter(x=>pool.includes(x));const eggChip='<i>🥚 eggs</i>',milkChip='<i>🥛 milk</i>';const nm=x=>!MILK.has(x);
+  const KID=isKid(cur,m),nmF=x=>KID?kidName(F[x].d[3]||F[x].n):(F[x].d[3]||F[x].n).replace(/ \(e\.g\. [^)]*\)/,'');
+  const yes=[...((pool.includes(-1)&&!m.noEggs&&(m.likes||[]).some(x=>EGGS.has(x)))?[[-1,'Eggs']]:[]),...(((m.likes||[]).some(x=>MILK.has(x))&&pool.includes(-2))?[[-2,'Milk']]:[]),...L.filter(nm).filter(x=>x!==TOFU).map(x=>[x,nmF(x)]),...TS.filter(t=>(m.tofuLikes||[]).includes(t[1])).map(t=>[t[0],KID?t[2]:t[3]]),...(m.pbj==='yes'?[[PBJ,'PB & J']]:[])];
+  const no=[...(m.noEggs?[[-1,'Eggs']]:[]),...(((m.dislikes||[]).some(x=>MILK.has(x))&&pool.includes(-2))?[[-2,'Milk']]:[]),...D.filter(nm).filter(x=>x!==TOFU).map(x=>[x,nmF(x)]),...TS.filter(t=>(m.tofuNo||[]).includes(t[1])).map(t=>[t[0],KID?t[2]:t[3]]),...(m.pbj==='no'?[[PBJ,'PB & J']]:[])];
+  const cap=s=>String(s).charAt(0).toUpperCase()+String(s).slice(1);
+  return `<div class="backrow"><button class="back" data-tundo="1">← Back</button></div>
+  <div class="gotit"><div class="gi-burst" aria-hidden="true">${av(cur,64)}</div>
+  <h1 class="qh">${KID?`Nice, ${n}!`:`Got it, ${n}!`}</h1>
+  <p class="gi-sub">${KID?'Your power foods':`${n}'s power foods`}</p>
+  <div class="gi-yes">${yes.map(([e,t])=>{const lv=(e===-1?[...EGGS].some(x=>(m.loves||[]).includes(x)):e===-2?[...MILK].some(x=>(m.loves||[]).includes(x)):e>=0?(m.loves||[]).includes(e):(m.loveX||[]).includes(e));return `<div class="gi-tile${lv?' gi-love':''}">${thumb(e,'gi-p')}<b>${esc(cap(t))}</b><i aria-label="${lv?'loves':'likes'}">${lv?'★':'♥'}</i></div>`}).join('')||'<p class="gi-none">Nothing yet. Tap Back to try again.</p>'}</div>
+  ${no.length?`<p class="gi-nolab">${KID?'Not for you':'Not for '+n}</p><div class="gi-no">${no.map(([e,t])=>`<span>${thumb(e,'gi-np')}${esc(cap(t))}</span>`).join('')}</div>`:''}
+  ${m.noEggs?`<p class="gi-note">We'll hide a few eggs in baking.</p>`:''}
+  <button class="btn pri qnext" data-tdone="1">${KID?'See my packs →':'See packs →'}</button></div>`}
+ const f=pool[i];
+ return `<div class="backrow">${i?'<button class="back" data-tundo="1">← Undo</button>':`<button class="back" data-step="needs">← Back</button>`}<span class="stepn">${i+1} of ${pool.length}</span></div>
+ <h1 class="stepH">${isKid(cur,m)?`${n}, do you like it?`:`Does ${n} like it?`}</h1>
+ <div class="deck"><div class="tcard${pic(f)?' has-pic':''}" id="tcard">${pic(f)?`<img class="tpic" src="${pic(f)}" alt="" draggable="false">`:`<div class="temo">${emo(f)}</div>`}<div class="tname">${f===PBJ?'PB & J':TSI(f)?(isKid(cur,m)?TSI(f)[2]:TSI(f)[3]):f===-1?'Eggs':f===-2?'Milk':esc((s=>s.charAt(0).toUpperCase()+s.slice(1))(isKid(cur,m)?kidName(F[f].n):F[f].n.replace(/ \(e\.g\. [^)]*\)/,'')).replace(/ \(sunned\)/,'').replace(/, cooked/,''))}</div><div class="tl nope">NOPE</div><div class="tl yes">YUM</div></div></div>
+ <div class="tbtns tb3"><div class="tbw"><button class="tb no tb-s" data-like="0" aria-label="No">✕</button><span>No</span></div><div class="tbw"><button class="tb yes" data-like="1" aria-label="Yes">♥</button><span>Yes</span></div><div class="tbw"><button class="tb love" data-like="2" aria-label="Love it">★</button><span>LOVE IT!</span></div></div>
+ <div style="text-align:center"><button class="lnk" data-like="0">Skip this one</button></div>`}
+function answerTaste(like,love){if(!ui.tpool||ui.ti>=ui.tpool.length)return;const m=fam[cur],f=ui.tpool[ui.ti];{const set=f===-1?[...EGGS]:f===-2?[...MILK]:f>=0?[f]:[];m.loves=(m.loves||[]).filter(x=>!set.includes(x));if(love)m.loves.push(...set);if(f===PBJ||TSI(f)){m.loveX=(m.loveX||[]).filter(x=>x!==f);if(love)m.loveX.push(f)}}
+ if(f===PBJ){m.pbj=like?'yes':'no';{const pbI=F.findIndex(x=>x.n==='Peanut butter');if(pbI>=0){m.likes=(m.likes||[]).filter(x=>x!==pbI);m.dislikes=(m.dislikes||[]).filter(x=>x!==pbI);m.loves=(m.loves||[]).filter(x=>x!==pbI);(like?m.likes:m.dislikes).push(pbI);if(love)m.loves.push(pbI)}}ui.thist.push(f);ui.ti++;save(cur);renderPlan();return}
+ if(TSI(f)){const key=TSI(f)[1];m.tofuLikes=(m.tofuLikes||[]).filter(x=>x!==key);m.tofuNo=(m.tofuNo||[]).filter(x=>x!==key);(like?m.tofuLikes:m.tofuNo).push(key);
+  if(TOFU>=0&&!isKid(cur,m)){m.likes=(m.likes||[]).filter(x=>x!==TOFU);m.dislikes=(m.dislikes||[]).filter(x=>x!==TOFU);if(m.tofuLikes.length)m.likes.push(TOFU);else if(m.tofuNo.length===TS.length)m.dislikes.push(TOFU)}
+  ui.thist.push(f);ui.ti++;save(cur);renderPlan();return}if(f===-2){m.likes=(m.likes||[]).filter(x=>!MILK.has(x));m.dislikes=(m.dislikes||[]).filter(x=>!MILK.has(x));(like?m.likes:m.dislikes).push(...MILK);ui.thist.push(f);ui.ti++;save(cur);renderPlan();return}if(f===-1){m.likes=(m.likes||[]).filter(x=>!EGGS.has(x));if(like)m.likes.push(...EGGS);m.noEggs=!like;ui.thist.push(f);ui.ti++;save(cur);renderPlan();return}m.likes=(m.likes||[]).filter(x=>x!==f);m.dislikes=(m.dislikes||[]).filter(x=>x!==f);(like?m.likes:m.dislikes).push(f);ui.thist.push(f);ui.ti++;save(cur);renderPlan()}
+function bindSwipe(){const c=document.getElementById('tcard');if(!c||!c.addEventListener)return;let x0=null,dx=0;
+ c.addEventListener('pointerdown',e=>{x0=e.clientX;dx=0;c.setPointerCapture&&c.setPointerCapture(e.pointerId);c.style.transition='none'});
+ c.addEventListener('pointermove',e=>{if(x0===null)return;dx=e.clientX-x0;c.style.transform=`translateX(${dx}px) rotate(${dx/18}deg)`;c.classList.toggle('lean-yes',dx>40);c.classList.toggle('lean-no',dx<-40)});
+ const end=()=>{if(x0===null)return;x0=null;c.style.transition='';if(Math.abs(dx)>90){c.style.transform=`translateX(${dx>0?600:-600}px) rotate(${dx/10}deg)`;setTimeout(()=>answerTaste(dx>0),160)}else{c.style.transform='';c.classList.remove('lean-yes','lean-no')}};
+ c.addEventListener('pointerup',end);c.addEventListener('pointercancel',end)}
+function homeScreen(){return `<div class="home">
+ <div class="hav-row">${MEM.map(([k])=>av(k,32)).join('')}</div>
+ <p class="homeE">Morton Power Packs</p>
+ <h1 class="homeH">One power pack a day gives your body everything it needs.</h1>
+ <p class="homeL">Then the rest is your choice!</p>
+ <button class="cta" data-step="who">Let's go</button></div>`}
+function whoScreen(){const done=MEM.filter(([k])=>fam[k].locked).length;
+ return `<div class="backrow"><button class="back" data-step="home">← Back</button><span></span></div><h1 class="stepH" style="margin-bottom:6px">Who's planning?</h1>
+ <p class="who-sub">${done?`${done} of 4 locked in`:'Tap your name'}</p>
+ <div class="who-g">${MEM.map(([k])=>{const m=fam[k],[c,l,tc='#fff']=AV[k],n=m.packs.filter(Boolean).length,st=m.locked?'Done ✓':!hasStats(m)?'Start':n===2?'Ready':n?'1 of 2':'Pick packs';
+  return `<button class="who-c${m.locked?' is-done':''}" data-mem="${k}" style="--c:${c};--tc:${tc}"><span class="who-av">${l}</span><b class="who-n">${esc(m.name)}</b>
+  <span class="who-dots" aria-hidden="true"><i class="${m.packs[0]?'on':''}">A</i><i class="${m.packs[1]?'on':''}">B</i></span><span class="who-st">${st}${m.locked?'':' →'}</span></button>`}).join('')}</div>${done?`<div class="sublinks" style="margin-top:22px"><a class="sublnk" href="#shop">🛒 Shopping list for ${done} locked-in ${done>1?'plans':'plan'}</a></div>`:''}`}
+const UN=['mcg','mg','mcg','mg','mcg','mg','mg','mg','mg','mg','mcg','mcg','mg','mg','mg','mg','mg','mg','mg','mcg','mg','mg','mcg','g','g'];
+const QI={age:`<svg viewBox="0 0 120 120" aria-hidden="true"><rect x="22" y="58" width="76" height="44" rx="10" fill="#ff7aa8"/><rect x="22" y="58" width="76" height="14" rx="7" fill="#fff" opacity=".8"/><rect x="56" y="30" width="8" height="28" rx="3" fill="#7ec8ff"/><path d="M60 12c7 9 7 15 0 18-7-3-7-9 0-18z" fill="#ffc21a"/><rect x="14" y="100" width="92" height="8" rx="4" fill="#e0d7c8"/></svg>`,
+ tall:`<svg viewBox="0 0 120 120" aria-hidden="true"><rect x="70" y="8" width="26" height="104" rx="6" fill="#ffd84a"/>${[0,1,2,3,4,5,6,7,8].map(i=>`<rect x="70" y="${16+i*11}" width="${i%2?9:15}" height="3" fill="#8a6a00"/>`).join('')}<circle cx="38" cy="30" r="12" fill="#1e90ff"/><rect x="26" y="44" width="24" height="40" rx="10" fill="#1e90ff"/><rect x="28" y="82" width="8" height="28" rx="4" fill="#1e90ff"/><rect x="40" y="82" width="8" height="28" rx="4" fill="#1e90ff"/></svg>`,
+ weigh:`<svg viewBox="0 0 120 120" aria-hidden="true"><rect x="14" y="74" width="92" height="30" rx="12" fill="#3bc47a"/><rect x="38" y="82" width="44" height="14" rx="5" fill="#fff"/><text x="60" y="93" font-size="11" font-weight="800" text-anchor="middle" fill="#1a1a1a" font-family="Figtree,sans-serif">lb</text><circle cx="60" cy="40" r="26" fill="#fff" stroke="#3bc47a" stroke-width="6"/><path d="M60 40l12-12" stroke="#ff7a00" stroke-width="5" stroke-linecap="round"/><circle cx="60" cy="40" r="4" fill="#1a1a1a"/></svg>`};
+const STP={age:[1,110,8],ft:[2,8,4],inch:[0,11,0],lb:[15,600,60]},UNITW={age:'years old',ft:'feet',inch:'inches',lb:'pounds'};
+const stepper=(f,m)=>{const v=m[f]===''||m[f]==null?'':esc(m[f]),[lo,hi]=STP[f];return `<div class="stp"><button class="sb" data-stp="${f}" data-dd="-1" aria-label="Less">−</button><label class="sv"><input id="f_${f}" type="number" inputmode="numeric" min="${lo}" max="${hi}" value="${v}" placeholder="?"><span>${UNITW[f]}</span></label><button class="sb" data-stp="${f}" data-dd="1" aria-label="More">+</button></div>`};
+function statsScreen(){const m=fam[cur],n=esc(m.name),KID=isKid(cur,m);const qs=[];if(!KNOWN_AGE[cur])qs.push(0);qs.push(1,2);
+ let q=ui.q||0;if(!qs.includes(q))q=ui.q=qs[0];const pos=qs.indexOf(q),prev=qs[pos-1],next=qs[pos+1];
+ const dots=`<div class="qdots" aria-label="Question ${pos+1} of ${qs.length}">${qs.map((_,i)=>`<i class="${i<pos?'done':i===pos?'now':''}"></i>`).join('')}</div>`;
+ const backTo=`<div class="backrow">${prev!==undefined?`<button class="back" data-q="${prev}">← Back</button>`:`<button class="back" data-step="${m.packs.every(Boolean)?'review':'who'}">← Back</button>`}</div>`;
+ const nx=next!==undefined?`data-q="${next}"`:`data-step="needs"`;
+ const you=KID?'you':n,are=KID?'are you':'is '+n,doo=KID?'do you':'does '+n;
+ const [ic,qt,body,ok]=q===0?[QI.age,`How old ${are}?`,stepper('age',m),+m.age>0]:q===1?[QI.tall,`How tall ${are}?`,`<div class="stps">${stepper('ft',m)}${stepper('inch',m)}</div>`,(+m.ft||+m.inch)>0]:[QI.weigh,`How much ${doo} weigh?`,stepper('lb',m),+m.lb>0];
+ return backTo+`<div class="qcard">${dots}<div class="qic">${av(cur,40)}${ic}</div><h1 class="qh">${qt}<button class="say" data-say="${esc(qt)}" aria-label="Read it to me">🔊</button></h1><div class="ask">${body}<button class="btn pri qnext" ${nx} ${ok?'':'disabled'}>${next!==undefined?'Next →':'Done →'}</button></div></div>`}
+const NI={energy:`<svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="38" fill="#fff200"/><path d="M45 10 22 45h15l-5 25 26-37H42z" fill="#ff7a00" stroke="#0b2545" stroke-width="3" stroke-linejoin="round"/></svg>`,
+ bone:`<svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="38" fill="#7fd6ff"/><g transform="rotate(-35 40 40)" stroke="#0b2545" stroke-width="3" fill="#fff"><path d="M22 34a7 7 0 1 1 6-10h24a7 7 0 1 1 6 10 7 7 0 1 1-6 10H28a7 7 0 1 1-6-10z" transform="translate(0 6)"/></g></svg>`,
+ muscle:`<svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="38" fill="#ff8fc8"/><g stroke="#0b2545" stroke-width="3" fill="#fff"><rect x="12" y="28" width="10" height="24" rx="3"/><rect x="58" y="28" width="10" height="24" rx="3"/><rect x="22" y="33" width="7" height="14" rx="2"/><rect x="51" y="33" width="7" height="14" rx="2"/><rect x="29" y="37" width="22" height="6" rx="2"/></g></svg>`};
+const protein=m=>{const a=+m.age,f=m.sex!=='m',kg=(+m.lb||0)*0.4536;if(a&&a<4)return 13;if(a&&a<9)return 19;if(a&&a<14)return 34;if(a&&a<19)return f?46:52;return Math.max(f?46:56,Math.round(kg*.8))};
+const halfs=x=>{const r=Math.round(x*2)/2;return (r%1?(Math.floor(r)||'')+'½':r)};
+function needsScreen(){const m=fam[cur],n=esc(m.name),b=baseline(m),d=DRI[group(m)],KID=isKid(cur,m),pr=protein(m),ca=d[13];
+ const f=j=>{const v=d[j];return (v<1?v:Math.round(v*10)/10).toLocaleString()+' '+UN[j]};
+ const tile=(ic,lab,num,unit,hint)=>`<div class="nt"><div class="ntic">${ic}</div><div class="ntl">${lab}</div><div class="ntn">${num}</div><div class="ntu">${unit}</div><div class="nth">${hint}</div></div>`;
+ return `<div class="backrow"><button class="back" data-step="stats">← Back</button><span></span></div>
+ <h1 class="stepH hav">${av(cur,44)}<span>${KID?'What you need':`What ${n} needs`} each day</span></h1>
+ <div class="ntiles">${tile(NI.energy,'Energy',b.toLocaleString(),'calories','to run and play')}${tile(NI.bone,'Strong bones',ca.toLocaleString(),'mg calcium',`like ${halfs(ca/276)} cups of milk`)}${tile(NI.muscle,'Muscles',pr,'grams protein',`like ${Math.round(pr/6.3)} eggs`)}</div>
+ ${KID?'':`<details class="need-all"><summary>All 25 vitamins and minerals</summary><table><tbody>${d.map((v,j)=>`<tr><td>${KN[j].charAt(0).toUpperCase()+KN[j].slice(1)}</td><td class="r">${f(j)}</td></tr>`).join('')}</tbody></table></details>`}
+ <button class="btn pri qnext" style="margin-top:22px" data-step="${m.packs.every(Boolean)?'review':'next'}">${m.packs.every(Boolean)?'Back to plan':(KID?'Pick your pack →':'Pick a pack →')}</button>`}
+function renderWho(){const m=fam[cur];let s=ui.step;
+ if(s!=='home'&&s!=='who'&&s!=='stats'&&!hasStats(m))s=ui.step='stats';
+ if(((s==='review')&&!m.packs.every(Boolean))||(s==='day'&&!m.packs[ui.slot]))s=ui.step=m.packs[0]?'pickB':'pickA';
+ if(s==='pickA'&&m.packs[0]&&!ui.repick)s=ui.step=m.packs[1]?'review':'pickB';
+ if(s==='pickB'&&m.packs[1]&&!ui.repick)s=ui.step='review';
+ renderBar();
+ {const v=(location.hash||'#plan').slice(1);document.body&&document.body.classList&&document.body.classList.toggle('bare',!MEM.every(([k])=>fam[k]&&fam[k].packs&&fam[k].packs.every(Boolean))&&(v==='plan'||!['shop','learn','packs'].includes(v)))}
+ $('#who').innerHTML=s==='home'?homeScreen():s==='who'?whoScreen():s==='stats'?statsScreen():s==='needs'?needsScreen():s==='taste'?tasteScreen():s==='pickA'?pickScreen(0):s==='pickB'?pickScreen(1):s==='day'?dayScreen(ui.slot):reviewScreen()}
+function renderPlan(){renderWho();if(ui.step==='taste')bindSwipe()}
+// ---------- shop ----------
+let shopDone={};try{shopDone=JSON.parse(localStorage.getItem('mpv2shop')||'{}')}catch(e){}
+function renderShop(){const locked=MEM.filter(([k])=>fam[k].locked&&fam[k].packs.every(Boolean));
+ if(!locked.length){$('#shopsub').textContent='';$('#shop').innerHTML='<div class="empty">The list builds once at least one person locks in their plan. Head to Plan, pick two packs, and tap Lock in.</div>';return}
+ $('#shopsub').textContent=`30 days for ${locked.map(([k])=>fam[k].name).join(', ')}. Tick things off as you shop.`;
+ const tot={};locked.forEach(([k])=>fam[k].packs.forEach(p=>{for(const [i,q] of p.items)tot[i]=(tot[i]||0)+q*15}));
+ const ids=Object.keys(tot).map(Number);
+ $('#shop').innerHTML='<div class="shop">'+Object.keys(CAT).map(c=>{const its=ids.filter(i=>F[i].c===c).sort((a,b)=>F[a].n.localeCompare(F[b].n));if(!its.length)return'';return `<div><h3>${CAT[c]}</h3>${its.map(i=>{const q=tot[i],[mm,u]=F[i].d,x=mm?q*mm:q,n=F[i].n;let amt=label(i,q);
+  if(c==='eggs')amt=`${q} (${(q/12).toFixed(1)} dozen)`;else if(/tofu/i.test(n))amt=`${num(x)} cups ≈ ${Math.ceil(x/1.75)} blocks`;else if(/^Beans/.test(n))amt=`${num(x)} cups ≈ ${Math.ceil(x/1.5)} cans`;else if(u==='oz')amt=`${x} oz ≈ ${(x/16).toFixed(1)} lb`;else if(/milk|juice/i.test(n))amt=`${num(x)} cups ≈ ${Math.ceil(x/8)} half-gal`;
+  const done=!!shopDone[i];return `<label class="${done?'done':''}"><input type="checkbox" data-shop="${i}" ${done?'checked':''}><span>${esc(n)}</span><span class="amt">${esc(amt)}</span></label>`}).join('')}</div>`}).join('')+'</div><div style="margin-top:8px"><button class="lnk" id="shopclear">Clear ticks</button></div>'}
+
+// ---------- learn ----------
+const SWAPS=[['Swapping out the sweet potato','Mostly does vitamin A. Each line replaces 2 sweet potatoes.',[['1 cup roasted butternut squash',82],['1 cup pumpkin purée + 1 red bell pepper',114],['1 red bell pepper + 1 cup papaya',93],['1 carrot + 1 cup sunned baby bella',41],['1 carrot + 1 avocado',347]]],
+['Taking out the kiwis','Mostly do vitamin K. Each line replaces 2–3 kiwis.',[['2–3 cups blackberries','124–186'],['2 cups blueberries',168],['1 avocado',322],['1 pomegranate + 1 cup raspberries',298],['2 cups raspberries + 3–4 carrots','203–228']]],
+['Taking out the chia','Does calcium and omega-3. Pair one omega-3 food with one calcium food.',[['4 tbsp ground flaxseed + 2 tbsp poppy seeds',240],['4 tbsp ground flaxseed + 1 oz sesame',310],['1 oz walnuts + 1 oz sesame',345],['3 tbsp hemp hearts + 2 tbsp poppy seeds',260]]],
+['Taking out the blueberries','Mostly do vitamin K and manganese.',[['1 cup blackberries + 1 kiwi',105],['2 cups blackberries',125],['1 avocado + 1 carrot',345],['1 pomegranate + 1 cup raspberries',300]]]];
+$('#swaps').innerHTML=SWAPS.map(([t,p,rows])=>`<details class="sw"><summary>${t}</summary><div class="in"><p>${p}</p><table><tbody>${rows.map(([a,b])=>`<tr><td>${a}</td><td class="r">${b} cal</td></tr>`).join('')}</tbody></table></div></details>`).join('');
+function frender(){const q=($('#fq').value||'').trim().toLowerCase();$('#frows').innerHTML=FR.filter(f=>!q||f.n.toLowerCase().includes(q)||f.t.toLowerCase().includes(q)).map(f=>`<tr><td><b>${esc(f.n)}</b></td><td>${esc(f.s)}</td><td class="r">${f.k}</td><td>${esc(f.t)}</td></tr>`).join('')}
+$('#fq').addEventListener('input',frender);frender();
+
+// ---------- all packs ----------
+const GROUPS=['All',...[...new Set(P.map(p=>p.g))]];
+$('#pg').innerHTML=GROUPS.map(g=>`<option>${esc(g)}</option>`).join('');
+let plimit=30;
+function renderPacks(){const g=$('#pg').value,q=$('#pq').value.trim().toLowerCase(),s=$('#ps').value;
+ const c=ui.choose;$('#pctx').innerHTML=c?`Choosing ${c.slot?'Day B':'Day A'} for <b>${esc(fam[c.k].name)}</b>. <button class="lnk" data-cancelchoose="1">Cancel</button>`:'Tap A or B to add a pack to '+esc(fam[cur].name)+"'s plan.";
+ let rows=P.filter(p=>(g==='All'||p.g===g)&&(!q||short(p).toLowerCase().includes(q)||p.s.toLowerCase().includes(q)));
+ if(s!=='id')rows=[...rows].sort((a,b)=>a[s]-b[s]||a.k-b.k);
+ $('#pcount').textContent=`${rows.length} packs`;
+ $('#plist').innerHTML=rows.slice(0,plimit).map(p=>`<div class="prow"><b>${esc(title(p))} <span class="mute" style="font-weight:400">· ${p.n} foods · ${p.k.toLocaleString()} cal</span></b><span class="fl">${esc(short(p))}</span><div class="use">${c?`<button data-use="${p.id}" data-slot="${c.slot}" data-k="${c.k}">Use</button>`:`<button data-use="${p.id}" data-slot="0">A</button><button data-use="${p.id}" data-slot="1">B</button>`}</div></div>`).join('');
+ $('#pmore').hidden=rows.length<=plimit}
+['#pg','#ps'].forEach(s=>$(s).addEventListener('change',()=>{plimit=30;renderPacks()}));
+$('#pq').addEventListener('input',()=>{plimit=30;renderPacks()});
+$('#pmore').addEventListener('click',()=>{plimit+=30;renderPacks()});
+
+// ---------- routing ----------
+function show(){let v=(location.hash||'#plan').slice(1);if(!['plan','shop','learn','packs'].includes(v))v='plan';document.querySelectorAll('.view').forEach(el=>el.classList.toggle('on',el.id==='v-'+v));document.querySelectorAll('.nav a').forEach(a=>a.setAttribute('aria-current',a.dataset.v===v?'page':'false'));{const ft=document.getElementById('foot');if(ft)ft.hidden=v!=='learn'}if(v!=='plan'&&document.body&&document.body.classList)document.body.classList.remove('bare');if(v==='plan')renderPlan();if(v==='shop')renderShop();if(v==='packs')renderPacks()}
+window.addEventListener('hashchange',()=>{show();window.scrollTo(0,0)});
+
+// ---------- events ----------
+function setPack(k,slot,id){const m=fam[k],p=PI[id];if(!p||m.locked)return;m.packs[slot]={id:p.id,items:p.it.map(x=>[...x]),edited:false,swaps:[]};ui.editing[slot]=false;ui.swap=null;save(k)}
+document.addEventListener('input',e=>{const t=e.target;if(t.id&&t.id.startsWith('f_')){fam[cur][t.id.slice(2)]=t.value;save(cur);renderPeople();const m2=fam[cur],nb=document.querySelector('#who .ask .qnext');if(nb){const q=ui.q||0;nb.disabled=q===0?!(+m2.age>0):q===1?!(+m2.ft||+m2.inch):!(+m2.lb>0)}}});
+document.addEventListener('keydown',e=>{if(ui.step==='taste'&&document.getElementById('tcard')&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){answerTaste(e.key==='ArrowRight');return}if(e.key==='Enter'&&e.target.closest&&e.target.closest('.ask')){const nb=document.querySelector('#who .ask .qnext');if(nb&&!nb.disabled){e.preventDefault();nb.click()}}});
+document.addEventListener('change',e=>{const t=e.target;
+ if(t.id&&t.id.startsWith('f_')&&t.tagName==='SELECT'){fam[cur][t.id.slice(2)]=t.value;save(cur);return}
+ if(t.dataset.add!==undefined&&t.value!==''){const pk=fam[cur].packs[+t.dataset.add],i=+t.value,ex=pk.items.find(a=>a[0]===i);if(ex)ex[1]=Math.min(ex[1]+1,MAXU[i]||9);else pk.items.push([i,1]);pk.edited=true;save(cur);renderWho();return}
+ if(t.id==='avoidcb'&&ui.swap){const m=fam[cur],x=ui.swap.res.x;m.avoid=(m.avoid||[]).filter(a=>a!==x);if(t.checked)m.avoid.push(x);save(cur);ui.swap.res=swapOptions(cur,m.packs[ui.swap.slot].items,ui.swap.row);renderWho();return}
+ if(t.dataset.shop!==undefined){shopDone[t.dataset.shop]=t.checked;try{localStorage.setItem('mpv2shop',JSON.stringify(shopDone))}catch(e){}t.closest('label').classList.toggle('done',t.checked)}});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,m=fam[cur];
+ if(d.say){try{const u=new SpeechSynthesisUtterance(d.say);u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(_){}return}
+ if(d.stp){const f=d.stp,[lo,hi,st0]=STP[f],inp=document.getElementById('f_'+f),st=KIDKEYS.has(cur)?st0:({age:35,ft:5,inch:6,lb:150}[f]??st0);let v=inp.value===''?st:Math.min(hi,Math.max(lo,(+inp.value||0)+(+d.dd)));inp.value=v;inp.dispatchEvent(new Event('input',{bubbles:true}));return}
+ if(d.mem){cur=d.mem;ui.swap=null;ui.editing={};ui.more={};ui.repick=false;ui.step=nextStep(cur);saveLocal();if(location.hash!=='#plan'&&location.hash!==''){location.hash='#plan'}else renderPlan();window.scrollTo(0,0);return}
+ if(d.like!==undefined){const c=document.getElementById('tcard');const L=d.like!=='0',LV=d.like==='2';if(c&&c.style){c.style.transform=LV?'translateY(-700px) scale(1.1) rotate(-4deg)':`translateX(${L?600:-600}px) rotate(${L?20:-20}deg)`;setTimeout(()=>answerTaste(L,LV),160)}else answerTaste(L,LV);return}
+ if(d.tundo){if(ui.ti>0){ui.ti--;const f=ui.tpool[ui.ti];const m=fam[cur];{const set=f===-1?[...EGGS]:f===-2?[...MILK]:[f];m.loves=(m.loves||[]).filter(x=>!set.includes(x));m.loveX=(m.loveX||[]).filter(x=>x!==f)}if(f===PBJ){m.pbj='';save(cur);renderPlan();return}if(TSI(f)){const key=TSI(f)[1];m.tofuLikes=(m.tofuLikes||[]).filter(x=>x!==key);m.tofuNo=(m.tofuNo||[]).filter(x=>x!==key);save(cur);renderPlan();return}if(f===-1){m.likes=(m.likes||[]).filter(x=>!EGGS.has(x));m.noEggs=false}if(f===-2){m.likes=(m.likes||[]).filter(x=>!MILK.has(x));m.dislikes=(m.dislikes||[]).filter(x=>!MILK.has(x))}m.likes=(m.likes||[]).filter(x=>x!==f);m.dislikes=(m.dislikes||[]).filter(x=>x!==f);save(cur)}renderPlan();return}
+ if(d.tdone){fam[cur].tasted=true;save(cur);ui.tpool=null;ui.step=nextStep(cur);renderPlan();window.scrollTo(0,0);return}
+ if(d.retaste){fam[cur].tasted=false;ui.tpool=null;ui.step='taste';renderPlan();window.scrollTo(0,0);return}
+ if(d.q!==undefined){ui.q=+d.q;renderPlan();setTimeout(()=>{const i=document.querySelector('#who input');if(i&&i.focus)i.focus()},0);return}
+ if(d.act!==undefined){fam[cur].act=+d.act;save(cur);ui.q=0;ui.step=nextStep(cur);renderPlan();window.scrollTo(0,0);return}
+ if(d.step){if(d.step==='stats')ui.q=KNOWN_AGE[cur]?1:0;if(d.step==='next'){ui.step=nextStep(cur);ui.swap=null;renderPlan();window.scrollTo(0,0);return}ui.step=d.step;ui.swap=null;ui.repick=false;renderPlan();window.scrollTo(0,0);return}
+ if(d.openday!==undefined){ui.step='day';ui.slot=+d.openday;ui.editing={};ui.swap=null;renderPlan();window.scrollTo(0,0);return}
+ if(d.doneForm){ui.step=nextStep(cur);renderPlan();window.scrollTo(0,0);return}
+
+ if(d.smx){const m2=fam[cur];const s=new Set(m2.smoothie||[]);s.has(d.smx)?s.delete(d.smx):s.add(d.smx);m2.smoothie=[...s];save(cur);renderPlan();return}
+ if(d.dsw){const [s,x]=d.dsw.split(',').map(Number);if(ui.swap&&ui.swap.slot===s&&ui.swap.row===x&&!ui.editing[s]){ui.swap=null;renderPlan();return}ui.slot=s;ui.step='day';ui.swap={slot:s,row:x,res:swapOptions(cur,fam[cur].packs[s].items,x)};ui.swapMore=false;renderPlan();return}
+ if(d.ksw){const [s,pid,row]=d.ksw.split(',').map(Number);if(ui.ksw&&ui.ksw.pid===pid&&ui.ksw.row===row)ui.ksw=null;else{const res=swapOptions(cur,PI[pid].it.map(a=>[...a]),row);const sc=o=>o.filter(([f])=>EXOTIC.test(F[f].n)).length*2+o.filter(([f])=>PUSH.has(f)).length;res.opts=res.opts.map((o,j)=>[o,j]).sort((A,B)=>sc(A[0])-sc(B[0])||A[1]-B[1]).map(a=>a[0]);ui.ksw={slot:s,pid,row,res}}renderPlan();return}
+ if(d.kso!==undefined&&ui.ksw){const {slot,pid,res}=ui.ksw;setPack(cur,slot,pid);const pk=fam[cur].packs[slot];let added=[];if(d.kso==='rm')pk.items=res.base.map(a=>[...a]);else{const o=res.opts[+d.kso];const it=res.base.map(a=>[...a]);for(const [i,q] of o){const ex=it.find(a=>a[0]===i);if(ex)ex[1]+=q;else it.push([i,q])}pk.items=it;added=o}pk.swaps.push({out:[res.x,res.qx],in:added.map(a=>[...a]),at:Date.now()});pk.edited=true;ui.ksw=null;ui.kpi={};save(cur);ui.step=nextStep(cur);renderPlan();window.scrollTo(0,0);return}
+ if(d.browseall!==undefined){ui.browse=+d.browseall+1;renderPlan();return}
+ if(d.knext!==undefined){ui.ksw=null;ui.kpi=ui.kpi||{};ui.kpi[+d.knext]=((ui.kpi[+d.knext])||0)+1;renderPlan();return}
+ if(d.useswap){setPack(cur,+d.slot,+d.useswap);ui.kpi={};ui.slot=+d.slot;ui.step='day';renderPlan();window.scrollTo(0,0);return}
+ if(d.burger!==undefined){ui.burger=ui.burger||{};ui.burger[+d.burger]=!ui.burger[+d.burger];ui.kpi={};renderPlan();return}
+ if(d.use){ui.kpi={};ui.browse=0;const k=d.k||cur;cur=k;setPack(k,+d.slot,+d.use);if(d.bd&&fam[k].packs[+d.slot]){fam[k].packs[+d.slot].burger=true;save(k)}ui.choose=null;ui.repick=false;ui.more={};ui.step=nextStep(k);if(location.hash!=='#plan'&&location.hash!==''){location.hash='#plan'}else renderPlan();window.scrollTo(0,0);return}
+ if(d.more!==undefined){ui.more[+d.more]=true;renderWho();return}
+ if(d.browse!==undefined){ui.choose={k:cur,slot:+d.browse};location.hash='#packs';return}
+ if(d.cancelchoose){ui.choose=null;renderPacks();return}
+ if(b.id==='shopclear'){shopDone={};try{localStorage.setItem('mpv2shop','{}')}catch(e){}renderShop();return}
+ if(m.locked&&!d.unlock)return;
+ if(d.edit!==undefined){const s=+d.edit;ui.editing[s]=!ui.editing[s];ui.swap=null;renderWho();return}
+ if(d.clear!==undefined){const s=+d.clear;ui.repick=true;ui.step=s?'pickB':'pickA';ui.editing={};ui.swap=null;ui.more={};renderPlan();window.scrollTo(0,0);return}
+ if(d.reset!==undefined){const pk=m.packs[+d.reset];setPack(cur,+d.reset,pk.id);ui.editing[+d.reset]=true;renderWho();return}
+ if(d.dq||d.iq){const [s,x]=(d.dq||d.iq).split(',').map(Number),pk=m.packs[s],it=pk.items[x];it[1]+=d.iq?1:-1;if(it[1]<=0)pk.items.splice(x,1);pk.edited=true;ui.swap=null;save(cur);renderWho();return}
+ if(d.sw){const [s,x]=d.sw.split(',').map(Number);if(ui.swap&&ui.swap.slot===s&&ui.swap.row===x){ui.swap=null}else{ui.swap={slot:s,row:x,res:swapOptions(cur,m.packs[s].items,x)};ui.swapMore=false}renderWho();return}
+ if(d.swmore){ui.swapMore=true;renderWho();return}
+ if(d.so!==undefined&&ui.swap){const {slot,res}=ui.swap,pk=m.packs[slot];let added=[];
+  if(d.so==='rm')pk.items=res.base.map(a=>[...a]);
+  else if(d.so==='few'){pk.items=res.base.map(a=>[...a]);pk.items.push([res.x,res.fewer]);added=[];pk.swaps.push({out:[res.x,res.qx-res.fewer],in:[],at:Date.now()});pk.edited=true;ui.swap=null;save(cur);renderWho();return}
+  else{const o=res.opts[+d.so];const it=res.base.map(a=>[...a]);for(const [i,q] of o){const ex=it.find(a=>a[0]===i);if(ex)ex[1]+=q;else it.push([i,q])}pk.items=it;added=o}
+  pk.swaps=pk.swaps||[];pk.swaps.push({out:[res.x,res.qx],in:added.map(a=>[...a]),at:Date.now()});pk.edited=true;ui.swap=null;save(cur);renderWho();return}
+ if(d.undo!==undefined){const pk=m.packs[+d.undo],s=pk.swaps.pop();if(s){for(const [i,q] of s.in){const ex=pk.items.find(a=>a[0]===i);if(ex){ex[1]-=q;if(ex[1]<=0)pk.items.splice(pk.items.indexOf(ex),1)}}const ex=pk.items.find(a=>a[0]===s.out[0]);if(ex)ex[1]+=s.out[1];else pk.items.push([...s.out])}save(cur);renderWho();return}
+ if(d.lock){m.locked=true;ui.editing={};ui.swap=null;ui.step='review';save(cur);renderPlan();return}
+ if(d.unlock){m.locked=false;save(cur);renderPlan();return}
+ if(b.id==='shopclear'){shopDone={};try{localStorage.setItem('mpv2shop','{}')}catch(e){}renderShop()}});
+show();
+}
+</script>
+</body>
+</html>
