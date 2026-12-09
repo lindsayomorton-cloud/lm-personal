@@ -1464,6 +1464,38 @@ body.bare>.bubbles{position:fixed!important;z-index:0!important}
 .pbar{grid-template-columns:auto 165px 1fr 52px}
 @media(max-width:560px){.pbar{grid-template-columns:auto 1fr 44px}}
 .cr-i{filter:drop-shadow(0 0 12px rgba(255,230,80,.9))}
+
+/* hover food amounts */
+.fhov{position:relative;cursor:help;outline:none}
+.fh{position:absolute;left:50%;bottom:calc(100% - 30px);transform:translate(-50%,6px);width:max(190px,100%);display:grid;gap:5px;padding:10px 12px;border-radius:14px;background:#0b2545;color:#fff;text-align:left;box-shadow:0 10px 24px rgba(0,0,0,.28);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:5}
+.fh b{font-size:15px;color:#fff}.fh em{font-style:normal;font-weight:800;font-size:15px;color:#d8ff3d}.fh small{font-size:13px;color:#cfe3f7!important}
+.fh-bar{height:12px;border-radius:999px;background:rgba(255,255,255,.2);overflow:hidden}.fh-bar i{display:block;height:100%;background:linear-gradient(90deg,#8fe000,#d8ff3d);border-radius:inherit}
+.fhov:hover .fh,.fhov:focus .fh,.fhov:focus-within .fh{opacity:1;transform:translate(-50%,0)}
+.fh-tip{margin:8px 0 0!important;font-size:15px!important;color:#1e5fb4!important;font-weight:700;text-align:center}
+/* expanded "if I don't get enough" */
+.iq-feel{background:#fff8ec!important;border:2px solid #ffd28a}
+.feel2 h4{margin:0 0 12px;font-size:clamp(20px,2.2vw,26px);font-weight:900;color:#b45a00}
+.f2-g{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,2.4vw,28px)}
+.f2-c h5{margin:0 0 8px;font-size:16px;font-weight:800;color:#0b2545}
+.f2-c ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.f2-c li{position:relative;padding:10px 14px 10px 40px;border-radius:14px;background:#fff;font-size:clamp(16px,1.8vw,19px);color:#0b2545;line-height:1.4}
+.f2-c li::before{content:'';position:absolute;left:14px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:#ffb84d;box-shadow:0 0 0 4px #ffe7c2}
+.f2-chips{display:flex;flex-wrap:wrap;gap:8px}.f2-chips span{background:#fff;border:2px solid #ffd28a;border-radius:999px;padding:8px 14px;font-weight:700;font-size:16px;color:#0b2545}
+.f2-note{margin:14px 0 0!important;font-size:16px!important;color:#0b2545}
+@media(max-width:700px){.f2-g{grid-template-columns:1fr}}
+/* nameplate tabs along the top of the panel (home) */
+body.bare.hometabs #who{margin-top:clamp(70px,9vh,90px)!important}
+body.bare #who .ptabs{position:absolute;left:clamp(16px,3vw,40px);right:clamp(16px,3vw,40px);top:0;transform:translateY(calc(-100% + 2px));display:flex!important;flex-wrap:nowrap!important;gap:clamp(4px,.8vw,10px)!important;margin:0!important;justify-content:stretch}
+.ptabs .avatar.plate{flex:1 1 0;width:auto!important;height:clamp(42px,6vw,64px)!important;transform:none!important;border-radius:18px 18px 0 0!important;border:2px solid rgba(255,255,255,.9)!important;border-bottom:0!important;padding:4px 6px 2px!important;box-shadow:0 -4px 12px rgba(11,37,69,.12),inset 0 -6px 8px rgba(0,0,0,.08)!important}
+.ptabs .avatar.plate img{transform:none!important}
+.fh{left:4%!important;right:4%!important;width:auto!important;bottom:auto!important;top:4%!important;transform:translateY(6px)!important}
+.fhov:hover .fh,.fhov:focus .fh,.fhov:focus-within .fh{transform:none!important}
+.iq-foods .fhov{display:grid;justify-items:center;gap:6px}
+.iq-card{overflow:visible}
+.iq-foods{position:relative}.iq-foods .fhov{position:static}
+.iq-foods .fh{left:0!important;right:0!important;top:auto!important;bottom:calc(100% + 8px)!important;width:auto!important;max-width:420px;margin:0 auto;text-align:center!important;justify-items:center;padding:14px 18px!important}
+.fh-bar{display:block!important;width:100%;height:14px!important}.fh b{font-size:17px!important}.fh em{font-size:18px!important}
+.iq-foods .fh .fh-bar{width:min(320px,100%)!important;justify-self:stretch}
 </style>
 </main>
 
@@ -2077,6 +2109,12 @@ function storyPage(q){const d=DRI['4-8'],byName=r=>F.findIndex(f=>r.test(f.n));
  return page(3,"What's a power pack?",'Then the rest of the day is room to explore!',
   ['Your pack covers what your body needs. Eat it whenever works: breakfast, lunch or snacks.','After that, <b>you get to choose</b>. A burger with friends, a PB&amp;J, a treat at a party.','Your powers are already charged, so go explore and enjoy!'],
   `<div class="frd"><img class="frd-cl c1" src="img/cloud1.webp" alt=""><img class="frd-cl c2" src="img/cloud3.webp" alt=""><img class="frd-cl c3" src="img/cloud4.webp" alt=""><div class="frd-conf">${Array.from({length:28},(_,k)=>`<i style="left:${(k*37)%100}%;--d:${((k*0.23)%3).toFixed(2)}s;--c:${['#ff3fa4','#ffd400','#1e90ff','#8fe000','#ff7a00','#9b5cff'][k%6]};--r:${(k*47)%360}deg"></i>`).join('')}</div><div class="frd-orbit">${["burger", "pbj", "smoothie", "popcorn", "watermelon", "toast", "trailmix", "mango"].map((n,k)=>`<span class="frd-f" style="--k:${k}"><img src="img/${n}.jpg" alt=""></span>`).join('')}</div><div class="frd-word">FREEDOM</div></div>`)}
+const GROW={0:'Eyesight, healthy skin, body growth and germ-fighting powers',1:'Strong skin, healthy gums, bones and healing',14:'Learning, memory, attention, brain development and staying power',24:'Healthy brain and eye development',13:'Strong bones, teeth and building my skeleton',16:'Muscles, heart and moving',23:'Healthy digestion and helpful gut bacteria'};
+const howMuch=f=>f>=1?'all of your day!':f>=.75?'most of your day':f>=.45?'about half your day':f>=.3?'about a third of your day':f>=.2?'about a quarter of your day':'a little of your day';
+function foodHover(i,j){const d=DRI['4-8'],v=F[i].v[j],f=v/d[j],fmt=x=>x>=100?Math.round(x).toLocaleString():x>=10?Math.round(x):Math.round(x*10)/10;
+ return `<span class="fh" aria-hidden="true"><b>${esc(label(i,1).replace(/Eggland's eggs?/,'eggs'))}</b><span class="fh-bar"><i style="width:${Math.min(100,Math.round(f*100))}%"></i></span><em>Fills ${howMuch(f)}</em><small>${fmt(v)} ${UN[j]} ${KN[j]}</small></span>`}
+function feelBlock(j){const lines=FEEL[j].split(/(?<=\.)\s+/).filter(Boolean),grow=(GROW[j]||'').split(/,\s*| and /).filter(Boolean);
+ return `<div class="feel2"><h4>If I don't get enough ${KN[j]}…</h4><div class="f2-g"><div class="f2-c"><h5>I might feel</h5><ul>${lines.map(t=>`<li class="rd">${esc(t)}</li>`).join('')}</ul></div>${grow.length?`<div class="f2-c"><h5>What might not grow or work as well</h5><div class="f2-chips">${grow.map(t=>`<span class="rd">${esc(t.replace(/^./,c=>c.toUpperCase()))}</span>`).join('')}</div></div>`:''}</div><p class="f2-note rd">Missing it for one day is okay. It matters when your body goes a long time without enough. If you feel this a lot, tell a grown-up.</p></div>`}
 function introScreen(){const N=POWS.length+STORY+1,q=Math.max(0,Math.min(N-1,ui.iq||0));ui.qz=ui.qz||{};
  const nxt=q<N-1;const lbl=q<STORY-1?'Next page':q===STORY-1?'Meet the 7 powers':q===N-2?'Finish':'Next power';
  const nav=`<div class="iq-nav">${q?`<button class="back" data-iqs="${q-1}">← Back</button>`:`<button class="back" data-step="home">← Back</button>`}${nxt?`<button class="cta iq-next" data-iqs="${q+1}">${lbl}</button>`:`<button class="cta iq-next" data-step="who">Let's pick!</button>`}</div>`;
@@ -2086,7 +2124,8 @@ function introScreen(){const N=POWS.length+STORY+1,q=Math.max(0,Math.min(N-1,ui.
  if(q<STORY){body=storyPage(q)}
  else if(q<N-1){const pi=q-STORY,[ic,tt,kd,,js]=POWS[pi],j=HERO[pi],bf=bestFor(j);addBadge(pi);
   body=`<div class="iq-ic">${ic}</div><h1 class="stepH rd">${tt}</h1><p class="in-lead rd">${kd}.</p><div class="pdo"><small>This power helps you</small>${PDO[pi].map(t=>`<span class="rd">${t}</span>`).join('')}</div>
-  <div class="iq-card"><span class="sthelp" role="img" aria-label="Star helper" title="Star helper"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 34c-4-1-6 2-5 4M56 34c4-1 6 2 5 4" stroke="#0b2545" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M32 4l8.2 16.6 18.3 2.7-13.2 12.9 3.1 18.2L32 45.8l-16.4 8.6 3.1-18.2L5.5 23.3l18.3-2.7z" fill="#ffd400" stroke="#0b2545" stroke-width="3" stroke-linejoin="round"/><circle cx="26.5" cy="29" r="2.6" fill="#0b2545"/><circle cx="37.5" cy="29" r="2.6" fill="#0b2545"/><path d="M26 35.5q6 5.5 12 0" stroke="#0b2545" stroke-width="2.8" fill="none" stroke-linecap="round"/><circle cx="22.5" cy="34" r="2.4" fill="#ff8fb8"/><circle cx="41.5" cy="34" r="2.4" fill="#ff8fb8"/></svg></span><p class="iq-hero rd">${KN[j].replace(/^./,c=>c.toUpperCase())}</p><p class="rd">${esc(WHY[j][0].replace(/^./,c=>c.toUpperCase()))}.</p><div class="iq-foods">${bf.map(i=>`<span>${thumb(i,'iq-fimg')}<b>${esc(kfn(i))}</b></span>`).join('')}</div><div class="feel"><h4>If I don't get enough, I might feel</h4><p class="rd">"${esc(FEEL[j])}"</p></div>${needHtml(j)}</div>
+  <div class="iq-card"><span class="sthelp" role="img" aria-label="Star helper" title="Star helper"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 34c-4-1-6 2-5 4M56 34c4-1 6 2 5 4" stroke="#0b2545" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M32 4l8.2 16.6 18.3 2.7-13.2 12.9 3.1 18.2L32 45.8l-16.4 8.6 3.1-18.2L5.5 23.3l18.3-2.7z" fill="#ffd400" stroke="#0b2545" stroke-width="3" stroke-linejoin="round"/><circle cx="26.5" cy="29" r="2.6" fill="#0b2545"/><circle cx="37.5" cy="29" r="2.6" fill="#0b2545"/><path d="M26 35.5q6 5.5 12 0" stroke="#0b2545" stroke-width="2.8" fill="none" stroke-linecap="round"/><circle cx="22.5" cy="34" r="2.4" fill="#ff8fb8"/><circle cx="41.5" cy="34" r="2.4" fill="#ff8fb8"/></svg></span><p class="iq-hero rd">${KN[j].replace(/^./,c=>c.toUpperCase())}</p><p class="rd">${esc(WHY[j][0].replace(/^./,c=>c.toUpperCase()))}.</p><div class="iq-foods">${bf.map(i=>`<span class="fhov" tabindex="0">${thumb(i,'iq-fimg')}${foodHover(i,j)}<b>${esc(kfn(i))}</b></span>`).join('')}</div><p class="fh-tip">Tap or hover a food to see how much it has.</p>${needHtml(j)}</div>
+  <div class="iq-card iq-feel">${feelBlock(j)}</div>
   <div class="iq-card iq-body"><h3>${svgI('pin')} Where it lives in your body</h3>${whereViz2(pi)}</div>
   <div class="iq-card iq-body"><h3>${svgI('cog')} How it works</h3>${howViz2(pi)}</div></div>`}
  else{const spk=[[8,12],[88,8],[4,60],[94,52],[16,88],[84,90],[50,2],[30,30],[72,28]];body=`<div class="celeb"><div class="celeb-glow"></div>${spk.map(([x,y],k)=>`<span class="spk" style="left:${x}%;top:${y}%;--d:${(k*.27).toFixed(2)}s">${svgI('sparkle')}</span>`).join('')}
@@ -2107,7 +2146,7 @@ function nodScreen(){const j=nodIndex(),pi=POWS.findIndex(p=>p[4].includes(j)),[
  <div class="iq-nav"><button class="back" data-step="who">← Back</button><button class="cta iq-next" data-step="who">Done</button></div>`}
 function speak(t){try{const s=window.speechSynthesis;if(!s)return;s.cancel();const u=new SpeechSynthesisUtterance(t);u.rate=.92;u.pitch=1.05;s.speak(u)}catch(e){}}
 function homeScreen(){return `<div class="home">
- <div class="hav-row">${MEM.map(([k])=>av(k,44)).join('')}</div>
+ <div class="hav-row ptabs">${MEM.map(([k])=>av(k,44)).join('')}</div>
  <h1 class="homeH">One <mark class="hm-pp">power pack</mark> a day gives your body everything it needs.</h1>
  <p class="homeL">Then the rest of the day is room to explore!</p>
  <button class="cta" data-step="intro" data-iq0="1">Let's go</button><button class="sublnk home-sk" data-step="who">Skip to family →</button>
@@ -2153,7 +2192,7 @@ function renderWho(){const m=fam[cur];let s=ui.step;
  renderBar();
  {const v=(location.hash||'#plan').slice(1);document.body&&document.body.classList&&document.body.classList.toggle('bare',!MEM.every(([k])=>fam[k]&&fam[k].packs&&fam[k].packs.every(Boolean))&&(v==='plan'||!['shop','learn','packs'].includes(v)))}
  $('#who').innerHTML=s==='home'?homeScreen():s==='intro'?introScreen():s==='nod'?nodScreen():s==='clues'?cluesScreen():s==='who'?whoScreen():s==='stats'?statsScreen():s==='needs'?needsScreen():s==='taste'?tasteScreen():s==='pickA'?pickScreen(0):s==='pickB'?pickScreen(1):s==='day'?dayScreen(ui.slot):reviewScreen()}
-function renderPlan(){document.body.classList.toggle('deep',['intro','nod','clues'].includes(ui.step));try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}renderWho();if(ui.step==='taste')bindSwipe()}
+function renderPlan(){document.body.classList.toggle('hometabs',ui.step==='home');document.body.classList.toggle('deep',['intro','nod','clues'].includes(ui.step));try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}renderWho();if(ui.step==='taste')bindSwipe()}
 // ---------- shop ----------
 let shopDone={};try{shopDone=JSON.parse(localStorage.getItem('mpv2shop')||'{}')}catch(e){}
 function renderShop(){const locked=MEM.filter(([k])=>fam[k].locked&&fam[k].packs.every(Boolean));
