@@ -1816,6 +1816,17 @@ body{padding-top:64px!important}
 .hbtn:hover{transform:scale(1.03)}.hbtn:active{transform:scale(.97)}
 @keyframes hbPulse{from{scale:1}to{scale:1.025}}
 @media (prefers-reduced-motion:reduce){.hbtn img{animation:none}}
+
+/* glass panel sits right under the name tab strip */
+body.bare main{padding-top:0!important}
+body.bare main>.view{padding-top:0!important}
+body.bare #who{margin-top:6px!important}
+body.bare.deep #who{margin-top:6px!important}
+@media (min-width:700px) and (min-aspect-ratio:6/5){
+body.deep:has(#who .ftabs) #who,body.deep:has(#who .op) #who,body.deep:has(#who > .iq-nav):not(:has(#who .op)):not(:has(#who .ftabs)) #who{top:62px!important;margin:0!important}
+body.deep:has(#who .ftabs),body.deep:has(#who .op),body.deep:has(#who > .iq-nav):not(:has(#who .op)):not(:has(#who .ftabs)){--W:min(100vw - 16px,(100dvh - 70px)*1.3333)!important}
+}
+body.bare main{align-items:start!important;align-content:start!important}
 </style>
 </main>
 
