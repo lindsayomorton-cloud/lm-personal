@@ -1358,6 +1358,15 @@ body.bare #who .homeE{font-size:clamp(16px,1.6vw,19px)!important;font-weight:800
 .tl,.tb-l,.tlab{color:#0b2545}
 .tbw span{color:#0b2545!important;font-size:clamp(17px,2vw,20px)!important;font-weight:900!important}
 .tl{font-size:clamp(20px,2.6vw,28px)}
+
+/* wordmark nameplates */
+.avatar.plate{display:inline-grid;place-items:center;flex:none;box-sizing:border-box;padding:6% 8%;border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,.45),rgba(255,255,255,0) 52%),var(--c);box-shadow:0 3px 8px rgba(11,37,69,.22),inset 0 -2px 4px rgba(0,0,0,.12);vertical-align:middle}
+.avatar.plate img,.who-av img{width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(0 1px 1.5px rgba(11,37,69,.35))}
+body.bare #who .who-av,.who-av{padding:10px 14px!important;width:min(100%,220px)!important;height:clamp(54px,6vw,70px)!important;display:grid!important;place-items:center}
+.iq-pp .avatar.plate{grid-area:a}
+.avatar.plate{padding:4% 6%!important}
+.avatar.plate img,.who-av img{filter:drop-shadow(0 1px 1.5px rgba(11,37,69,.45)) drop-shadow(0 0 6px rgba(11,37,69,.15))!important}
+body.bare #who .who-av,.who-av{padding:8px 10px!important}
 </style>
 </main>
 
@@ -1504,7 +1513,7 @@ function formHtml(m){return `<div class="form one">
  <button class="btn pri go" data-done-form="1" ${hasStats(m)?'':'disabled'}>Next</button></div>`}
 const back=(to,t)=>{const s=ui.step==='day'?'review':ui.step==='needs'?'stats':ui.step,i=STEPS.findIndex(x=>x[0]===s);return `<div class="backrow"><button class="back" data-step="${to}">← ${t}</button><span></span></div>`};
 const AV={case:['#f7ec1b','C','#1a1a1a'],lindsay:['#ff3fa4','L'],van:['#1e90ff','V'],dean:['#ff7a00','D']};
-const av=(k,s=36)=>{const [c,l]=AV[k]||['#777','?'];return `<svg class="avatar plate" width="${Math.round(s*3.2)}" height="${s}" viewBox="0 0 115 36" aria-hidden="true"><defs><linearGradient id="pg${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><rect x="1" y="1" width="113" height="34" rx="10" fill="${c}" stroke="rgba(11,37,69,.25)" stroke-width="1"/><rect x="3" y="3" width="109" height="16" rx="8" fill="url(#pg${k})"/><text x="9" y="18" dy=".36em" font-weight="900" fill="#fff" font-family="Figtree,sans-serif" stroke="rgba(11,37,69,.28)" stroke-width="1.2" paint-order="stroke"><tspan font-size="28">${l}</tspan><tspan font-size="14.5" letter-spacing="1.6" fill-opacity=".5" stroke-opacity=".5">MORTON</tspan></text></svg>`};
+const av=(k,s=36)=>{const [c]=AV[k]||['#777'];return `<span class="avatar plate" style="--c:${c};height:${s}px;width:${Math.round(s*3.4)}px"><img src="img/plate-${k}.png" alt=""></span>`};
 const EXOTIC=/mulberr|golden berr|passion|currant|gooseberr|guava|acerola|pomegranate|papaya|cantaloupe|fig|prune|apricot|medjool|elderberr|baobab|buckthorn/i;
 function kswPanel(slot,p){const r=ui.ksw.res,x=p.it[ui.ksw.row][0];const opts=r.opts.slice(0,3);
  return `<div class="ksw"><b>Instead of ${esc(isKid(cur,fam[cur])?kidName(F[x].d[3]||F[x].n):(F[x].d[3]||F[x].n).replace(/^fortified /,''))}, try:</b><div class="ksw-o">${r.remove?`<button class="ksw-b" data-kso="rm"><span class="ksw-p th-e">✕</span><span>Just skip it</span></button>`:''}${opts.map((o,j)=>`<button class="ksw-b" data-kso="${j}"><span class="ksw-ps">${o.map(([f])=>thumb(f,'ksw-p')).join('')}</span><span>${o.map(([f,q])=>esc(isKid(cur,fam[cur])?kidName(label(f,q)):label(f,q))).join(' + ')}</span></button>`).join('')||'<p>No easy swap for this one.</p>'}</div></div>`}
@@ -1998,7 +2007,7 @@ function whoScreen(){const done=MEM.filter(([k])=>fam[k].locked).length;
  return `<div class="backrow"><button class="back" data-step="home">← Back</button><span></span></div><h1 class="stepH" style="margin-bottom:6px">Who's planning?</h1>
  <p class="who-sub">${done?`${done} of 4 locked in`:'Tap your name'}</p>
  <div class="who-g">${MEM.map(([k])=>{const m=fam[k],[c,l,tc='#fff']=AV[k],n=m.packs.filter(Boolean).length,st=m.locked?'Done ✓':!hasStats(m)?'Start':n===2?'Lock in':'Continue';
-  return `<button class="who-c${m.locked?' is-done':''}" data-mem="${k}" style="--c:${c};--tc:${tc}"><span class="who-av">${l}<i>MORTON</i></span><b class="who-n">${esc(m.name)}</b>
+  return `<button class="who-c${m.locked?' is-done':''}" data-mem="${k}" style="--c:${c};--tc:${tc}"><span class="who-av"><img src="img/plate-${k}.png" alt=""></span><b class="who-n">${esc(m.name)}</b>
   <span class="who-pk">${m.locked?'2 packs locked':n?n+' of 2 packs':'No packs yet'}</span><span class="who-st">${st}${m.locked?'':' →'}</span></button>`}).join('')}</div><div class="who-learn" style="margin-top:20px">${nodCard()}<button class="nod" data-step="clues" data-cqs0="1"><span class="nod-ic">${picI('target','#9b5cff')}</span><span><small>Quiz</small><b>Body Clues</b></span><span class="nod-go">Play →</span></button><button class="bdg-l" data-step="intro"><span>${POWS.map((p,k)=>`<i class="${badges().includes(k)?'got':''}">${p[0]}</i>`).join('')}</span><small>${badges().length}/7 power badges · Take the tour</small></button></div>${done?`<div class="sublinks" style="margin-top:22px"><a class="sublnk" href="#shop">${svgI('cart')} Shopping list for ${done} locked-in ${done>1?'plans':'plan'}</a></div>`:''}`}
 const UN=['mcg','mg','mcg','mg','mcg','mg','mg','mg','mg','mg','mcg','mcg','mg','mg','mg','mg','mg','mg','mg','mcg','mg','mg','mcg','g','g'];
 const QI={age:`<svg viewBox="0 0 120 120" aria-hidden="true"><rect x="22" y="58" width="76" height="44" rx="10" fill="#ff7aa8"/><rect x="22" y="58" width="76" height="14" rx="7" fill="#fff" opacity=".8"/><rect x="56" y="30" width="8" height="28" rx="3" fill="#7ec8ff"/><path d="M60 12c7 9 7 15 0 18-7-3-7-9 0-18z" fill="#ffc21a"/><rect x="14" y="100" width="92" height="8" rx="4" fill="#e0d7c8"/></svg>`,
