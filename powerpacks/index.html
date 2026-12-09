@@ -1990,6 +1990,57 @@ body.bare:has(.home3) #who{width:min(calc(100vw - 24px),1280px)!important;max-wi
 .h3-l{text-decoration:none}.h3-l.l4{background:radial-gradient(90% 55% at 50% 0,rgba(255,255,255,.55),rgba(255,255,255,0) 60%),linear-gradient(180deg,#ffb83a,#ff7a1a)}
 .dk.dk-van .dk-bar b{color:#0b3a6a;text-shadow:0 2px 0 rgba(255,255,255,.7)}.dk.dk-van .dk-bar span{color:#0b3a6a;text-shadow:none}
 body:not(.bare) .top{top:56px!important}
+
+/* ===== Nutrient profile page ===== */
+body.bare.deep:has(#who .np) #who{width:min(calc(100vw - 20px),1320px)!important;max-width:none!important;background:linear-gradient(160deg,rgba(150,235,255,.55),rgba(190,170,255,.45) 55%,rgba(255,180,235,.45))!important}
+.np{display:grid;grid-template-columns:1fr 1fr;grid-template-areas:"top top" "l r";gap:16px 22px;text-align:left}
+.np-top{grid-area:top;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.np-back{display:flex;align-items:center;gap:6px;padding:8px 18px;border-radius:999px;border:2.5px solid #fff;background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(200,235,255,.75));font-weight:900;color:#0b2545;cursor:pointer;box-shadow:0 6px 14px rgba(11,60,120,.16)}
+.np-nav{display:flex;gap:8px}.np-nav button{width:clamp(56px,7vw,92px);height:clamp(36px,4vw,46px);border-radius:999px;border:2.5px solid rgba(255,255,255,.9);cursor:pointer;display:grid;place-items:center;color:#fff;box-shadow:inset 0 -5px 10px rgba(0,0,0,.14),0 6px 12px rgba(11,60,120,.18)}
+.np-nav svg{width:22px;height:22px}
+.np-nav .n1{background:linear-gradient(180deg,#eaff6a,#a8e000);color:#0b2545}.np-nav .n2{background:linear-gradient(180deg,#5fc8ff,#1e7cf0)}.np-nav .n3{background:linear-gradient(180deg,#8a8cff,#5a4ff0)}.np-nav .n4{background:linear-gradient(180deg,#d87cff,#a43cf0)}
+.np-l,.np-r{display:grid;gap:14px;align-content:start}.np-l{grid-area:l}.np-r{grid-area:r}
+.np-card,.np-row,.np-meter{border-radius:28px;padding:16px 18px;background:linear-gradient(160deg,rgba(255,255,255,.72),rgba(220,240,255,.5));border:2.5px solid rgba(255,255,255,.95);box-shadow:inset 0 2px 0 #fff,inset 0 -10px 22px rgba(160,200,255,.25),0 10px 24px rgba(11,60,120,.14)}
+.np h3{display:flex;align-items:center;gap:8px;margin:0 0 10px;font:italic 900 clamp(20px,2vw,28px)/1.1 Figtree,sans-serif;color:#0b2545}
+.np h3 svg{width:1em;height:1em;color:var(--pc)}
+.np-title{display:flex;align-items:center;position:relative}
+.np-orb{flex:0 0 auto;width:clamp(96px,11vw,150px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-size:clamp(52px,6vw,84px);background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.95) 0 9%,rgba(255,255,255,.3) 20%,rgba(200,240,255,.3) 58%,rgba(255,255,255,.75) 72%,rgba(255,255,255,.2) 76%);border:3px solid #fff;box-shadow:0 0 30px color-mix(in srgb,var(--pc) 60%,transparent),0 10px 24px rgba(11,60,120,.2);z-index:2}
+.np-orb .gel{width:1.2em;height:1em}
+.np-tb{flex:1;margin-left:-30px;padding:14px 22px 14px 46px;border-radius:0 999px 999px 0;background:linear-gradient(90deg,rgba(120,230,255,.85),rgba(230,255,120,.85) 45%,rgba(220,170,255,.85));border:3px solid #fff;box-shadow:0 8px 18px rgba(11,60,120,.16)}
+.np-tb h1{margin:0;font:900 clamp(34px,4.6vw,64px)/1 Figtree,sans-serif;color:#fff;text-shadow:0 3px 0 color-mix(in srgb,var(--pc) 70%,#0b2545),0 0 2px rgba(0,0,0,.4)}
+.np-tb p{margin:4px 0 0;display:inline-block;padding:2px 12px;background:#e8ff3a;border-radius:6px;transform:rotate(-2deg);font:italic 900 clamp(15px,1.6vw,21px)/1.2 Figtree,sans-serif;color:#0b2545}
+.np-idea p{margin:0;font-size:clamp(17px,1.7vw,21px);line-height:1.45;color:#0b2545}
+.np-deep{margin-top:12px;padding-top:12px;border-top:2px dashed rgba(11,37,69,.2);font-size:15px;color:#0b2545}
+.np-meter{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;background:linear-gradient(90deg,#7a3cf0,#3f6cff)!important}
+.np-meter b{font:italic 900 clamp(15px,1.5vw,20px)/1.1 Figtree,sans-serif;color:#fff;max-width:9em}
+.np-meter small{color:#fff;font-weight:800}
+.np-segs{display:flex;gap:6px}.np-segs i{flex:1;height:clamp(22px,2.6vw,32px);border-radius:999px;background:rgba(255,255,255,.35);border:2px solid rgba(255,255,255,.8)}
+.np-segs i.on{background:radial-gradient(90% 60% at 50% 0,rgba(255,255,255,.7),rgba(255,255,255,0) 60%),linear-gradient(180deg,#e8ff5a,#8ee000);box-shadow:0 0 10px rgba(200,255,60,.7)}
+.np-fg{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.np-f{display:grid;justify-items:center;gap:4px;padding:6px;border-radius:18px;background:rgba(255,255,255,.75);border:2px solid #fff;box-shadow:0 4px 10px rgba(11,60,120,.1)}
+.np-fi{width:100%;aspect-ratio:1;object-fit:cover;border-radius:13px}
+.np-f b{font-size:clamp(11px,1.1vw,14px);font-weight:900;color:#0b2545;text-align:center;line-height:1.1}
+.np-dg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.np-d{display:grid;justify-items:center;gap:6px;padding:14px 8px;border-radius:20px;background:rgba(255,255,255,.75);border:2px solid #fff;text-align:center}
+.np-d svg{width:clamp(36px,4vw,52px);height:clamp(36px,4vw,52px);color:var(--pc);filter:drop-shadow(0 0 6px color-mix(in srgb,var(--pc) 60%,transparent))}
+.np-d b{font-size:clamp(14px,1.4vw,18px);color:#0b2545;line-height:1.2}
+.np-row h3{display:inline-block;padding:2px 12px;background:#e8ff3a;border-radius:8px;transform:rotate(-1.5deg);font-size:clamp(17px,1.7vw,23px)}
+.np-low h3{background:#ffb3e6}
+.np-chips{display:flex;flex-wrap:wrap;gap:8px}
+.np-chips span{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.9);border:2px solid #fff;font-weight:800;color:#0b2545;box-shadow:0 3px 8px rgba(11,60,120,.1);font-size:clamp(14px,1.3vw,17px)}
+.np-chips svg{width:18px;height:18px;flex:0 0 auto}
+.np-good svg{color:#3aa800}.np-low svg{color:#ff7a1a}
+.np-tell{margin:10px 0 0;font-size:14px;color:#0b2545}
+.np-mg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.np-mg button{display:grid;justify-items:center;gap:6px;padding:16px 8px;border-radius:22px;border:2.5px solid rgba(255,255,255,.95);cursor:pointer;color:#fff;font:900 clamp(15px,1.5vw,19px)/1.15 Figtree,sans-serif;text-shadow:0 2px 0 rgba(0,0,0,.25);box-shadow:inset 0 -8px 14px rgba(0,0,0,.14),0 8px 16px rgba(11,60,120,.2)}
+.np-mg svg{width:34px;height:34px}.np-mg small{display:block;font-size:.72em;opacity:.95}
+.np-mg .m1{background:radial-gradient(90% 55% at 50% 0,rgba(255,255,255,.55),rgba(255,255,255,0) 60%),linear-gradient(180deg,#ff6ad5,#e0158c)}
+.np-mg .m2{background:radial-gradient(90% 55% at 50% 0,rgba(255,255,255,.55),rgba(255,255,255,0) 60%),linear-gradient(180deg,#3fc8ff,#0a7cf0)}
+.np-mg .m3{background:radial-gradient(90% 55% at 50% 0,rgba(255,255,255,.55),rgba(255,255,255,0) 60%),linear-gradient(180deg,#b46cff,#7a2ee0)}
+.np-open{margin-top:12px;padding:10px 18px;border-radius:999px;border:2.5px solid #fff;background:linear-gradient(180deg,#e8ff6a,#a8e000);font-weight:900;color:#0b2545;cursor:pointer;box-shadow:0 6px 12px rgba(60,160,0,.25)}
+.tk[data-nut]{cursor:pointer}
+@media (max-width:820px){.np{grid-template-columns:1fr;grid-template-areas:"top" "l" "r"}.np-fg{grid-template-columns:repeat(3,1fr)}.np-mg,.np-dg{grid-template-columns:1fr 1fr 1fr}}
+.np-tb h1{-webkit-text-stroke:1.5px color-mix(in srgb,var(--pc) 60%,#0b2545);paint-order:stroke fill}
 </style>
 </main>
 
@@ -2578,7 +2629,7 @@ function storyPageOld(q){const d=DRI['4-8'],byName=r=>F.findIndex(f=>r.test(f.n)
  const CODE=['A','C','D','E','K','B1','B2','B3','B5','B6','B9','B12','','Ca','Fe','Mg','K','Zn','P','Se','Cu','Mn','I','',''];
  const NAMEK=['Vitamin A','Vitamin C','Vitamin D','Vitamin E','Vitamin K','Thiamin','Riboflavin','Niacin','Vitamin B5','Vitamin B6','Folate','Vitamin B12','Choline','Calcium','Iron','Magnesium','Potassium','Zinc','Phosphorus','Selenium','Copper','Manganese','Iodine','Fiber','Omega-3'];
  const PICN=['bone','shield','zap','brain','eye','heart','sprout'];
- const tok=(j,on,k)=>{const pi=powOf(j),c=CODE[j],n=NAMEK[j],fl=typeof on==='number';const f=fl?Math.min(1,on):0;return `<span class="tk${fl?' fl'+(f>=1?' full':''):on?' on':''}" data-j="${j}" style="--pc:${PCOL[pi]};--k:${k};--f:${Math.round(f*100)}%" title="${KN[j]}"><i class="tk-w${c?' l'+c.length:' ic'}" aria-hidden="true">${c||svgI(j===23?'sprout':j===24?'drop':'brain')}</i><em class="tk-ic" aria-hidden="true">${svgI(PICN[pi])}</em><b class="${n.length>8?'long':''}">${n===c?'':n}</b></span>`};
+ const tok=(j,on,k)=>{const pi=powOf(j),c=CODE[j],n=NAMEK[j],fl=typeof on==='number';const f=fl?Math.min(1,on):0;return `<span data-nut="${j}" role="button" tabindex="0" class="tk${fl?' fl'+(f>=1?' full':''):on?' on':''}" data-j="${j}" style="--pc:${PCOL[pi]};--k:${k};--f:${Math.round(f*100)}%" title="${KN[j]}"><i class="tk-w${c?' l'+c.length:' ic'}" aria-hidden="true">${c||svgI(j===23?'sprout':j===24?'drop':'brain')}</i><em class="tk-ic" aria-hidden="true">${svgI(PICN[pi])}</em><b class="${n.length>8?'long':''}">${n===c?'':n}</b></span>`};
  const grid=(onFn,cls='')=>`<div class="tkg ${cls}">${Array.from({length:25},(_,j)=>tok(j,onFn(j),j)).join('')}</div>`;
  const pfill=arr=>POWS.map(p=>p[4].reduce((s,j)=>s+Math.min(1,arr[j]),0)/p[4].length);
  const bars=(f7,cls='')=>`<div class="pbars ${cls}">${POWS.map((p,k)=>`<div class="pbar${f7[k]>=.999?' full':''}" data-k="${k}" style="--f:${Math.round(f7[k]*100)}%;--pc:${PCOL[k]}"><span class="pb-ic">${p[0]}</span><b>${p[1]}</b><span class="pb-bat"><i></i></span><em>${f7[k]>=.999?'Full!':''}</em></div>`).join('')}</div>`;
@@ -2623,7 +2674,7 @@ function introScreen(){const N=POWS.length+STORY+1,q=Math.max(0,Math.min(N-1,ui.
  if(q<STORY){body=storyPage(q)}
  else if(q<N-1){const pi=q-STORY,[ic,tt,kd,,js]=POWS[pi],j=HERO[pi],bf=bestFor(j);addBadge(pi);
   body=`<h1 class="pw-badge"><img src="img/pwb-${pi}.webp" alt="${tt}"><span class="vh rd">${tt}</span></h1><p class="in-lead rd">${kd}.</p><div class="pdo"><small>This power helps you</small>${PDO[pi].map(t=>`<span class="rd">${t}</span>`).join('')}</div>
-  <div class="iq-card"><span class="sthelp" role="img" aria-label="Star helper" title="Star helper"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 34c-4-1-6 2-5 4M56 34c4-1 6 2 5 4" stroke="#0b2545" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M32 4l8.2 16.6 18.3 2.7-13.2 12.9 3.1 18.2L32 45.8l-16.4 8.6 3.1-18.2L5.5 23.3l18.3-2.7z" fill="#ffd400" stroke="#0b2545" stroke-width="3" stroke-linejoin="round"/><circle cx="26.5" cy="29" r="2.6" fill="#0b2545"/><circle cx="37.5" cy="29" r="2.6" fill="#0b2545"/><path d="M26 35.5q6 5.5 12 0" stroke="#0b2545" stroke-width="2.8" fill="none" stroke-linecap="round"/><circle cx="22.5" cy="34" r="2.4" fill="#ff8fb8"/><circle cx="41.5" cy="34" r="2.4" fill="#ff8fb8"/></svg></span><p class="iq-hero rd">${KN[j].replace(/^./,c=>c.toUpperCase())}</p><p class="rd">${esc(WHY[j][0].replace(/^./,c=>c.toUpperCase()))}.</p><div class="iq-foods">${bf.map(i=>`<span class="fhov" tabindex="0">${thumb(i,'iq-fimg')}${foodHover(i,j)}<b>${esc(kfn(i))}</b></span>`).join('')}</div><p class="fh-tip">Tap or hover a food to see how much it has.</p>${needHtml(j)}</div>
+  <div class="iq-card"><span class="sthelp" role="img" aria-label="Star helper" title="Star helper"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 34c-4-1-6 2-5 4M56 34c4-1 6 2 5 4" stroke="#0b2545" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M32 4l8.2 16.6 18.3 2.7-13.2 12.9 3.1 18.2L32 45.8l-16.4 8.6 3.1-18.2L5.5 23.3l18.3-2.7z" fill="#ffd400" stroke="#0b2545" stroke-width="3" stroke-linejoin="round"/><circle cx="26.5" cy="29" r="2.6" fill="#0b2545"/><circle cx="37.5" cy="29" r="2.6" fill="#0b2545"/><path d="M26 35.5q6 5.5 12 0" stroke="#0b2545" stroke-width="2.8" fill="none" stroke-linecap="round"/><circle cx="22.5" cy="34" r="2.4" fill="#ff8fb8"/><circle cx="41.5" cy="34" r="2.4" fill="#ff8fb8"/></svg></span><p class="iq-hero rd">${KN[j].replace(/^./,c=>c.toUpperCase())}</p><p class="rd">${esc(WHY[j][0].replace(/^./,c=>c.toUpperCase()))}.</p><div class="iq-foods">${bf.map(i=>`<span class="fhov" tabindex="0">${thumb(i,'iq-fimg')}${foodHover(i,j)}<b>${esc(kfn(i))}</b></span>`).join('')}</div><p class="fh-tip">Tap or hover a food to see how much it has.</p>${needHtml(j)}<button class="np-open" data-nut="${j}">See ${KN[j]}'s full page →</button></div>
   <div class="iq-card iq-feel">${feelBlock(j)}</div>
   <div class="iq-card iq-body"><h3>${svgI('pin')} Where it lives in your body</h3>${whereViz2(pi)}</div>
   <div class="iq-card iq-body"><h3>${svgI('cog')} How it works</h3>${howViz2(pi)}</div></div>`}
@@ -2633,6 +2684,30 @@ function introScreen(){const N=POWS.length+STORY+1,q=Math.max(0,Math.min(N-1,ui.
  return top+`<div class="iq" data-sayroot="1">${body}</div>`+(q===N-1?nav.replace('class="iq-nav"','class="iq-nav celeb-nav"').replace("Let's pick!","Let's build my pack!"):nav)}
 function nodIndex(){return Math.floor(Date.now()/864e5)%25}
 function nodCard(){const j=nodIndex(),pi=POWS.findIndex(p=>p[4].includes(j));return `<button class="nod" data-step="nod"><span class="nod-ic">${POWS[pi][0]}</span><span><small>Nutrient of the day</small><b>${KN[j].replace(/^./,c=>c.toUpperCase())}</b></span><span class="nod-go">Learn →</span></button>`}
+
+const NUTIC=[[/brain|learn|memory|focus|think|messages/,'brain'],[/heart/,'heart'],[/bone|skeleton|taller|grow/,'bone'],[/teeth/,'teeth'],[/eye|see/,'eye'],[/skin/,'sparkle'],[/blood|bleed/,'drop'],[/germ|immune|sick/,'shield'],[/energy|fuel|power/,'zap'],[/muscle|moving|balance/,'dumbbell'],[/tummy|digest|poop|gut/,'sprout'],[/nerve/,'pulse'],[/heal|cells/,'bandage'],[/liver/,'liver'],[/thyroid|warm/,'sun']];
+const nutIc=t=>{t=t.toLowerCase();for(const [r,n] of NUTIC)if(r.test(t))return n;return 'star'};
+function nutScreen(){const j=Math.max(0,Math.min(24,ui.nj|0)),pi=powOf(j),pc=PCOL[pi]||'#7a5cff',name=KN[j],d=DRI['4-8'];
+ const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+ const does=BUILDS[j].replace(/^your /,'').split(/,\s*|\s+and\s+/).map(s=>s.replace(/^your /,'').trim()).filter(Boolean).slice(0,3);
+ const feel=FEEL[j].split(/(?<=\.)\s+/).map(s=>s.replace(/\.$/,'')).filter(Boolean).slice(0,3);
+ const m=fam[cur],g=m?group(m):'4-8',dd=DRI[g]||d;let frac=null;if(m&&m.packs&&m.packs.some(Boolean)){frac=Math.min(...m.packs.filter(Boolean).map(pk=>{let t=0;pk.items.forEach(([i,q])=>{if(F[i])t+=F[i].v[j]*q});return dd[j]?t/dd[j]:1}))}
+ const segs=frac==null?0:Math.max(0,Math.min(5,Math.round(frac*5)));
+ const foods=bestFor(j,5);
+ return `<div class="np" style="--pc:${pc}">
+ <div class="np-top"><button class="np-back" data-nutback="1" aria-label="Back">← <span>Back</span></button><div class="np-nav"><button class="n1" data-step="intro" title="Storybook">${svgI('list')}</button><button class="n2" data-step="clues" title="Body clues">${svgI('pulse')}</button><button class="n3" data-step="who" title="Family">${svgI('smile')}</button><button class="n4" data-step="nod" title="Nutrient of the day">${svgI('sparkle')}</button></div></div>
+ <div class="np-l">
+  <div class="np-title"><span class="np-orb">${POWS[pi]?POWS[pi][0]:''}</span><div class="np-tb"><h1 class="rd">${esc(cap(name))}</h1><p class="rd">${esc(cap(WHY[j][0]))}.</p></div></div>
+  <div class="np-card np-idea"><h3>${svgI('star')} The big idea</h3><p class="rd">${esc(WHAT[j])}</p>${ui.ndeep?`<div class="np-deep"><b>For grown-ups:</b> ${esc(WHY[j][1])}.${needHtml(j)}<button class="np-open" data-nut="${j}">See ${KN[j]}'s full page →</button></div>`:''}</div>
+  <div class="np-meter"><b>${m?esc(m.name)+"'s":'Your'} ${esc(KS[j].replace(/^Vit /,'Vitamin '))} meter</b><div class="np-segs">${[0,1,2,3,4].map(k=>`<i class="${k<segs?'on':''}"></i>`).join('')}</div><small>${frac==null?'Pick packs to fill it':frac>=1?'Full!':'Filling up'}</small></div>
+  <div class="np-card np-find"><h3>${svgI('sprout')} Find it in…</h3><div class="np-fg">${foods.map(i=>`<span class="np-f">${thumb(i,'np-fi')}<b>${esc(kfn(i))}</b></span>`).join('')}</div></div>
+ </div>
+ <div class="np-r">
+  <div class="np-card np-does"><h3>${svgI('zap')} What it does</h3><div class="np-dg">${does.map(t=>`<span class="np-d">${svgI(nutIc(t))}<b class="rd">Helps ${esc(t)}</b></span>`).join('')}</div></div>
+  <div class="np-row np-good"><h3>When ${esc(POWS[pi]?POWS[pi][1]:'this power')} is charged, I can…</h3><div class="np-chips">${(PDO[pi]||[]).map(t=>`<span>${svgI('check')}${esc(t)}</span>`).join('')}</div></div>
+  <div class="np-row np-low"><h3>If I don't get enough…</h3><div class="np-chips">${feel.map(t=>`<span>${svgI('zap')}${esc(t)}</span>`).join('')}</div><p class="np-tell rd">Missing it for one day is okay. If you feel this a lot, tell a grown-up.</p></div>
+  <div class="np-card np-more"><h3>Learn more</h3><div class="np-mg"><button class="m1" data-say="${esc(name+'. '+WHY[j][0]+'. '+WHAT[j]+' If I don\'t get enough: '+FEEL[j])}">${svgI('vol')}<span>Read to me</span></button><button class="m2" data-ndeep="1">${svgI('list')}<span>Deep dive<small>for grown-ups</small></span></button><button class="m3" data-step="clues">${svgI('pulse')}<span>Body clues<small>game</small></span></button></div></div>
+ </div></div>`}
 function nodScreen(){const j=nodIndex(),pi=POWS.findIndex(p=>p[4].includes(j)),[ic,tt]=POWS[pi],bf=bestFor(j);
  const ppl=MEM.map(([mk])=>{const m=fam[mk];if(!m)return '';const ds=(m.packs||[]).map((pk,s)=>pk?[s,(()=>{const d=DRI[group(m)];let t=0;pk.items.forEach(([i,q])=>{if(F[i])t+=F[i].v[j]*q});return t>=d[j]})()]:null).filter(Boolean);
   return `<div class="iq-pp">${av(mk,34)}<b>${esc(m.name||mk)}</b><small>${ds.length?ds.map(([s,ok])=>`${ok?svgI('check','ok'):svgI('alert','warn')} Pack ${s?2:1}`).join(' · '):'Pick packs to find out'}</small></div>`}).join('');
@@ -2691,14 +2766,14 @@ function needsScreen(){const m=fam[cur],n=esc(m.name),b=baseline(m),d=DRI[group(
  ${KID?'':`<details class="need-all"><summary>All 25 vitamins and minerals</summary><table><tbody>${d.map((v,j)=>`<tr><td>${KN[j].charAt(0).toUpperCase()+KN[j].slice(1)}</td><td class="r">${f(j)}</td></tr>`).join('')}</tbody></table></details>`}
  <button class="btn pri qnext" style="margin-top:22px" data-step="${m.packs.every(Boolean)?'review':'next'}">${m.packs.every(Boolean)?'Back to plan':(KID?'Pick your pack →':'Pick a pack →')}</button>`}
 function renderWho(){{const a=[ui.step,cur,MEM,AV];setTimeout(()=>navTabs(...a))}const m=fam[cur];let s=ui.step;
- if(s!=='home'&&s!=='intro'&&s!=='nod'&&s!=='clues'&&s!=='who'&&s!=='stats'&&!hasStats(m))s=ui.step='stats';
+ if(s!=='home'&&s!=='intro'&&s!=='nod'&&s!=='clues'&&s!=='nut'&&s!=='who'&&s!=='stats'&&!hasStats(m))s=ui.step='stats';
  if(((s==='review')&&!m.packs.every(Boolean))||(s==='day'&&!m.packs[ui.slot]))s=ui.step=m.packs[0]?'pickB':'pickA';
  if(s==='pickA'&&m.packs[0]&&!ui.repick)s=ui.step=m.packs[1]?'review':'pickB';
  if(s==='pickB'&&m.packs[1]&&!ui.repick)s=ui.step='review';
  renderBar();
  {const v=(location.hash||'#plan').slice(1);document.body&&document.body.classList&&document.body.classList.toggle('bare',v==='plan'||!['shop','learn','packs'].includes(v))}
- $('#who').innerHTML=s==='home'?homeScreen():s==='intro'?introScreen():s==='nod'?nodScreen():s==='clues'?cluesScreen():s==='who'?whoScreen():s==='stats'?statsScreen():s==='needs'?needsScreen():s==='taste'?tasteScreen():s==='pickA'?pickScreen(0):s==='pickB'?pickScreen(1):s==='day'?dayScreen(ui.slot):reviewScreen()}
-function renderPlan(){document.body.classList.toggle('hometabs',ui.step==='home');document.body.classList.toggle('deep',['intro','nod','clues'].includes(ui.step));try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}renderWho();if(ui.step==='taste')bindSwipe()}
+ $('#who').innerHTML=s==='nut'?nutScreen():s==='home'?homeScreen():s==='intro'?introScreen():s==='nod'?nodScreen():s==='clues'?cluesScreen():s==='who'?whoScreen():s==='stats'?statsScreen():s==='needs'?needsScreen():s==='taste'?tasteScreen():s==='pickA'?pickScreen(0):s==='pickB'?pickScreen(1):s==='day'?dayScreen(ui.slot):reviewScreen()}
+function renderPlan(){document.body.classList.toggle('hometabs',ui.step==='home');document.body.classList.toggle('deep',['intro','nod','clues','nut'].includes(ui.step));try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}renderWho();if(ui.step==='taste')bindSwipe()}
 // ---------- shop ----------
 let shopDone={};try{shopDone=JSON.parse(localStorage.getItem('mpv2shop')||'{}')}catch(e){}
 function renderShop(){const locked=MEM.filter(([k])=>fam[k].locked&&fam[k].packs.every(Boolean));
@@ -2747,7 +2822,10 @@ document.addEventListener('change',e=>{const t=e.target;
  if(t.dataset.add!==undefined&&t.value!==''){const pk=fam[cur].packs[+t.dataset.add],i=+t.value,ex=pk.items.find(a=>a[0]===i);if(ex)ex[1]=Math.min(ex[1]+1,MAXU[i]||9);else pk.items.push([i,1]);pk.edited=true;save(cur);renderWho();return}
  if(t.id==='avoidcb'&&ui.swap){const m=fam[cur],x=ui.swap.res.x;m.avoid=(m.avoid||[]).filter(a=>a!==x);if(t.checked)m.avoid.push(x);save(cur);ui.swap.res=swapOptions(cur,m.packs[ui.swap.slot].items,ui.swap.row);renderWho();return}
  if(t.dataset.shop!==undefined){shopDone[t.dataset.shop]=t.checked;try{localStorage.setItem('mpv2shop',JSON.stringify(shopDone))}catch(e){}t.closest('label').classList.toggle('done',t.checked)}});
-document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,m=fam[cur];
+document.addEventListener('click',e=>{const b=e.target.closest('button,[data-nut]');if(!b)return;const d=b.dataset,m=fam[cur];
+ if(d.nut!==undefined){if(ui.step!=='nut')ui.nback={step:ui.step,iq:ui.iq};ui.nj=+d.nut;ui.step='nut';ui.ndeep=false;renderPlan();window.scrollTo(0,0);return}
+ if(d.nutback){const nb=ui.nback||{step:'home'};ui.step=nb.step;if(nb.iq!=null)ui.iq=nb.iq;renderPlan();window.scrollTo(0,0);return}
+ if(d.ndeep){ui.ndeep=!ui.ndeep;renderPlan();return}
  if(d.say){try{const u=new SpeechSynthesisUtterance(d.say);u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(_){}return}
  if(d.stp){const f=d.stp,[lo,hi,st0]=STP[f],inp=document.getElementById('f_'+f),st=KIDKEYS.has(cur)?st0:({age:35,ft:5,inch:6,lb:150}[f]??st0);let v=inp.value===''?st:Math.min(hi,Math.max(lo,(+inp.value||0)+(+d.dd)));inp.value=v;inp.dispatchEvent(new Event('input',{bubbles:true}));return}
  if(d.mem){cur=d.mem;ui.swap=null;ui.editing={};ui.more={};ui.repick=false;ui.step=nextStep(cur);saveLocal();if(location.hash!=='#plan'&&location.hash!==''){location.hash='#plan'}else renderPlan();window.scrollTo(0,0);return}
@@ -2829,7 +2907,7 @@ new MutationObserver(()=>{const g=document.querySelector('.asmg:not([data-done])
  const F=document.createElement('div');F.className='bubbles bubbles-f';F.setAttribute('aria-hidden','true');for(let k=0;k<44;k++){const b=document.createElement('i');const s=5+Math.random()*(k<8?50:20);if(k<8)b.className='irid';b.style.cssText=`left:${Math.random()*100}%;width:${s}px;height:${s}px;animation-duration:${8+Math.random()*12}s;animation-delay:${-Math.random()*20}s;--sway:${(Math.random()*80-40).toFixed(0)}px`;F.appendChild(b)}document.body.appendChild(F)})();
 const NB_STAR=`<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 34c-4-1-6 2-5 4M56 34c4-1 6 2 5 4" stroke="#0b2545" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M32 4l8.2 16.6 18.3 2.7-13.2 12.9 3.1 18.2L32 45.8l-16.4 8.6 3.1-18.2L5.5 23.3l18.3-2.7z" fill="#ffd400" stroke="#0b2545" stroke-width="3" stroke-linejoin="round"/><circle cx="26.5" cy="29" r="2.6" fill="#0b2545"/><circle cx="37.5" cy="29" r="2.6" fill="#0b2545"/><path d="M26 35.5q6 5.5 12 0" stroke="#0b2545" stroke-width="2.8" fill="none" stroke-linecap="round"/><circle cx="22.5" cy="34" r="2.4" fill="#ff8fb8"/><circle cx="41.5" cy="34" r="2.4" fill="#ff8fb8"/></svg>`;
 const NB_IC={"case": "<svg viewBox=\"0 0 24 24\"><path d=\"M13.5 1.5 4 13.5h6.2L8.8 22.5 20 9.6h-6.5z\" fill=\"#fff35a\" stroke=\"#fff\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/></svg>", "lindsay": "<svg viewBox=\"0 0 24 24\"><path d=\"M12 7.5C10 3.4 3.6 1.8 2.4 5c-1 2.7 1.6 6 5 6.6-3 .7-4.6 3.6-3 6 1.7 2.6 5.8 1 7.6-3.3 1.8 4.3 5.9 5.9 7.6 3.3 1.6-2.4 0-5.3-3-6 3.4-.6 6-3.9 5-6.6C20.4 1.8 14 3.4 12 7.5z\" fill=\"#ff9ad6\" stroke=\"#fff\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><path d=\"M12 7v13\" stroke=\"#fff\" stroke-width=\"1.6\" stroke-linecap=\"round\"/></svg>", "van": "<svg viewBox=\"0 0 24 24\"><path d=\"M20.5 8.5C18.6 4.4 13.4 2.6 9 4.6 4.2 6.8 2.3 12.4 4.6 17c2.4 4.6 8.4 5.6 11.6 2.2-3.6.9-7-1-7.6-4.4-.6-3.3 1.7-6.4 5-6.6 2.6-.2 4.4 1 5.6 2.8z\" fill=\"#7fe3ff\" stroke=\"#fff\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/></svg>", "dean": "<svg viewBox=\"0 0 24 24\"><path d=\"M21.5 2.5 9.6 10.4a6 6 0 1 0 4 4z\" fill=\"#ffd23a\" stroke=\"#fff\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><circle cx=\"9.5\" cy=\"14.5\" r=\"3.4\" fill=\"#fff6c8\"/></svg>"};
-function navTabs(step,cur,MEM,AV){requestAnimationFrame(()=>requestAnimationFrame(alignTabs));setTimeout(alignTabs,400);const n=document.querySelector('.namebar');if(!n)return;const home=['home','intro','nod','clues','who'].includes(step);
+function navTabs(step,cur,MEM,AV){requestAnimationFrame(()=>requestAnimationFrame(alignTabs));setTimeout(alignTabs,400);const n=document.querySelector('.namebar');if(!n)return;const home=['home','intro','nod','clues','who','nut'].includes(step);
  n.innerHTML=`<button class="nb-tab nb-home${home?' on':''}" data-step="home" aria-label="Home" title="Home">${NB_STAR}</button>`+MEM.map(([k,nm])=>{const on=!home&&cur===k;return `<span class="nb-wrap${on?' on':''}" style="--c:${(AV[k]||['#777'])[0]}"><button class="nb-tab nb-${k}" data-mem="${k}" aria-label="${nm}'s power packs" title="${nm}'s power packs"><span class="nb-ic">${NB_IC[k]||''}</span><span class="nb-nm"><b>${nm[0]}</b>MORTON</span></button>${on?`<button class="nb-x" data-step="home" aria-label="Close ${nm}'s page" title="Back to home">×</button>`:''}</span>`}).join('')}
 document.addEventListener('click',e=>{if(e.target.closest('.namebar button')&&location.hash&&location.hash!=='#plan'){history.replaceState(null,'','#plan');window.dispatchEvent(new HashChangeEvent('hashchange'))}},true);
 
