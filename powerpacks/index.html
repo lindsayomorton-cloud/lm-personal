@@ -1076,6 +1076,122 @@ body.bare #who .homeE{background:none!important;box-shadow:none!important;paddin
 .iq-card .iq-pp.np small{font-size:14px!important;color:#1d3a5c}
 .np-pack{grid-area:p;margin:4px 0 0!important;font-size:13.5px!important;font-weight:700;color:#2a7a00;line-height:1.35}
 .np-pack .ico{width:15px;height:15px;vertical-align:-3px}
+
+/* how-it-works player */
+.play{display:flex;align-items:center;justify-content:center;gap:8px;margin:10px auto 4px;min-height:52px;padding:0 26px;border-radius:999px;border:0;background:linear-gradient(180deg,#d8ff3d,#8fe000);color:#0b2545;font:inherit;font-weight:900;font-size:18px;box-shadow:0 4px 0 #4c8a00,0 8px 18px rgba(95,200,0,.35);cursor:pointer}
+.play:disabled{opacity:.55;cursor:default}
+.play .ico{width:20px;height:20px}
+.cmx li{cursor:pointer;transition:transform .35s ease,opacity .35s ease,filter .35s ease}
+.playing .cmx li{opacity:.35;filter:saturate(.5)}
+.playing .cmx li.past{opacity:.75;filter:none}
+.cmx li.cur{opacity:1!important;filter:none!important;transform:scale(1.06)}
+.cmx li.cur .cf{box-shadow:0 0 0 4px #d8ff3d,0 10px 24px rgba(11,37,69,.22)}
+.cmx li.cur p{background:linear-gradient(transparent 55%,#e9ff8a 55%)}
+.tryit.glow{animation:tryglow 1.2s ease 2}
+@keyframes tryglow{50%{box-shadow:0 0 0 6px #ffd400,0 0 28px rgba(255,212,0,.7)}}
+.an{transform-box:fill-box;transform-origin:center}
+.cmx li.cur .an.slide{animation:anSlide .7s cubic-bezier(.3,1.4,.5,1) both}
+.cmx li.cur .an.drop{animation:anDrop .7s cubic-bezier(.3,1.5,.5,1) both}
+.cmx li.cur .an.fade{animation:anFade .6s ease both}
+.cmx li.cur .an.pop{animation:anPop .6s cubic-bezier(.3,1.6,.5,1) both}
+.cmx li.cur .an.pulse{animation:anPulse 1s ease-in-out 3}
+.cmx li.cur .an.flash{animation:anFlash .5s ease-in-out 5}
+.cmx li.cur .an.bob{animation:anBob .6s ease-in-out 5}
+.cmx li.cur .an.shake{animation:anShake .35s ease-in-out 6}
+.cmx li.cur .an.chase{animation:anChase 1.6s ease-in-out both}
+.cmx li.cur .an.drive{animation:anDrive 2.4s ease-in-out both}
+.cmx li.cur .an.zip{animation:anZip 1s ease-in-out 3}
+.cmx li.cur .an.spin{animation:anSpin 3s linear}
+.cmx li.cur .an.beat{animation:anBeat .8s ease-in-out 4}
+.cmx li.cur .an.sweep{animation:anSweep .5s ease-in-out 6}
+.cmx li.cur .an.draw{stroke-dasharray:1;animation:anDraw 1.6s ease both}
+.cmx li.cur .an.d1{animation-delay:.35s}.cmx li.cur .an.d2{animation-delay:.7s}
+@keyframes anSlide{from{transform:translateX(-40px);opacity:0}to{transform:none;opacity:1}}
+@keyframes anDrop{from{transform:translateY(-30px);opacity:0}to{transform:none;opacity:1}}
+@keyframes anFade{from{opacity:0}to{opacity:1}}
+@keyframes anPop{from{transform:scale(.3);opacity:0}to{transform:none;opacity:1}}
+@keyframes anPulse{50%{transform:scale(1.08)}}
+@keyframes anFlash{50%{opacity:.15;transform:scale(1.25)}}
+@keyframes anBob{50%{transform:translateY(-6px)}}
+@keyframes anShake{25%{transform:translateX(-4px) rotate(-6deg)}75%{transform:translateX(4px) rotate(6deg)}}
+@keyframes anChase{from{transform:translateX(-24px)}to{transform:translateX(10px)}}
+@keyframes anDrive{from{transform:translateX(-70px)}to{transform:translateX(40px)}}
+@keyframes anZip{0%{transform:translateX(-26px);opacity:0}50%{opacity:1}100%{transform:translateX(26px);opacity:0}}
+@keyframes anSpin{to{transform:rotate(180deg)}}
+@keyframes anBeat{0%,100%{transform:scale(1)}20%{transform:scale(1.18)}40%{transform:scale(.95)}}
+@keyframes anSweep{50%{transform:rotate(-14deg) translateX(-4px)}}
+@keyframes anDraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){.cmx li.cur .an{animation:none!important}.cmx li.cur{transform:none}}
+
+/* power badges on food tiles */
+.fpw{position:absolute;top:6px;right:6px;display:flex;gap:3px;z-index:2;pointer-events:none}
+.fpw .pic{font-size:20px;box-shadow:0 2px 6px rgba(11,37,69,.3),inset 0 -2px 4px rgba(0,0,0,.15)}
+.ft-sm .fpw .pic{font-size:15px}
+.kp-f,.ft-f{position:relative}
+.rk-h .pic{font-size:16px;margin-right:2px}
+.edu-r b .pic{font-size:16px;margin-right:4px}
+/* celebration */
+.celeb{position:relative;text-align:center;padding:10px 0 4px;overflow:visible}
+.celeb-glow{position:absolute;left:50%;top:170px;width:min(520px,110vw);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,244,150,.95) 0%,rgba(216,255,61,.55) 30%,rgba(127,214,255,.25) 55%,rgba(255,255,255,0) 70%);animation:cGlow 2.4s ease-in-out infinite;pointer-events:none;z-index:0}
+.celeb-ring{position:relative;z-index:1;width:min(320px,80vw);aspect-ratio:1;margin:0 auto 8px;--r:calc(min(320px,80vw)*.39)}
+.cr-s{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(calc(var(--k)*51.43deg)) translateY(calc(var(--r)*-1)) rotate(calc(var(--k)*-51.43deg))}
+.cr-i{display:block;font-size:clamp(40px,11vw,54px);animation:cPop .55s cubic-bezier(.3,1.7,.5,1) both,cShine 2.4s ease-in-out infinite;animation-delay:calc(var(--k)*.2s),calc(1.6s + var(--k)*.12s)}
+.cr-i .pic{box-shadow:0 0 0 4px #fff,0 0 22px 6px rgba(255,230,80,.85)}
+.celeb-core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:clamp(64px,18vw,92px);animation:cCore .8s cubic-bezier(.3,1.6,.5,1) 1.5s both}
+.celeb-core .pic{box-shadow:0 0 0 6px #fff,0 0 40px 14px rgba(255,212,0,.9);animation:cGlowPic 1.6s ease-in-out 2.3s infinite}
+.celeb-h{position:relative;z-index:1;font-size:clamp(34px,5vw,52px)!important;animation:cUp .6s ease 1.9s both;text-shadow:0 2px 0 #fff,0 0 24px rgba(255,255,255,.9)}
+.celeb-p{position:relative;z-index:1;animation:cUp .6s ease 2.3s both}
+.spk{position:absolute;z-index:1;color:#ffd400;font-size:22px;animation:cTw 1.8s ease-in-out var(--d) infinite;opacity:0;filter:drop-shadow(0 0 6px #fff6a0)}
+.celeb-nav{animation:cUp .5s ease 3s both}
+@keyframes cGlow{50%{transform:translate(-50%,-50%) scale(1.08);opacity:.85}}
+@keyframes cPop{from{transform:scale(0) rotate(-40deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes cShine{50%{filter:brightness(1.2) drop-shadow(0 0 10px #fff6a0)}}
+@keyframes cCore{from{transform:translate(-50%,-50%) scale(0);opacity:0}to{transform:translate(-50%,-50%) scale(1);opacity:1}}
+@keyframes cGlowPic{50%{box-shadow:0 0 0 6px #fff,0 0 60px 22px rgba(255,212,0,1)}}
+@keyframes cUp{from{transform:translateY(16px);opacity:0}to{transform:none;opacity:1}}
+@keyframes cTw{0%,100%{opacity:0;transform:scale(.4) rotate(0)}50%{opacity:1;transform:scale(1.1) rotate(45deg)}}
+@media(prefers-reduced-motion:reduce){.celeb *,.celeb-nav{animation:none!important;opacity:1!important}}
+
+/* nameplates */
+.avatar.plate{flex:none;border-radius:10px;box-shadow:0 3px 8px rgba(11,37,69,.18)}
+.hav-row{display:flex;flex-wrap:wrap;justify-content:center;gap:8px!important}
+body.bare #who .who-av,.who-av{width:auto!important;min-width:0!important;height:auto!important;aspect-ratio:auto!important;border-radius:14px!important;padding:6px 14px 6px 12px!important;display:inline-flex!important;align-items:baseline;gap:8px;background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,0) 50%),var(--c)!important;color:var(--tc)!important;font-size:clamp(26px,3.4vw,34px)!important;font-weight:900;line-height:1.1;box-shadow:0 4px 10px rgba(11,37,69,.18),inset 0 -2px 4px rgba(0,0,0,.12)!important}
+.who-av i{font-style:normal;font-size:.5em;letter-spacing:.16em;color:#fff;opacity:.2;font-weight:900}
+.iq-pp .plate{grid-area:a}
+
+/* intro screen 1: food -> pack -> powers */
+.pp-h{max-width:640px;margin:6px auto 18px!important}
+.pp-eq{display:flex;align-items:center;justify-content:center;gap:10px;margin:0 auto 18px;max-width:760px}
+.pp-col{display:grid;justify-items:center;gap:8px}
+.pp-col small{font-size:clamp(13px,1.4vw,15px);font-weight:900;color:#0b2545;letter-spacing:.02em}
+.pp-foods{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;width:clamp(120px,17vw,170px)}
+.pp-foods span{animation:ppIn .5s cubic-bezier(.3,1.5,.5,1) both;animation-delay:calc(var(--k)*.12s)}
+.pp-img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;border:2.5px solid #fff;box-shadow:0 4px 10px rgba(11,37,69,.18);display:block}
+.pp-arr{width:clamp(36px,5vw,60px);flex:none}
+.pp-arr path:first-child{animation:ppDash 1s linear infinite}
+.pp-box{display:grid;justify-items:center;gap:6px;padding:18px 16px;border-radius:26px;background:linear-gradient(180deg,#fffbe0,#fff1a8);border:3px solid #fff;box-shadow:0 0 0 3px #ffd400,0 0 30px rgba(255,212,0,.75);animation:ppGlow 1.8s ease-in-out 1s infinite}
+.pp-box b{font-size:clamp(15px,1.7vw,19px);font-weight:900;letter-spacing:.12em;line-height:1.1;color:#0b2545;text-align:center}
+.pp-zap{font-size:clamp(40px,5vw,54px)}
+.pp-pows{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.pp-pows span{font-size:clamp(28px,3.4vw,36px);filter:grayscale(1);opacity:.35;animation:ppOn .5s ease both;animation-delay:calc(1.3s + var(--k)*.18s)}
+.pp-pows span:last-child{grid-column:1/-1;justify-self:center}
+@keyframes ppIn{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
+@keyframes ppDash{to{stroke-dashoffset:-13}}
+@keyframes ppGlow{50%{box-shadow:0 0 0 3px #ffd400,0 0 46px rgba(255,212,0,1)}}
+@keyframes ppOn{to{filter:none;opacity:1;transform:scale(1.06)}}
+@media(max-width:560px){
+ .pp-eq{flex-direction:column;gap:4px}
+ .pp-arr{transform:rotate(90deg);width:34px;margin:-4px 0}
+ .pp-foods{grid-template-columns:repeat(6,1fr);width:min(320px,86vw);gap:4px}
+ .pp-pows{grid-template-columns:repeat(7,1fr);gap:4px}.pp-pows span:last-child{grid-column:auto}
+ .pp-pows span{font-size:30px}
+ .pp-box{grid-auto-flow:column;align-items:center;padding:10px 18px}
+ .pp-box b br{display:none}
+}
+@media(prefers-reduced-motion:reduce){.pp-eq *{animation:none!important}.pp-pows span{filter:none;opacity:1}}
+/* taste card edu fit on phones */
+.edu{box-sizing:border-box;width:min(440px,100%)!important;max-width:100%}
+@media(max-width:560px){.pp-arr{margin:2px 0!important}.pp-yp{display:none}.pp-eq{gap:8px}}
 </style>
 </main>
 
@@ -1164,9 +1280,10 @@ if(!HOSTED)try{const u=window.claude&&window.claude.use&&window.claude.use('db')
 
 // ---------- suggestions ----------
 function band(m){const a=+m.age;return !a?null:a<9?'4-8':'9-13'}
+const BANNED=new Set(F.map((f,i)=>/ground beef/i.test(f.n)?i:-1).filter(i=>i>=0));
 function suggestions(k,slot){const m=fam[k],kid=isKid(k,m),b=band(m),other=m.packs[1-slot],av=new Set(m.avoid||[]);
  let pool=P.filter(p=>kid?p.g==="Kids' favorites"&&(!b||p.s.includes('ages '+b))&&(!FAV.van.test(p.s)||k==='van'):p.g!=="Kids' favorites");
- const dis=new Set((m.dislikes||[]).filter(i=>!(kid&&PUSH.has(i)))),lik=new Set(m.likes||[]);pool=pool.filter(p=>(!other||other.id!==p.id)&&!p.it.some(([i])=>av.has(i)));{const ok=pool.filter(p=>!p.it.some(([i])=>dis.has(i)));if(ok.length>=3)pool=ok}
+ const dis=new Set((m.dislikes||[]).filter(i=>!(kid&&PUSH.has(i)))),lik=new Set(m.likes||[]);pool=pool.filter(p=>(!other||other.id!==p.id)&&!p.it.some(([i])=>av.has(i)||BANNED.has(i)));{const ok=pool.filter(p=>!p.it.some(([i])=>dis.has(i)));if(ok.length>=3)pool=ok}
  const fav=FAV[k];
  const sc=p=>{const r=check(m,p.it);let s=(r.short.length+r.over.length)*1000+p.n*80+p.k/10;if(fav&&[...lik].some(i=>i>=0&&F[i]&&fav.test(F[i].n))&&fav.test(p.s+p.it.map(([i])=>F[i].n).join(' ')))s-=600;if(p.it.some(([i])=>/Goose|Duck/.test(F[i].n)))s-=250;s-=(kid?450:140)*p.it.filter(([i])=>lik.has(i)).length;{const lv=new Set(m.loves||[]);s-=3000*p.it.filter(([i])=>lv.has(i)).length}if(other){const os=new Set(other.items.map(([i])=>i));s+=90*p.it.filter(([i])=>os.has(i)&&i!==SALT&&!EGGS.has(i)).length}s+=900*p.it.filter(([i])=>dis.has(i)).length;if(k==='dean'&&!kid)s+=0;return s};
  let ranked=pool.map(p=>[sc(p),p]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);{const lv=new Set(m.loves||[]);if(lv.size){const orb=ranked.filter(p=>p.it.some(([i])=>lv.has(i)));if(orb.length>=2)ranked=orb}}
@@ -1189,7 +1306,7 @@ function swapOptions(k,items,row){const m=fam[k];const [x,qx]=items[row],d=DRI[g
  const role=F[x].v.map((v,j)=>[v*qx/d[j],j]).filter(a=>a[0]>=.12).sort((a,b)=>b[0]-a[0]).slice(0,3).map(a=>a[1]);
  const res={x,qx,role,gaps,base:baseItems,remove:meets(m,base,ala0),fewer:null,opts:[]};
  for(let q=qx-1;q>=1;q--){if(meets(m,addTo(base,x,q),ala0))res.fewer=q;else break}
- const avoid=new Set([...(isKid(k,m)?[SOY]:[WHOLE]),...(m.avoid||[]),...(m.dislikes||[]).filter(i=>!(isKid(k,m)&&PUSH.has(i)))]);if(isKid(k,m))NOKID.forEach(i=>avoid.add(i));if(k!=='van')F.forEach((f,i)=>{if(/Salmon/.test(f.n))avoid.add(i)});F.forEach((f,i)=>{if((/oil$/i.test(f.n)&&!/oil$/i.test(F[x].n))||(!isKid(k,m)&&/brownie|nugget/i.test(f.n))||/Quail/.test(f.n)||/Pumpkin purée|Lichen|buckthorn|Acerola|Golden berr|Gooseberr|currant|Elderberr|Baobab|Red palm|Wheat germ/i.test(f.n))avoid.add(i)});
+ const avoid=new Set([...(isKid(k,m)?[SOY]:[WHOLE]),...(m.avoid||[]),...(m.dislikes||[]).filter(i=>!(isKid(k,m)&&PUSH.has(i)))]);BANNED.forEach(i=>avoid.add(i));if(isKid(k,m))NOKID.forEach(i=>avoid.add(i));if(k!=='van')F.forEach((f,i)=>{if(/Salmon/.test(f.n))avoid.add(i)});F.forEach((f,i)=>{if((/oil$/i.test(f.n)&&!/oil$/i.test(F[x].n))||(!isKid(k,m)&&/brownie|nugget/i.test(f.n))||/Quail/.test(f.n)||/Pumpkin purée|Lichen|buckthorn|Acerola|Golden berr|Gooseberr|currant|Elderberr|Baobab|Red palm|Wheat germ/i.test(f.n))avoid.add(i)});
  const room=i=>MAXU[i]-(have[i]||0);
  const cand=F.map((_,i)=>i).filter(i=>i!==x&&!avoid.has(i)&&(i!==SALT||gaps.includes(22))&&(i!==D3||gaps.includes(2))&&room(i)>0);
  const singles=[];for(const c of cand)for(let q=1;q<=room(c);q++){if(meets(m,addTo(base,c,q),ala0)){singles.push([[c,q]]);break}}
@@ -1221,7 +1338,7 @@ function formHtml(m){return `<div class="form one">
  <button class="btn pri go" data-done-form="1" ${hasStats(m)?'':'disabled'}>Next</button></div>`}
 const back=(to,t)=>{const s=ui.step==='day'?'review':ui.step==='needs'?'stats':ui.step,i=STEPS.findIndex(x=>x[0]===s);return `<div class="backrow"><button class="back" data-step="${to}">← ${t}</button><span></span></div>`};
 const AV={case:['#f7ec1b','C','#1a1a1a'],lindsay:['#ff3fa4','L'],van:['#1e90ff','V'],dean:['#ff7a00','D']};
-const av=(k,s=36)=>{const [c,l,tc='#fff']=AV[k]||['#777','?'];return `<svg class="avatar" width="${s}" height="${s}" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="18" fill="${c}"/><text x="18" y="18" dy=".35em" font-size="19" font-weight="800" fill="${tc}" text-anchor="middle" font-family="Figtree,sans-serif">${l}</text></svg>`};
+const av=(k,s=36)=>{const [c,l,tc='#fff']=AV[k]||['#777','?'];return `<svg class="avatar plate" width="${Math.round(s*3.2)}" height="${s}" viewBox="0 0 115 36" aria-hidden="true"><defs><linearGradient id="pg${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><rect x="1" y="1" width="113" height="34" rx="10" fill="${c}" stroke="rgba(11,37,69,.25)" stroke-width="1"/><rect x="3" y="3" width="109" height="16" rx="8" fill="url(#pg${k})"/><text x="16" y="18" dy=".36em" font-size="21" font-weight="900" fill="${tc}" text-anchor="middle" font-family="Figtree,sans-serif">${l}</text><text x="30" y="18" dy=".36em" font-size="14" font-weight="900" letter-spacing="2.4" fill="#fff" fill-opacity=".2" font-family="Figtree,sans-serif">MORTON</text></svg>`};
 const EXOTIC=/mulberr|golden berr|passion|currant|gooseberr|guava|acerola|pomegranate|papaya|cantaloupe|fig|prune|apricot|medjool|elderberr|baobab|buckthorn/i;
 function kswPanel(slot,p){const r=ui.ksw.res,x=p.it[ui.ksw.row][0];const opts=r.opts.slice(0,3);
  return `<div class="ksw"><b>Instead of ${esc(isKid(cur,fam[cur])?kidName(F[x].d[3]||F[x].n):(F[x].d[3]||F[x].n).replace(/^fortified /,''))}, try:</b><div class="ksw-o">${r.remove?`<button class="ksw-b" data-kso="rm"><span class="ksw-p th-e">✕</span><span>Just skip it</span></button>`:''}${opts.map((o,j)=>`<button class="ksw-b" data-kso="${j}"><span class="ksw-ps">${o.map(([f])=>thumb(f,'ksw-p')).join('')}</span><span>${o.map(([f,q])=>esc(isKid(cur,fam[cur])?kidName(label(f,q)):label(f,q))).join(' + ')}</span></button>`).join('')||'<p>No easy swap for this one.</p>'}</div></div>`}
@@ -1276,7 +1393,7 @@ function kidPickScreen(slot){const k=cur,m=fam[k],n=esc(m.name),b=baseline(m),ke
  return `${back(m.packs.every(Boolean)?'review':'who',m.packs.every(Boolean)?'Back to plan':'Family')}
  <h1 class="stepH">${KID?`${n}, pick your ${slot?'second':'first'} pack`:`Pick ${n}'s ${slot?'second':'first'} pack`}</h1>${k===BURGER.k?`<div class="bd-row"><button class="bd-tog${bd?' on':''}" data-burger="${slot}" aria-pressed="${!!bd}"><img src="img/burger.jpg" alt="">${bd?'Burger day: ON':'Burger day?'}</button>${bd?`<span class="bd-note">Lighter packs with less protein, so there's room for a burger.</span>`:''}</div>`:''}
  <div class="kp"><div class="kp-top"><b>${esc(title(p,KID))}</b><span>${j+1} of ${deck.length}</span></div>
- ${KID?'':'<p class="nleg">% = how much of the day\'s need each food covers</p>'}<div class="kp-foods">${it.map(([i,t])=>{const row=i>=0?p.it.findIndex(a=>a[0]===i):-1,on=ui.ksw&&ui.ksw.pid===p.id&&ui.ksw.row===row;const lvT=i>=0?(m.loves||[]).includes(i):i===-1?[...EGGS].some(x=>(m.loves||[]).includes(x)):i===-2?[...MILK].some(x=>(m.loves||[]).includes(x)):false;const gi=i===-1?p.it.filter(([x])=>EGGS.has(x)):i===-2?p.it.filter(([x])=>MILK.has(x)):p.it.filter(([x])=>x===i);return `<div class="kp-f${on?' on':''}${lvT?' kp-love':''}">${thumb(i,'kp-p')}<span>${esc(t)}</span>${nutChips(gi,m,3)}${row>=0?`<button class="kswb fswap${on||EXOTIC.test(F[i].n)?' show':''}" data-ksw="${slot},${p.id},${row}">${on?'Close':`${svgI('swap')} Find swap`}</button>`:''}</div>`}).join('')}</div>${ui.ksw&&ui.ksw.pid===p.id?kswPanel(slot,p):''}
+ ${KID?'':'<p class="nleg">% = how much of the day\'s need each food covers</p>'}<div class="kp-foods">${it.map(([i,t])=>{const row=i>=0?p.it.findIndex(a=>a[0]===i):-1,on=ui.ksw&&ui.ksw.pid===p.id&&ui.ksw.row===row;const lvT=i>=0?(m.loves||[]).includes(i):i===-1?[...EGGS].some(x=>(m.loves||[]).includes(x)):i===-2?[...MILK].some(x=>(m.loves||[]).includes(x)):false;const gi=i===-1?p.it.filter(([x])=>EGGS.has(x)):i===-2?p.it.filter(([x])=>MILK.has(x)):p.it.filter(([x])=>x===i);return `<div class="kp-f${on?' on':''}${lvT?' kp-love':''}">${thumb(i,'kp-p')}${powBadges(gi,m)}<span>${esc(t)}</span>${nutChips(gi,m,3)}${row>=0?`<button class="kswb fswap${on||EXOTIC.test(F[i].n)?' show':''}" data-ksw="${slot},${p.id},${row}">${on?'Close':`${svgI('swap')} Find swap`}</button>`:''}</div>`}).join('')}</div>${ui.ksw&&ui.ksw.pid===p.id?kswPanel(slot,p):''}
  ${(()=>{const lv=new Set(m.loves||[]);const L2=[...new Set(p.it.filter(([i])=>lv.has(i)).map(([i])=>EGGS.has(i)&&KID?'eggs':MILK.has(i)&&KID?'milk':(KID?kidName(F[i].d[3]||F[i].n):F[i].d[3]||F[i].n)))];return L2.length?`<div class="kp-star"><span>${svgI('star','fill')}</span>Built around ${esc(L2.join(', ').replace(/, ([^,]*)$/,' & $1'))}</div>`:''})()}
  ${thermos(p.it,m,false)}
  ${KID?'':`<div class="kp-cal"><b>${p.k.toLocaleString()} cal</b> · <span>${left>=0?left.toLocaleString()+' cal room to explore':Math.abs(left).toLocaleString()+' over'}</span> · <span>about ${protOf(p.it)} g protein</span></div>`}${mealsHtml(p.it,m,bd)}</div>
@@ -1294,8 +1411,11 @@ const FUN=[[/^Eggland|egg$/i,'Eggs have almost every vitamin your body needs to 
 const baseOf=f=>f===-1?F.findIndex(x=>/^Eggland/.test(x.n)):f===-2?WHOLE:f===PBJ?F.findIndex(x=>x.n==='Peanut butter'):TSI(f)?TOFU:f;
 function eduHtml(f,m){const i=baseOf(f);if(i==null||i<0||!F[i])return '';const kid=isKid(cur,m),top=nutTop([[i,1]],m,2),fn=FUN.find(([r])=>r.test(F[i].n)),fact=fn?(kid?fn[1]:fn[2]):'';
  const serv=f===-1?'1 egg':f===-2?'1 cup of milk':f===PBJ?'2 tbsp peanut butter':TSI(f)?'½ cup tofu':label(i,1);
- const row=([j,p])=>`<div class="edu-r"><b>${kid?KN[j].replace(/^./,c=>c.toUpperCase()):KS[j]}${kid?'':` <em>${p}%</em>`}</b><span>${esc(WHY[j][kid?0:1])}</span></div>`;const more=top.slice(fact?0:1);
+ const row=([j,p])=>`<div class="edu-r"><b>${POWS[powOf(j)][0]} ${kid?KN[j].replace(/^./,c=>c.toUpperCase()):KS[j]}${kid?'':` <em>${p}%</em>`}</b><span>${esc(WHY[j][kid?0:1])}</span></div>`;const more=top.slice(fact?0:1);
  return `<div class="edu">${kid?sayBtn('taste'):''}${fact?`<p class="edu-f">${esc(fact)}</p>`:top[0]?row(top[0]):''}${more.length?`<details><summary>${kid?'What\'s inside?':'Nutrients'} ▾</summary>${more.map(row).join('')}${kid?'':`<p class="edu-s">Per ${esc(serv)} · % of a day</p>`}</details>`:''}</div>`}
+function powBadges(items,m,n=2){const d=DRI[group(m)];if(!d||!items||!items.length)return '';const t=Array(25).fill(0);items.forEach(([i,q])=>{if(F[i])for(let j=0;j<25;j++)t[j]+=F[i].v[j]*q});
+ const sc=POWS.map((p,k)=>[k,Math.max(...p[4].map(j=>d[j]?t[j]/d[j]:0))]).filter(x=>x[1]>=.2).sort((a,b)=>b[1]-a[1]).slice(0,n);
+ return sc.length?`<span class="fpw" title="Charges ${sc.map(x=>POWS[x[0]][1]).join(' and ')}">${sc.map(x=>POWS[x[0]][0]).join('')}</span>`:''}
 const nutChips=(items,m,n=3)=>{const kd=isKid(cur,m);if(kd)return '';const t=nutTop(items,m,n);return t.length?`<span class="nchips" tabindex="0"><i>${KS[t[0][0]]} ${t[0][1]}%</i>${t.length>1?`<u>+${t.length-1}</u>`:''}<span class="npop">${t.map(([j,p])=>`<span><b>${KS[j]} ${p}%</b> ${esc(WHY[j][kd?0:1])}</span>`).join('')}</span></span>`:''};
 const SEG=['#ff7a00','#1e90ff','#ff3fa4','#8fd400','#9b5cff','#00b8a9','#ffb800','#e5484d','#3a5ba0','#7a4a2a'];
 const shortN=(i,kid)=>{const n=F[i].d[2]||F[i].n;return (kid?kidName(n):n).replace(/ \(.*?\)/g,'').replace(/^./,c=>c.toUpperCase())};
@@ -1337,7 +1457,7 @@ function thermos(items,m,open){const g=group(m),d=DRI[g],u=ulOf(g)||{};if(!d)ret
  const rows=rk.map((r,n)=>{const j=r.j,src=items.map(([i,q],k)=>({k,i,p:d[j]?F[i].v[j]*q/d[j]*100:0})).filter(x=>x.p>=1).sort((a,b)=>b.p-a.p);let bw=0;
   const bar=src.map(x=>{const w=Math.max(0,Math.min(x.p/3,100-bw));bw+=w;return w>0?`<i style="width:${w}%;background:${col(x.k)}"></i>`:''}).join('');
   const over=u[j]!=null&&r.v>u[j];
-  return `<div class="rk${r.p<100?' short':''}${over?' over':''}" title="${esc(WHY[j][kid?0:1])}"><span class="rk-n">${n+1}</span><div class="rk-m"><div class="rk-h"><b>${NM(j)}</b><small>${GRP(j)}</small></div><div class="rk-bar">${bar}<s></s></div><p>${src.slice(0,3).map(x=>`<i style="background:${col(x.k)}"></i>${esc(shortN(x.i,kid))} ${Math.round(x.p)}%`).join(' · ')||'none in this pack'}</p></div><div class="rk-v"><em>${Math.round(r.p)}%</em><small>${fmt(r.v)} of ${fmt(d[j])} ${UN[j]}</small>${over?'<small class="ul">over limit</small>':r.p<100?`<small class="lf">${fmt(d[j]-r.v)} left</small>`:''}</div></div>`}).join('');
+  return `<div class="rk${r.p<100?' short':''}${over?' over':''}" title="${esc(WHY[j][kid?0:1])}"><span class="rk-n">${n+1}</span><div class="rk-m"><div class="rk-h">${POWS[powOf(j)][0]}<b>${NM(j)}</b><small>${GRP(j)}</small></div><div class="rk-bar">${bar}<s></s></div><p>${src.slice(0,3).map(x=>`<i style="background:${col(x.k)}"></i>${esc(shortN(x.i,kid))} ${Math.round(x.p)}%`).join(' · ')||'none in this pack'}</p></div><div class="rk-v"><em>${Math.round(r.p)}%</em><small>${fmt(r.v)} of ${fmt(d[j])} ${UN[j]}</small>${over?'<small class="ul">over limit</small>':r.p<100?`<small class="lf">${fmt(d[j]-r.v)} left</small>`:''}</div></div>`}).join('');
  const top3=rk.slice(0,3).map(r=>KS[r.j]).join(', '),low3=rk.slice(-3).reverse().map(r=>`${KS[r.j]} ${Math.round(r.p)}%`).join(', ');
  const rank=`<div class="rk-sum"><span>${svgI('dumbbell')} Strongest: <b>${top3}</b></span><span>${svgI('target')} Closest to the line: <b>${low3}</b></span></div><div class="rk-l">${rows}</div><p class="th-note">Ranked by % of ${kid?'your':'the'} day · bar line = 100% · colors = foods</p>`;
  if(kid)return `${powStrip(items,m)}<details class="thermo kpw"><summary>See what's inside each power</summary><div class="pw-g">${pw}</div>${cbh}</details>`;
@@ -1347,7 +1467,7 @@ function foodTiles(items,kid,cls='ft',slot){const out=[];if(kid){const e=eggCoun
  items.forEach(([i,q],row)=>{if((kid&&(EGGS.has(i)||MILK.has(i)||PUSH.has(i)))||i===SALT||i===D3)return;out.push([i,kid?kidName(label(i,q)):label(i,q)+(i===TOFU?` (${tStyles()})`:''),row])});
  const ex=items.filter(([i])=>i===SALT||i===D3).map(([i,q])=>label(i,q));
  const mm=fam[cur],grpItems=i=>i===-1?items.filter(([x])=>EGGS.has(x)):i===-2?items.filter(([x])=>MILK.has(x)):items.filter(([x],r)=>x===i);
- return `<div class="${cls}">${out.map(([i,t,row])=>`<div class="ft-f">${thumb(i,'ft-p')}<span>${esc(t)}</span>${nutChips(grpItems(i),mm,cls.includes('ft-sm')?2:3)}${slot!==undefined&&row!==undefined?`<button class="fswap${ui.swap&&ui.swap.slot===slot&&ui.swap.row===row?' show':''}" data-dsw="${slot},${row}">${ui.swap&&ui.swap.slot===slot&&ui.swap.row===row?'Close':`${svgI('swap')} Find swap`}</button>`:''}</div>`).join('')}</div>${ex.length?`<p class="ft-ex">+ ${esc(ex.join(' + '))}</p>`:''}`}
+ return `<div class="${cls}">${out.map(([i,t,row])=>`<div class="ft-f">${thumb(i,'ft-p')}${powBadges(grpItems(i),mm)}<span>${esc(t)}</span>${nutChips(grpItems(i),mm,cls.includes('ft-sm')?2:3)}${slot!==undefined&&row!==undefined?`<button class="fswap${ui.swap&&ui.swap.slot===slot&&ui.swap.row===row?' show':''}" data-dsw="${slot},${row}">${ui.swap&&ui.swap.slot===slot&&ui.swap.row===row?'Close':`${svgI('swap')} Find swap`}</button>`:''}</div>`).join('')}</div>${ex.length?`<p class="ft-ex">+ ${esc(ex.join(' + '))}</p>`:''}`}
 function calBar(kc,b){if(!b)return `<div class="cb-t"><b>${kc.toLocaleString()}</b> cal</div>`;const pct=Math.min(100,Math.round(kc/b*100)),over=kc>b;
  return `<div class="cb"><div class="cb-bar"><i style="width:${pct}%"></i></div><div class="cb-t"><span><b>${kc.toLocaleString()}</b> pack</span><span class="${over?'cb-over':'cb-free'}"><b>${Math.abs(b-kc).toLocaleString()}</b> ${over?'over':'room to explore'}</span></div></div>`}
 function daySum(slot){const m=fam[cur],pk=m.packs[slot],b=baseline(m),kc=kcalOf(pk.items),r=check(m,pk.items),src=PI[pk.id],n=r.short.length+r.over.length,KID=isKid(cur,m);const nos=[...new Set(pk.items.filter(([i])=>(m.dislikes||[]).includes(i)&&!(KID&&PUSH.has(i))).map(([i])=>F[i].d[3]||F[i].n))];
@@ -1392,7 +1512,7 @@ const thumb=(i,cls='th')=>{const s=pic(i);return s?`<img class="${cls}" src="${s
 const emo=i=>svgI('utensils');
 function tastePool(k){const m=fam[k],kid=isKid(k,m),b=band(m);const ps=P.filter(p=>kid?p.g==="Kids' favorites"&&(!b||p.s.includes('ages '+b))&&(!FAV.van.test(p.s)||k==='van'):p.g!=="Kids' favorites");
  const cnt={};ps.forEach(p=>p.it.forEach(([i])=>{if(i===SALT||i===D3)return;if(kid&&PUSH.has(i))return;const key=kid&&EGGS.has(i)?-1:kid&&MILK.has(i)?-2:i;cnt[key]=(cnt[key]||0)+1}));
- const out=Object.keys(cnt).map(Number).sort((a,b)=>cnt[b]-cnt[a]).slice(0,kid?6:10);const br=F.findIndex(f=>/brownie/i.test(f.n));if(TOFU>=0){const j=out.indexOf(TOFU);if(j>=0)out.splice(j,1)}out.splice(Math.min(3,out.length),0,...TS.map(t=>t[0]));if(kid)out.splice(Math.min(2,out.length),0,PBJ);{const force=['Strawberries','Cacao nibs',...(kid?['Black bean brownie','Broccoli','Green peas','Sweet corn','Apple','Watermelon','Pineapple','Banana','Fortified cereal','Lean ground beef','Chicken drumstick']:['Edamame','Pecans','Macadamias','Watermelon seeds'])];force.forEach((nm,j)=>{const sb=F.findIndex(f=>f.n===nm);if(sb>=0&&!out.includes(sb))out.splice(Math.min(6+j*(kid?1:2),out.length),0,sb)})}
+ const out=Object.keys(cnt).map(Number).filter(i=>!BANNED.has(i)).sort((a,b)=>cnt[b]-cnt[a]).slice(0,kid?6:10);const br=F.findIndex(f=>/brownie/i.test(f.n));if(TOFU>=0){const j=out.indexOf(TOFU);if(j>=0)out.splice(j,1)}out.splice(Math.min(3,out.length),0,...TS.map(t=>t[0]));if(kid)out.splice(Math.min(2,out.length),0,PBJ);{const force=['Strawberries','Cacao nibs',...(kid?['Black bean brownie','Broccoli','Green peas','Sweet corn','Apple','Watermelon','Pineapple','Banana','Fortified cereal','Chicken drumstick']:['Edamame','Pecans','Macadamias','Watermelon seeds'])];force.forEach((nm,j)=>{const sb=F.findIndex(f=>f.n===nm);if(sb>=0&&!out.includes(sb))out.splice(Math.min(6+j*(kid?1:2),out.length),0,sb)})}
  if(kid){const fv=FAV[k],front=out.filter(i=>i>=0&&(/brownie|nugget/i.test(F[i].n)||(fv&&fv.test(F[i].n))));const rest=out.filter(i=>!front.includes(i));front.sort((a,b)=>(/brownie/i.test(F[b].n)?1:0)-(/brownie/i.test(F[a].n)?1:0));return [...front,...rest]}return out}
 function tasteScreen(){const m=fam[cur],n=esc(m.name);if(!ui.tpool||ui.tpoolFor!==cur){ui.tpool=tastePool(cur);ui.tpoolFor=cur;ui.ti=0;ui.thist=[]}
  const pool=ui.tpool,i=ui.ti;
@@ -1476,7 +1596,7 @@ const WHAT=["A vitamin your body stores for later. Orange foods like carrots and
 const HERO=[13,1,14,24,0,16,23],PSHORT=['Bones','Germ Shield','Energy','Brain','Eyes','Heart','Tummy'];
 const badges=()=>{try{return JSON.parse(localStorage.getItem('pp-badges')||'[]')}catch(e){return[]}};
 const addBadge=pi=>{try{const b=new Set(badges());b.add(pi);localStorage.setItem('pp-badges',JSON.stringify([...b]))}catch(e){}};
-function kidFoods(){const fam1=new Set();P.filter(x=>/Kids|Strawberry|Family/i.test(x.g+' '+x.s)).forEach(x=>x.it.forEach(([i])=>fam1.add(i)));return [...fam1].filter(i=>F[i]&&!PUSH.has(i)&&!/oat milk|soy|orange juice|edamame|bread|oil|salt|lichen|liver|quail|goose|duck|buckthorn|baobab|acerola|elderberr|currant|gooseberr|golden|mulberr/i.test(F[i].n))}
+function kidFoods(){const fam1=new Set();P.filter(x=>/Kids|Strawberry|Family/i.test(x.g+' '+x.s)).forEach(x=>x.it.forEach(([i])=>fam1.add(i)));return [...fam1].filter(i=>F[i]&&!PUSH.has(i)&&!BANNED.has(i)&&!/oat milk|soy|orange juice|edamame|bread|oil|salt|lichen|liver|quail|goose|duck|buckthorn|baobab|acerola|elderberr|currant|gooseberr|golden|mulberr/i.test(F[i].n))}
 const kfn=i=>shortN(i,true).replace(/^Eggland's egg$/,'Eggs').replace(/ meat$/,'');
 function bestFor(j,n=3){const d=DRI['4-8'];return kidFoods().filter(i=>pic(i)).map(i=>[i,F[i].v[j]/d[j]]).sort((a,b)=>b[1]-a[1]).slice(0,n).map(x=>x[0])}
 function quizOpts(pi){const j=HERO[pi],d=DRI['4-8'],ok=kidFoods().filter(i=>pic(i)),right=bestFor(j,1)[0];const low=ok.filter(i=>F[i].v[j]/d[j]<0.08&&i!==right);const a=low[(pi*3)%Math.max(low.length,1)],b=low[(pi*5+2)%Math.max(low.length,1)];const o=[right,a,b===a?low[(pi*5+3)%low.length]:b].filter(x=>x!=null);return {right,o:pi%3===0?o:pi%3===1?[o[1],o[0],o[2]]:[o[1],o[2],o[0]]}}
@@ -1578,45 +1698,45 @@ const boneLab=(n,total)=>`${A.bone(18,22,124,66)}<g>${(()=>{let o='';for(let k=0
 const COMIC=[
  // 0 Strong Bones (calcium)
  {where:{label:[['bone','Your bones'],['teeth','Your teeth'],['blood','A little in your blood']],jars:[['In bones & teeth',99],['In your blood',1]],zoom:frame(boneLab(28,28),'#fff7e6'),zcap:'Inside a bone: calcium bricks!'},
-  how:[[frame(`${sc(30,62,1.45,A.milk(14,40))}${A.brick(64,34,15,10)}${A.brick(84,48,15,10)}${A.brick(66,62,15,10)}${A.arrow(88,84,112,84)}${A.bone(104,30,50,30)}`),'Milk brings calcium bricks.'],
-       [frame(boneLab(9,28)+A.brick(116,4,15,10)+A.arrow(124,16,110,34),'#fff7e6'),'Bricks stack on the bone\'s frame.'],
-       [frame(boneLab(28,28)+A.zap(146,18,.8),'#fff7e6'),'More bricks, stronger bones!']],
+  how:[[frame(`${sc(30,62,1.45,A.milk(14,40))}<g class="an slide">${A.brick(64,34,15,10)}</g><g class="an slide d1">${A.brick(84,48,15,10)}</g><g class="an slide d2">${A.brick(66,62,15,10)}</g><g class="an fade d2">${A.arrow(88,84,112,84)}</g>${A.bone(104,30,50,30)}`),'Milk brings calcium bricks.'],
+       [frame(boneLab(9,28)+'<g class="an drop">'+A.brick(116,4,15,10)+'</g>'+A.arrow(124,16,110,34),'#fff7e6'),'Bricks stack on the bone\'s frame.'],
+       [frame('<g class="an pulse">'+boneLab(28,28)+'</g><g class="an flash">'+A.zap(146,18,.8)+'</g>','#fff7e6'),'More bricks, stronger bones!']],
   tryit:'Press on your arm. That hard part is calcium!'},
  // 1 Germ Shield (vitamin C)
  {where:{label:[['blood','Your blood carries it'],['wbc','Germ fighters store it']],zoom:frame(`${A.road(60)}${A.wbc(56,56)}${A.orb(78,44)}${A.wbc(112,62,12)}${A.orb(127,52,'C','#ff9f1c',6)}`,'#fff0f1'),zcap:'Germ fighters hold vitamin C.'},
-  how:[[frame(`<rect x="2" y="70" width="156" height="38" fill="#ffd9b8"/>${A.germ(80,40)}${A.arrow(80,62,80,80,'#2f8f2f')}`),'A germ sneaks in.'],
-       [frame(`${sc(42,58,1.4,A.wbc(42,58))}${A.orb(66,32,'C','#ff9f1c',10)}${A.arrow(68,62,92,62)}${sc(122,60,1.2,A.germ(122,60,12))}`),'Vitamin C powers up germ fighters.'],
-       [frame(`${A.scab(10,38,0)}${A.arrow(72,55,88,55)}${A.scab(92,38,1)}`),'It glues cuts closed.']],
+  how:[[frame(`<rect x="2" y="70" width="156" height="38" fill="#ffd9b8"/><g class="an drop">${A.germ(80,40)}</g><g class="an fade d1">${A.arrow(80,62,80,80,'#2f8f2f')}</g>`),'A germ sneaks in.'],
+       [frame(`<g class="an chase">${sc(42,58,1.4,A.wbc(42,58))}${A.orb(66,32,'C','#ff9f1c',10)}</g>${A.arrow(68,62,92,62)}<g class="an shake">${sc(122,60,1.2,A.germ(122,60,12))}</g>`),'Vitamin C powers up germ fighters.'],
+       [frame(`${A.scab(10,38,0)}${A.arrow(72,55,88,55)}<g class="an pop d1">${A.scab(92,38,1)}</g>`),'It glues cuts closed.']],
   tryit:'Find an old scab. Vitamin C helped heal it!'},
  // 2 Energy (iron)
  {where:{label:[['rbc','Red blood cells'],['liver','Your liver saves some']],jars:[['In red blood cells',7],['Saved in your liver',3]],zoom:frame(`${A.road(62)}${A.truck(48,62)}${A.truck(112,60)}`,'#fff0f1'),zcap:'Iron is the seat in each blood truck.'},
-  how:[[frame(`${A.lungs(48,34)}${A.orb(46,20,'O','#7fd6ff',6)}${A.arrow(76,60,100,60)}${A.truck(126,64)}`),'Lungs load oxygen on iron seats.'],
-       [frame(`${A.road(66)}${A.truck(80,62)}${A.arrow(110,40,140,40)}`,'#fff0f1'),'Blood trucks drive it everywhere.'],
-       [frame(`${sc(66,80,1.9,A.kid(66,80,'#ffb800'))}${A.zap(122,44,1.5)}${A.orb(30,30,'O','#7fd6ff',8)}`),'Muscles get energy to run!']],
+  how:[[frame(`${A.lungs(48,34)}<g class="an drop">${A.orb(46,20,'O','#7fd6ff',6)}</g>${A.arrow(76,60,100,60)}<g class="an slide d1">${A.truck(126,64)}</g>`),'Lungs load oxygen on iron seats.'],
+       [frame(`${A.road(66)}<g class="an drive">${A.truck(80,62)}</g>${A.arrow(110,40,140,40)}`,'#fff0f1'),'Blood trucks drive it everywhere.'],
+       [frame(`<g class="an bob">${sc(66,80,1.9,A.kid(66,80,'#ffb800'))}</g><g class="an flash d1">${A.zap(122,44,1.5)}</g>${A.orb(30,30,'O','#7fd6ff',8)}`),'Muscles get energy to run!']],
   tryit:'Run in place for 20 seconds. Your blood trucks speed up!'},
  // 3 Brain Power (omega-3)
  {where:{label:[['brain','Your brain'],['eyes','Your eyes']],zoom:frame(`${A.neuron(56,58)}${A.neuron(122,60,'#ffb3dc')}`,'#fff0fa'),zcap:'Brain cells have soft walls.'},
-  how:[[frame(`${sc(84,52,1.7,A.neuron(84,52))}${A.txt(80,102,'soft, bendy wall',11,'#c2006a')}`,'#fff0fa'),'Brain cells have soft walls.'],
-       [frame(`${sc(40,58,1.25,A.neuron(40,58))}${A.zap(92,58,1)}${sc(124,58,1.25,A.neuron(124,58,'#ffb3dc'))}`,'#fff0fa'),'Messages zip from cell to cell.'],
-       [frame(`${sc(62,84,1.9,A.kid(62,84,'#ff3fa4'))}${sc(110,30,1.6,A.bulb(110,30))}`),'Fast messages help you learn!']],
+  how:[[frame(`<g class="an pulse">${sc(84,52,1.7,A.neuron(84,52))}</g>${A.txt(80,102,'soft, bendy wall',11,'#c2006a')}`,'#fff0fa'),'Brain cells have soft walls.'],
+       [frame(`${sc(40,58,1.25,A.neuron(40,58))}<g class="an zip">${A.zap(92,58,1)}</g>${sc(124,58,1.25,A.neuron(124,58,'#ffb3dc'))}`,'#fff0fa'),'Messages zip from cell to cell.'],
+       [frame(`${sc(62,84,1.9,A.kid(62,84,'#ff3fa4'))}<g class="an flash d1">${sc(110,30,1.6,A.bulb(110,30))}</g>`),'Fast messages help you learn!']],
   tryit:'Remember what you ate for breakfast? Brain messages did that!'},
  // 4 Super Eyes (vitamin A)
  {where:{label:[['liver','Your liver saves it'],['eyes','Your eyes use it']],jars:[['Saved in your liver',8],['In the rest of you',2]],zoom:frame(`${A.eye(86,56)}${A.orb(106,46,'A','#00b8a9',6)}${A.orb(108,66,'A','#00b8a9',6)}`,'#e8fbf8'),zcap:'Vitamin A sits at the back of your eye.'},
-  how:[[frame(`${A.sun(28,32)}${A.arrow(44,44,74,56,'#ffb800')}${A.eye(110,60)}`),'Light comes into your eye.'],
-       [frame(sc(78,56,1.6,`${A.eye(78,56)}${A.orb(98,46,'A','#00b8a9',6)}${A.orb(100,66,'A','#00b8a9',6)}<circle cx="88" cy="56" r="3" fill="#ffd400" stroke="${AS}"/>`),'#e8fbf8'),'Vitamin A catches the light.'],
-       [frame(`${A.eye(40,62)}${A.arrow(66,56,96,40)}${A.bubble(92,14,'I see!')}`),'Your brain says: I see!']],
+  how:[[frame(`<g class="an spin">${A.sun(28,32)}</g><g class="an fade d1">${A.arrow(44,44,74,56,'#ffb800')}</g>${A.eye(110,60)}`),'Light comes into your eye.'],
+       [frame(sc(78,56,1.6,`${A.eye(78,56)}${A.orb(98,46,'A','#00b8a9',6)}${A.orb(100,66,'A','#00b8a9',6)}<g class="an pulse"><circle cx="88" cy="56" r="3" fill="#ffd400" stroke="${AS}"/></g>`),'#e8fbf8'),'Vitamin A catches the light.'],
+       [frame(`${A.eye(40,62)}${A.arrow(66,56,96,40)}<g class="an pop d1">${A.bubble(92,14,'I see!')}</g>`),'Your brain says: I see!']],
   tryit:'Turn off the lights and wait. Your eyes get better at seeing!'},
  // 5 Heart & Muscles (potassium)
  {where:{label:[['muscle','Inside your muscles'],['heart','Your heart']],jars:[['Inside your cells',98],['Outside your cells',2]],zoom:frame(`${A.heart(80,48,2.6,'#ff6b70')}${A.kdot(62,48)}${A.kdot(96,44)}${A.kdot(80,66)}`,'#fff0f1'),zcap:'Your heart is full of potassium.'},
-  how:[[frame(`${A.heart(80,50,2.6,'#ff6b70')}${A.kdot(44,40)}${A.arrow(52,44,64,48,'#9b5cff')}${A.kdot(118,62)}${A.arrow(98,56,110,60,'#9b5cff')}`,'#fff0f1'),'Potassium moves in and out.'],
-       [frame(`${A.heart(80,50,2.6,'#ff6b70')}${A.zap(80,48,1.2)}`,'#fff0f1'),'That makes a tiny spark.'],
-       [frame(`${A.heart(80,46,2,'#e5484d')}<path d="M10 92h40l8-14 10 26 10-20 6 8h66" stroke="#e5484d" stroke-width="3" fill="none" stroke-linejoin="round"/>`,'#fff0f1'),'Each spark squeezes: one beat!']],
+  how:[[frame(`${A.heart(80,50,2.6,'#ff6b70')}<g class="an bob">${A.kdot(44,40)}</g>${A.arrow(52,44,64,48,'#9b5cff')}<g class="an bob d1">${A.kdot(118,62)}</g>${A.arrow(98,56,110,60,'#9b5cff')}`,'#fff0f1'),'Potassium moves in and out.'],
+       [frame(`${A.heart(80,50,2.6,'#ff6b70')}<g class="an flash">${A.zap(80,48,1.2)}</g>`,'#fff0f1'),'That makes a tiny spark.'],
+       [frame(`<g class="an beat">${A.heart(80,46,2,'#e5484d')}</g><path class="an draw" pathLength="1" d="M10 92h40l8-14 10 26 10-20 6 8h66" stroke="#e5484d" stroke-width="3" fill="none" stroke-linejoin="round"/>`,'#fff0f1'),'Each spark squeezes: one beat!']],
   tryit:'Put two fingers on your neck. Each bump is a spark!'},
  // 6 Happy Tummy (fiber)
  {where:{label:[['tummy','Through your tummy']],zoom:frame(`${A.tube(56)}${A.food(40,52)}${A.food(70,58,'#8bc34a')}${A.food(100,54)}${A.arrow(56,82,104,82)}`,'#f2fbe6'),zcap:'Fiber isn\'t stored. It travels all the way through!'},
-  how:[[frame(`${A.tube(58)}${A.food(96,58)}${A.food(110,52,'#8bc34a')}${A.broom(74,62)}`,'#f2fbe6'),'Fiber sweeps food along.'],
-       [frame(`${A.sponge(58,52)}${A.drop(56,30)}${A.drop(80,22)}${A.drop(104,32)}`),'It soaks up water.'],
-       [frame(`${sc(34,62,1.5,A.strand(34,62))}${sc(104,78,1.5,A.strand(104,78))}${sc(50,40,1.7,A.bug(50,40))}${sc(112,42,1.7,A.bug(112,42,'#b4ec7a'))}${sc(72,82,1.7,A.bug(72,82,'#d8ff3d'))}`,'#f2fbe6'),'It feeds your good gut bugs.']],
+  how:[[frame(`${A.tube(58)}${A.food(96,58)}${A.food(110,52,'#8bc34a')}<g class="an sweep">${A.broom(74,62)}</g>`,'#f2fbe6'),'Fiber sweeps food along.'],
+       [frame(`${A.sponge(58,52)}<g class="an drop">${A.drop(56,30)}</g><g class="an drop d1">${A.drop(80,22)}</g><g class="an drop d2">${A.drop(104,32)}</g>`),'It soaks up water.'],
+       [frame(`${sc(34,62,1.5,A.strand(34,62))}${sc(104,78,1.5,A.strand(104,78))}<g class="an bob">${sc(50,40,1.7,A.bug(50,40))}</g><g class="an bob d1">${sc(112,42,1.7,A.bug(112,42,'#b4ec7a'))}</g><g class="an bob d2">${sc(72,82,1.7,A.bug(72,82,'#d8ff3d'))}</g>`,'#f2fbe6'),'It feeds your good gut bugs.']],
   tryit:'Squeeze a wet sponge. Fiber holds water like that!'}];
 // labeled body (leader lines)
 const ANCH={bone:[98,100],teeth:[66,45],blood:[22,112],wbc:[98,92],rbc:[22,96],liver:[50,96],brain:[64,22],eyes:[69,34],muscle:[98,108],heart:[76,78],tummy:[66,112]};
@@ -1632,7 +1752,7 @@ function jarsHtml(j,c){if(!j)return '';const mx=Math.max(j[0][1],j[1][1]);
 function whereViz2(pi){const w=COMIC[pi].where,c=PCOL[pi];
  return `<div class="wz2"><div class="wz2-body">${bodyLabeled(WHERE[pi].k,w.label,c)}</div><div class="wz2-r"><div class="zoom"><div class="zoom-c">${w.zoom}</div><p class="rd">${w.zcap}</p></div>${jarsHtml(w.jars,c)}</div></div>`}
 function howViz2(pi){const c=PCOL[pi],cm=COMIC[pi];
- return `<ol class="cmx">${cm.how.map(([svg,cap],k)=>`<li><span class="cmx-n" style="--pc:${c}">${k+1}</span>${svg}<p class="rd">${cap}</p></li>`).join('')}</ol><div class="tryit"><span class="pic" style="--pc:${c}">${svgI('smile')}</span><div><b>Try it!</b><p class="rd">${cm.tryit}</p></div></div>`}
+ return `<button class="play" data-play="1">${svgI('zap')} Watch how it works</button><ol class="cmx">${cm.how.map(([svg,cap],k)=>`<li data-step1="${k}" tabindex="0"><span class="cmx-n" style="--pc:${c}">${k+1}</span>${svg}<p class="rd">${cap}</p></li>`).join('')}</ol><div class="tryit"><span class="pic" style="--pc:${c}">${svgI('smile')}</span><div><b>Try it!</b><p class="rd">${cm.tryit}</p></div></div>`}
 // ---------- guide: feel-without + builds ----------
 const FEEL=["It's hard to see in the dark. My eyes feel scratchy. I get sick more often.","My cuts take longer to heal. I bruise easily. My gums hurt.","My legs ache. My muscles feel weak.","My muscles feel weak. Moving and balancing may be harder.","I bruise easily. My cuts take longer to stop bleeding.","My battery feels empty. I get frustrated easily. My legs feel weak.","My lips crack. My mouth hurts. I feel tired.","My tummy hurts. My skin gets irritated. It's hard to think clearly.","I'm tired and grumpy. My feet feel tingly.","I'm extra cranky. I feel tired. My mouth gets sore.","I run out of energy quickly. It's hard to pay attention.","My brain feels fuzzy. My hands or feet feel tingly. I'm easily tired.","I might not feel anything at first.","I might not feel anything at first, even if my bones aren't getting enough.","I'm too tired to play. I get dizzy. It's hard to focus in school.","My muscles twitch. I feel weak. My tummy feels yucky.","My legs feel heavy. It's harder to poop. My muscles get tired.","I don't feel hungry. Food doesn't taste as good. I get sick more often.","My bones hurt. My muscles feel weak.","I might not notice anything.","I get tired easily. I feel unsteady. I get sick more often.","There aren't clear warning signs.","I'm cold when everyone else is comfortable. I feel slow and tired.","It hurts to poop. My tummy feels full or uncomfortable.","My skin may get rough or itchy."];
 const BUILDS=["eyesight, healthy skin, growing and germ-fighting","strong skin, healthy gums, bones and healing","strong bones, growing taller and strong muscles","healthy nerves, muscles and balance","blood that stops cuts and strong bones","your brain, nerves and muscles","healthy skin, red blood cells and energy","your brain, tummy and skin","turning food into energy","brain messages, blood and germ-fighting","new cells, healthy blood and growing","your growing brain, nerves and healthy blood","brain messages, muscles and your liver","strong bones and teeth","learning, memory, focus and staying power","bones, muscles, nerves and energy","your muscles, your heart and moving","growing taller, healing and growing up","growing bones, strong teeth and energy","protecting your cells","strong bones, nerves and healthy blood","growing bones","your growing brain, learning and growing taller","an easy tummy and helpful gut bugs","your growing brain and eyes"];
@@ -1653,17 +1773,24 @@ function cluesScreen(){const N=CLUES.length,q=Math.max(0,Math.min(N,ui.cq||0));u
 function introScreen(){const N=POWS.length+2,q=Math.max(0,Math.min(N-1,ui.iq||0));ui.qz=ui.qz||{};
  const nxt=q<N-1;const lbl=q===0?'See the powers':q===N-2?'Finish':'Next power';
  const nav=`<div class="iq-nav">${q?`<button class="back" data-iqs="${q-1}">← Back</button>`:`<button class="back" data-step="home">← Back</button>`}${nxt?`<button class="cta iq-next" data-iqs="${q+1}">${lbl}</button>`:`<button class="cta iq-next" data-step="who">Let's pick!</button>`}</div>`;
- const top=`<div class="iq-top">${sayBtn()}<button class="sublnk" data-step="who">Skip</button></div>${powRow(q>0&&q<N-1?q-1:-1)}`;
+ const top=`<div class="iq-top">${sayBtn()}<button class="sublnk" data-step="who">Skip</button></div>${q===N-1||q===0?'':powRow(q>0&&q<N-1?q-1:-1)}`;
  const byName=r=>F.findIndex(f=>r.test(f.n));let body='';
  if(q===0){const pics=[/^Eggland/,/^Whole milk/,/^Strawberr/,/^Black bean brownie/,/^Broccoli/,/^Blueberr/].map(byName).filter(i=>i>=0);
-  body=`<p class="homeE">What's a power pack?</p><div class="iq-col">${pics.map(i=>thumb(i,'iq-pic')).join('')}</div><h1 class="stepH rd">A few foods that power up your whole body.</h1><p class="in-lead rd">Your body has 7 powers. Your power pack charges all of them, every day.</p>`}
+  const arr=`<svg class="pp-arr" viewBox="0 0 60 24" aria-hidden="true"><path d="M2 12h50" stroke="#0b2545" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 7"/><path d="M44 4l10 8-10 8" stroke="#0b2545" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  body=`<p class="homeE">What's a power pack?</p><h1 class="stepH rd pp-h">Your power pack charges your whole body.</h1>
+  <div class="pp-eq"><div class="pp-col"><div class="pp-foods">${pics.map((i,k)=>`<span style="--k:${k}">${thumb(i,'pp-img')}</span>`).join('')}</div><small>Foods you like</small></div>${arr}
+  <div class="pp-col"><div class="pp-box"><span class="pp-zap">${picI('zap','#ffb800')}</span><b>POWER <br>PACK</b></div><small class="pp-yp">Your pack</small></div>${arr}
+  <div class="pp-col"><div class="pp-pows">${POWS.map((p,k)=>`<span style="--k:${k}" title="${p[1]}">${p[0]}</span>`).join('')}</div><small>7 powers charged!</small></div></div>
+  <p class="in-lead rd">A few foods you like go in. All 7 body powers come out charged, every day.</p>`}
  else if(q<N-1){const pi=q-1,[ic,tt,kd,,js]=POWS[pi],j=HERO[pi],bf=bestFor(j);addBadge(pi);
   body=`<div class="iq-ic">${ic}</div><h1 class="stepH rd">${tt}</h1><p class="in-lead rd">${kd}.</p><div class="pdo"><small>This power helps you</small>${PDO[pi].map(t=>`<span class="rd">${t}</span>`).join('')}</div>
   <div class="iq-card"><h3>Star helper</h3><p class="iq-hero rd">${KN[j].replace(/^./,c=>c.toUpperCase())}</p><p class="rd">${esc(WHY[j][0].replace(/^./,c=>c.toUpperCase()))}.</p><div class="iq-foods">${bf.map(i=>`<span>${thumb(i,'iq-fimg')}<b>${esc(kfn(i))}</b></span>`).join('')}</div><div class="feel"><h4>If I don't get enough, I might feel</h4><p class="rd">"${esc(FEEL[j])}"</p></div>${needHtml(j)}</div>
   <div class="iq-card iq-body"><h3>${svgI('pin')} Where it lives in your body</h3>${whereViz2(pi)}</div>
   <div class="iq-card iq-body"><h3>${svgI('cog')} How it works</h3>${howViz2(pi)}</div></div>`}
- else{const b=new Set(badges());body=`<p class="homeE">You did it!</p><h1 class="stepH rd">You met all 7 powers!</h1><div class="bdg">${POWS.map((p,k)=>`<span class="${b.has(k)?'got':''}"><em>${p[0]}</em><small>${PSHORT[k]}</small></span>`).join('')}</div><p class="in-lead rd">Now let's build your power pack!</p><div class="iq-steps"><div><span>1</span><b class="rd">Say which foods you like</b></div><div><span>2</span><b class="rd">Pick a pack made from them</b></div><div><span>3</span><b class="rd">The rest of the day is room to explore</b></div></div>`}
- return top+`<div class="iq" data-sayroot="1">${body}</div>`+nav}
+ else{const spk=[[8,12],[88,8],[4,60],[94,52],[16,88],[84,90],[50,2],[30,30],[72,28]];body=`<div class="celeb"><div class="celeb-glow"></div>${spk.map(([x,y],k)=>`<span class="spk" style="left:${x}%;top:${y}%;--d:${(k*.27).toFixed(2)}s">${svgI('sparkle')}</span>`).join('')}
+ <div class="celeb-ring">${POWS.map((p,k)=>`<span class="cr-s" style="--k:${k}"><span class="cr-i" style="--k:${k}">${p[0]}</span></span>`).join('')}<div class="celeb-core">${picI('star','#ffb800')}</div></div>
+ <h1 class="stepH rd celeb-h">You met all 7 powers!</h1><p class="in-lead rd celeb-p">Your power pack charges every one of them, every single day.</p></div>`}
+ return top+`<div class="iq" data-sayroot="1">${body}</div>`+(q===N-1?nav.replace('class="iq-nav"','class="iq-nav celeb-nav"').replace("Let's pick!","Let's build my pack!"):nav)}
 function nodIndex(){return Math.floor(Date.now()/864e5)%25}
 function nodCard(){const j=nodIndex(),pi=POWS.findIndex(p=>p[4].includes(j));return `<button class="nod" data-step="nod"><span class="nod-ic">${POWS[pi][0]}</span><span><small>Nutrient of the day</small><b>${KN[j].replace(/^./,c=>c.toUpperCase())}</b></span><span class="nod-go">Learn →</span></button>`}
 function nodScreen(){const j=nodIndex(),pi=POWS.findIndex(p=>p[4].includes(j)),[ic,tt]=POWS[pi],bf=bestFor(j);
@@ -1687,7 +1814,7 @@ function whoScreen(){const done=MEM.filter(([k])=>fam[k].locked).length;
  return `<div class="backrow"><button class="back" data-step="home">← Back</button><span></span></div><h1 class="stepH" style="margin-bottom:6px">Who's planning?</h1>
  <p class="who-sub">${done?`${done} of 4 locked in`:'Tap your name'}</p>
  <div class="who-g">${MEM.map(([k])=>{const m=fam[k],[c,l,tc='#fff']=AV[k],n=m.packs.filter(Boolean).length,st=m.locked?'Done ✓':!hasStats(m)?'Start':n===2?'Lock in':'Continue';
-  return `<button class="who-c${m.locked?' is-done':''}" data-mem="${k}" style="--c:${c};--tc:${tc}"><span class="who-av">${l}</span><b class="who-n">${esc(m.name)}</b>
+  return `<button class="who-c${m.locked?' is-done':''}" data-mem="${k}" style="--c:${c};--tc:${tc}"><span class="who-av">${l}<i>MORTON</i></span><b class="who-n">${esc(m.name)}</b>
   <span class="who-pk">${m.locked?'2 packs locked':n?n+' of 2 packs':'No packs yet'}</span><span class="who-st">${st}${m.locked?'':' →'}</span></button>`}).join('')}</div><div class="who-learn" style="margin-top:20px">${nodCard()}<button class="nod" data-step="clues" data-cqs0="1"><span class="nod-ic">${picI('target','#9b5cff')}</span><span><small>Quiz</small><b>Body Clues</b></span><span class="nod-go">Play →</span></button><button class="bdg-l" data-step="intro"><span>${POWS.map((p,k)=>`<i class="${badges().includes(k)?'got':''}">${p[0]}</i>`).join('')}</span><small>${badges().length}/7 power badges · Take the tour</small></button></div>${done?`<div class="sublinks" style="margin-top:22px"><a class="sublnk" href="#shop">${svgI('cart')} Shopping list for ${done} locked-in ${done>1?'plans':'plan'}</a></div>`:''}`}
 const UN=['mcg','mg','mcg','mg','mcg','mg','mg','mg','mg','mg','mcg','mcg','mg','mg','mg','mg','mg','mg','mg','mcg','mg','mg','mcg','g','g'];
 const QI={age:`<svg viewBox="0 0 120 120" aria-hidden="true"><rect x="22" y="58" width="76" height="44" rx="10" fill="#ff7aa8"/><rect x="22" y="58" width="76" height="14" rx="7" fill="#fff" opacity=".8"/><rect x="56" y="30" width="8" height="28" rx="3" fill="#7ec8ff"/><path d="M60 12c7 9 7 15 0 18-7-3-7-9 0-18z" fill="#ffc21a"/><rect x="14" y="100" width="92" height="8" rx="4" fill="#e0d7c8"/></svg>`,
@@ -1742,7 +1869,7 @@ const SWAPS=[['Swapping out the sweet potato','Mostly does vitamin A. Each line 
 ['Taking out the chia','Does calcium and omega-3. Pair one omega-3 food with one calcium food.',[['4 tbsp ground flaxseed + 2 tbsp poppy seeds',240],['4 tbsp ground flaxseed + 3 tbsp sesame',310],['14 walnut halves + 3 tbsp sesame',345],['3 tbsp hemp hearts + 2 tbsp poppy seeds',260]]],
 ['Taking out the blueberries','Mostly do vitamin K and manganese.',[['1 cup blackberries + 1 kiwi',105],['2 cups blackberries',125],['1 avocado + 1 carrot',345],['1 pomegranate + 1 cup raspberries',300]]]];
 $('#swaps').innerHTML=SWAPS.map(([t,p,rows])=>`<details class="sw"><summary>${t}</summary><div class="in"><p>${p}</p><table><tbody>${rows.map(([a,b])=>`<tr><td>${a}</td><td class="r">${b} cal</td></tr>`).join('')}</tbody></table></div></details>`).join('');
-function frender(){const q=($('#fq').value||'').trim().toLowerCase();$('#frows').innerHTML=FR.filter(f=>!q||f.n.toLowerCase().includes(q)||f.t.toLowerCase().includes(q)).map(f=>`<tr><td><b>${esc(f.n)}</b></td><td>${(()=>{const i=F.findIndex(x=>x.n===f.n);return esc(i>=0?label(i,1):f.s)})()}</td><td class="r">${f.k}</td><td>${esc(f.t)}</td></tr>`).join('')}
+function frender(){const q=($('#fq').value||'').trim().toLowerCase();$('#frows').innerHTML=FR.filter(f=>!/ground beef/i.test(f.n)&&(!q||f.n.toLowerCase().includes(q)||f.t.toLowerCase().includes(q))).map(f=>`<tr><td><b>${esc(f.n)}</b></td><td>${(()=>{const i=F.findIndex(x=>x.n===f.n);return esc(i>=0?label(i,1):f.s)})()}</td><td class="r">${f.k}</td><td>${esc(f.t)}</td></tr>`).join('')}
 $('#fq').addEventListener('input',frender);frender();
 
 // ---------- all packs ----------
@@ -1783,7 +1910,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(d.retaste){fam[cur].tasted=false;ui.tpool=null;ui.step='taste';renderPlan();window.scrollTo(0,0);return}
  if(d.cqs!==undefined&&!d.step){ui.cq=+d.cqs;if(+d.cqs===0)ui.ca={};renderPlan();window.scrollTo(0,0);return}
   if(d.clue){const [q,j]=d.clue.split(',').map(Number);ui.ca=ui.ca||{};ui.ca[q]=j;const ok=CLUES[q][1]===j;speak(ok?'Yes! '+KN[j]+' helps build '+BUILDS[j]+'.':'Not quite. Try again!');renderPlan();return}
-  if(d.iqs!==undefined){ui.iq=+d.iqs;renderPlan();window.scrollTo(0,0);return}
+  if(d.iqs!==undefined){ui.iq=+d.iqs;renderPlan();window.scrollTo(0,0);if(ui.step==='intro'&&ui.iq===POWS.length+1)setTimeout(()=>speak('Hooray! You met all 7 powers! Your power pack charges every one of them, every single day.'),1500);return}
   if(d.quiz){const [pi,i]=d.quiz.split(',').map(Number);ui.qz=ui.qz||{};ui.qz[pi]=i;if(quizOpts(pi).right===i){addBadge(pi);speak('Yes! You earned the '+POWS[pi][1]+' badge!')}else speak('Not quite. Try again!');renderPlan();return}
   if(d.say){let t='';if(d.say==='taste'){const n=document.querySelector('#tcard .tname'),f=document.querySelector('.edu-f');t=(n?n.innerText+'. ':'')+(f?f.innerText:'')}else{const r=document.querySelector('[data-sayroot]');t=r?[...r.querySelectorAll('.rd')].map(x=>x.innerText).join('. '):''}speak(t);return}
   if(d.q!==undefined){ui.q=+d.q;renderPlan();setTimeout(()=>{const i=document.querySelector('#who input');if(i&&i.focus)i.focus()},0);return}
@@ -1823,6 +1950,19 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(b.id==='shopclear'){shopDone={};try{localStorage.setItem('mpv2shop','{}')}catch(e){}renderShop()}});
 show();
 }
+
+// ---------- how-it-works player ----------
+let howTimer=null;
+function howStep(ol,k,then){ol.querySelectorAll('li').forEach((li,n)=>{li.classList.toggle('cur',n===k);li.classList.toggle('past',n<k)});const li=ol.children[k];if(!li)return;
+ li.querySelectorAll('.an').forEach(a=>{a.style.animation='none';a.getBoundingClientRect();a.style.animation=''});
+ if(window.innerWidth<700)li.scrollIntoView({behavior:'smooth',block:'center'});
+ const cap=li.querySelector('p').innerText;let done=false;const next=()=>{if(done)return;done=true;clearTimeout(howTimer);then&&then()};
+ try{const s=window.speechSynthesis;if(s){s.cancel();const u=new SpeechSynthesisUtterance(cap);u.rate=.9;u.pitch=1.05;u.onend=()=>{howTimer=setTimeout(next,900)};s.speak(u)}}catch(e){}
+ howTimer=setTimeout(next,Math.max(3200,cap.length*90))}
+function playHow(btn){const card=btn.closest('.iq-body'),ol=card.querySelector('.cmx');clearTimeout(howTimer);card.classList.add('playing');card.classList.remove('played');btn.disabled=true;
+ const go=k=>{if(k>=ol.children.length){card.classList.remove('playing');card.classList.add('played');ol.querySelectorAll('li').forEach(li=>li.classList.remove('cur','past'));btn.disabled=false;btn.lastChild.textContent=' Watch again';const t=card.querySelector('.tryit');if(t){t.classList.add('glow');if(window.innerWidth<700)t.scrollIntoView({behavior:'smooth',block:'center'});try{const u=new SpeechSynthesisUtterance('Try it! '+t.querySelector('p').innerText);u.rate=.9;speechSynthesis.speak(u)}catch(e){}}return}howStep(ol,k,()=>go(k+1))};go(0)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-play]');if(b){e.preventDefault();e.stopPropagation();playHow(b);return}
+ const li=e.target.closest('.cmx li[data-step1]');if(li&&!li.closest('.playing')){const ol=li.parentElement;clearTimeout(howTimer);howStep(ol,+li.dataset.step1,()=>{li.classList.remove('cur')})}},true);
 </script>
 </body>
 </html>
