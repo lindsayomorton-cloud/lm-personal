@@ -1220,6 +1220,29 @@ body.bare #who .home-brand{margin:26px auto 0!important;opacity:.85}
  .wp-n{grid-area:n;width:32px;height:32px;font-size:16px}.wp-t{grid-area:t}.wp-v{grid-area:v}
  .wp-t p{font-size:17px}
 }
+
+/* deep-learning screens: zoom in, use the whole screen */
+body.deep.bare #who{width:min(calc(100vw - 24px),1240px)!important;max-width:none!important;min-height:calc(100vh - 24px);min-height:calc(100dvh - 24px);margin:12px auto!important;padding:clamp(18px,3vw,44px) clamp(16px,4vw,64px)!important;animation:deepZoom .45s cubic-bezier(.2,1.2,.4,1) both;display:flex;flex-direction:column}
+body.deep.bare #who>.iq{flex:1;max-width:980px;width:100%;margin:0 auto;display:flex;flex-direction:column;justify-content:center}
+body.deep.bare #who>.iq-top,body.deep.bare #who>.iq-pw,body.deep.bare #who>.iq-bar{width:100%;max-width:980px;margin-left:auto;margin-right:auto}
+body.deep.bare #who .iq-nav{max-width:980px;width:100%;margin-left:auto;margin-right:auto}
+body.deep .celeb-ring{width:min(440px,84vw,52vh)!important;--r:calc(min(440px,84vw,52vh)*.39)!important}
+body.deep .cr-i{font-size:clamp(44px,8vh,72px)!important}
+body.deep .celeb-core{font-size:clamp(70px,13vh,120px)!important}
+body.deep .celeb-h{font-size:clamp(36px,6vw,68px)!important}
+body.deep .celeb-p{font-size:clamp(18px,2.2vw,26px)!important}
+body.deep .celeb-glow{top:calc(min(440px,84vw,52vh)/2 + 10px)!important;width:min(760px,120vw)!important}
+@media(min-width:900px){
+ body.deep .iq .stepH{font-size:clamp(40px,4.2vw,60px)!important}
+ body.deep .in-lead{font-size:24px!important;max-width:760px}
+ body.deep .iq-card{max-width:860px}
+ body.deep .wp{max-width:880px}
+ body.deep .wp-t p{font-size:22px}
+ body.deep .clue-q,body.deep .clue-g,body.deep .clue-a{max-width:760px}
+}
+@keyframes deepZoom{from{transform:scale(.94);opacity:.4}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){body.deep.bare #who{animation:none}}
+body.deep .cr-i{font-size:min(8vh,11vw,66px)!important}body.deep .celeb-core{font-size:min(13vh,22vw,112px)!important}
 </style>
 </main>
 
@@ -1882,7 +1905,7 @@ function renderWho(){const m=fam[cur];let s=ui.step;
  renderBar();
  {const v=(location.hash||'#plan').slice(1);document.body&&document.body.classList&&document.body.classList.toggle('bare',!MEM.every(([k])=>fam[k]&&fam[k].packs&&fam[k].packs.every(Boolean))&&(v==='plan'||!['shop','learn','packs'].includes(v)))}
  $('#who').innerHTML=s==='home'?homeScreen():s==='intro'?introScreen():s==='nod'?nodScreen():s==='clues'?cluesScreen():s==='who'?whoScreen():s==='stats'?statsScreen():s==='needs'?needsScreen():s==='taste'?tasteScreen():s==='pickA'?pickScreen(0):s==='pickB'?pickScreen(1):s==='day'?dayScreen(ui.slot):reviewScreen()}
-function renderPlan(){try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}renderWho();if(ui.step==='taste')bindSwipe()}
+function renderPlan(){document.body.classList.toggle('deep',['intro','nod','clues'].includes(ui.step));try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}renderWho();if(ui.step==='taste')bindSwipe()}
 // ---------- shop ----------
 let shopDone={};try{shopDone=JSON.parse(localStorage.getItem('mpv2shop')||'{}')}catch(e){}
 function renderShop(){const locked=MEM.filter(([k])=>fam[k].locked&&fam[k].packs.every(Boolean));
