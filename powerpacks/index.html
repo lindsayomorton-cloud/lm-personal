@@ -775,6 +775,54 @@ body.bare #who{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://
 .ipw,.ipw *{text-align:left}
 .ipw summary{grid-template-columns:auto 1fr auto}
 .in-img.th-e{display:grid;place-items:center;font-size:18px;background:#f1f5fa}
+
+.iq{max-width:720px;margin:0 auto;text-align:center;min-height:380px}
+.iq-dots{display:flex;justify-content:center;gap:6px;margin:0 0 14px}
+.iq-dots i{width:10px;height:10px;border-radius:50%;background:rgba(11,37,69,.18)}
+.iq-dots i.done{background:#7fc8ff}.iq-dots i.on{background:#0b2545;width:26px;border-radius:999px}
+.iq-nav{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:24px}
+.iq-nav .cta{width:auto;min-width:min(320px,60vw);margin:0}
+.iq-col{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:360px;margin:6px auto 18px}
+.iq-pic{width:100%;aspect-ratio:1;object-fit:cover;border-radius:22px;border:3px solid #fff;box-shadow:0 8px 20px rgba(11,37,69,.18)}
+.iq-big{font-size:clamp(80px,12vw,130px);font-weight:900;line-height:1;color:#0b2545;text-shadow:0 4px 0 #d8ff3d}
+.iq-icons{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:18px 0 6px}
+.iq-icons span{display:grid;justify-items:center;gap:2px;width:92px;padding:10px 4px;border-radius:18px;background:rgba(255,255,255,.85);font-size:32px}
+.iq-icons small{font-size:12px;font-weight:800;color:#0b2545;line-height:1.2}
+.iq-ic{font-size:clamp(70px,10vw,100px);line-height:1;margin:4px 0 6px}
+.iq-l{padding:0;text-align:left}
+.iq-l .in-n{background:rgba(255,255,255,.9);padding:14px 16px;border-radius:18px}
+.iq-l .in-h b{font-size:18px}.iq-l .in-h span{font-size:17px}
+.iq-l small{margin-top:8px}
+.iq-steps{display:grid;gap:10px;max-width:520px;margin:16px auto 0;text-align:left}
+.iq-steps div{display:flex;gap:12px;align-items:center;background:rgba(255,255,255,.88);border-radius:18px;padding:14px 16px;font-size:18px;color:#0b2545}
+.iq-steps span{flex:0 0 38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#0b2545;color:#d8ff3d;font-weight:900}
+@media(max-width:560px){.iq-nav .cta{min-width:0;flex:1}.iq-icons span{width:78px;font-size:28px}}
+
+.iq-bar{height:8px;border-radius:999px;background:rgba(11,37,69,.12);overflow:hidden;max-width:520px;margin:0 auto 12px}
+.iq-bar i{display:block;height:100%;background:linear-gradient(90deg,#00b4ff,#8fe000);border-radius:inherit}
+.iq-pw{display:flex;justify-content:center;gap:6px;margin:0 0 14px}
+.iq-pw button{width:42px;height:42px;border-radius:50%;border:2px solid rgba(255,255,255,.8);background:rgba(255,255,255,.55);font-size:20px;cursor:pointer;opacity:.6}
+.iq-pw button.done{opacity:.9}.iq-pw button.on{opacity:1;background:#fff;border-color:#0b2545;transform:scale(1.12)}
+.iq-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:6px}
+.iq-chips span{background:#fff;border-radius:999px;padding:8px 16px;font-weight:800;font-size:17px;color:#0b2545;box-shadow:0 2px 6px rgba(11,37,69,.1)}
+.iq-card{background:rgba(255,255,255,.9);border-radius:20px;padding:14px 18px;margin:10px auto;max-width:560px;text-align:left;color:#0b2545}
+.iq-card h3{margin:0 0 4px;font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:#1e5fb4}
+.iq-card p{margin:0;font-size:clamp(17px,1.9vw,19px);line-height:1.45}
+.iq-card .iq-k{font-weight:800}
+.iq-card small{display:block;margin-top:6px;font-size:13px;color:#4a6584}
+.iq-foods{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px}
+.iq-foods span{display:grid;justify-items:center;gap:4px;width:96px;text-align:center}
+.iq-foods b{font-size:14px;line-height:1.2}
+.iq-fimg{width:84px;height:84px;border-radius:18px;object-fit:cover;border:3px solid #fff;box-shadow:0 4px 12px rgba(11,37,69,.15)}
+.iq-fimg.th-e{display:grid;place-items:center;font-size:40px;background:#f1f5fa}
+.iq-need{max-width:560px;margin:14px auto 0}
+.iq-need summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border-radius:999px;background:#0b2545;color:#fff;font-weight:800;font-size:17px;box-shadow:0 4px 0 #000}
+.iq-need summary::-webkit-details-marker{display:none}
+.iq-need[open] summary{background:#fff;color:#0b2545;box-shadow:none;border:2px solid #0b2545}
+.iq-ppl{display:grid;gap:8px;margin-top:12px;text-align:left}
+.iq-pp{display:grid;grid-template-columns:auto auto 1fr;grid-template-areas:"a n v" "a e e";gap:0 10px;align-items:center;background:rgba(255,255,255,.92);border-radius:16px;padding:10px 14px;color:#0b2545}
+.iq-pp svg{grid-area:a}.iq-pp b{grid-area:n;font-size:16px}.iq-pp em{grid-area:v;justify-self:end;font-style:normal;font-weight:900;font-size:18px}.iq-pp small{grid-area:e;font-size:13.5px;color:#1d3a5c}
+@media(max-width:560px){.iq-foods{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.iq-foods span{width:auto}.iq-fimg{width:100%;height:auto;aspect-ratio:1}.iq-foods b{font-size:13px}}
 </style>
 </main>
 
@@ -1121,23 +1169,40 @@ function bindSwipe(){const c=document.getElementById('tcard');if(!c||!c.addEvent
  const end=()=>{if(x0===null)return;x0=null;c.style.transition='';if(Math.abs(dx)>90){c.style.transform=`translateX(${dx>0?600:-600}px) rotate(${dx/10}deg)`;setTimeout(()=>answerTaste(dx>0),160)}else{c.style.transform='';c.classList.remove('lean-yes','lean-no')}};
  c.addEventListener('pointerup',end);c.addEventListener('pointercancel',end)}
 const POWS=[['🦴','Strong Bones','Build bones that don\'t break','strong bones and teeth',[13,2,4,18,21]],['🛡️','Germ Shield','Fight off colds and heal fast','immune defense and healing',[1,17,19,3]],['⚡','Energy','Run, jump and play all day','energy and oxygen in your blood',[5,7,8,14,20]],['🧠','Brain Power','Think, learn and remember','memory, focus and mood',[11,12,24,22,9,10]],['👀','Super Eyes','See clearly, even at night','eyes and skin',[0,6]],['❤️','Heart & Muscles','A strong, steady heart','heart rhythm and muscles',[16,15]],['🌱','Happy Tummy','Feel full and go easy','digestion and fullness',[23]]];
+const WHAT=["A vitamin your body stores for later. Orange foods like carrots and sweet potatoes are full of it.","A vitamin your body can't save up, so you need some every day. Fruits are packed with it.","The \"sunshine vitamin.\" Your skin makes some in the sun, and a few foods have it too.","A vitamin that works like a shield for your cells. Nuts and seeds have lots.","A vitamin that tells your blood when to stop and make a scab. Green veggies have it.","One of the B vitamins, a team that turns your food into energy. Its other name is thiamin.","Another B vitamin, also called riboflavin. It's so yellow it can turn things yellow!","A B vitamin (B3) that helps every cell in your body make energy.","A B vitamin whose name means \"from everywhere,\" because it's in so many foods.","A B vitamin that helps your brain make the signals for feeling happy and sleeping well.","A B vitamin whose name comes from \"foliage,\" or leaves. It helps your body make new cells.","The only vitamin made by tiny microbes. You get it from eggs, milk and meat.","A nutrient a lot like the B vitamins. Eggs are the best place to find it.","The most common mineral in your body. Almost all of it is in your bones and teeth.","A mineral in your red blood cells that grabs oxygen and carries it everywhere.","A mineral that helps with over 300 jobs in your body, like relaxing your muscles.","A mineral that helps send signals through your nerves and keeps your heart beating steady.","A mineral you need just a little of, for healing cuts and growing.","Calcium's best friend. Together they make your bones hard and strong.","A mineral you need only a tiny bit of. One Brazil nut has a whole day's worth!","Yes, like a penny! A tiny bit helps your body use iron and make blood.","A tiny-amount mineral that helps build bones and turn food into energy.","A mineral your body uses to set how fast it runs. It helps you grow and think.","The part of plants your body can't break down, and that's the point: it keeps your tummy moving.","A healthy fat your body can't make on its own. Your brain is built with a lot of it."];
+function introSeq(){const s=[{t:'what'},{t:'25'}];POWS.forEach((p,pi)=>{s.push({t:'pow',pi});p[4].forEach(j=>s.push({t:'nut',pi,j}))});s.push({t:'how'});return s}
 function introScreen(){const d=DRI['4-8'];const fam1=new Set();P.filter(x=>/Kids|Strawberry|Family/i.test(x.g+' '+x.s)).forEach(x=>x.it.forEach(([i])=>fam1.add(i)));const ok=[...fam1].filter(i=>F[i]&&!PUSH.has(i)&&!/oat milk|soy|orange juice|edamame|bread/i.test(F[i].n)&&!/oil|salt|lichen|liver|quail|goose|duck|buckthorn|baobab|acerola|elderberr|currant|gooseberr|golden|mulberr/i.test(F[i].n));
  const best=j=>ok.map(i=>[i,F[i].v[j]/d[j]]).sort((a,b)=>b[1]-a[1]).slice(0,3).map(x=>x[0]);
- const cards=POWS.map(([ic,tt,kd,ad,js])=>`<details class="pw ipw"><summary><span class="pw-ic">${ic}</span><span class="pw-t"><b>${tt}</b><small>${kd}</small></span><span class="pw-st">${js.length} nutrient${js.length>1?'s':''} ▾</span></summary><div class="in-l">${js.map(j=>`<div class="in-n"><div class="in-h"><b>${KN[j].replace(/^./,c=>c.toUpperCase())}</b><span>${esc(WHY[j][0])}</span></div><small>${esc(WHY[j][1].replace(/^./,c=>c.toUpperCase()))}</small><div class="in-f">${best(j).map(i=>`<span>${thumb(i,'in-img')}${esc(shortN(i,true).replace(/^Eggland's egg$/,'Eggs').replace(/ meat$/,''))}</span>`).join('')}</div></div>`).join('')}</div></details>`).join('');
- return `<div class="backrow"><button class="back" data-step="home">← Back</button><button class="sublnk" data-step="who">Skip</button></div>
- <p class="homeE">What's a power pack?</p>
- <h1 class="stepH">Your body needs 25 nutrients every day.</h1>
- <p class="in-lead">A power pack is the foods that give you all 25. Eat it, and every power in your body is charged.</p>
- <div class="in-steps"><div><span>1</span><b>Say which foods you like</b></div><div><span>2</span><b>Pick a pack made from them</b></div><div><span>3</span><b>The rest of the day is room to explore</b></div></div>
- <h2 class="in-h2">Your 7 body powers</h2><p class="in-sub">Tap one to see the nutrients inside and where to find them.</p>
- <div class="in-g">${cards}</div>
- <button class="cta" data-step="who" style="margin-top:26px">Let's pick!</button>`}
+ const fn=i=>esc(shortN(i,true).replace(/^Eggland's egg$/,'Eggs').replace(/ meat$/,''));
+ const NM=j=>KN[j].replace(/^./,c=>c.toUpperCase());
+ const fmt=v=>v>=100?Math.round(v).toLocaleString():v>=10?Math.round(v):Math.round(v*10)/10;
+ const SEQ=introSeq(),N=SEQ.length,q=Math.max(0,Math.min(N-1,ui.iq||0)),it=SEQ[q];
+ const nxt=SEQ[q+1],lbl=!nxt?null:it.t==='what'?'Show me':it.t==='25'?'Meet the powers':nxt.t==='pow'?'Next power':nxt.t==='how'?'Finish':'Next';
+ const nav=`<div class="iq-nav">${q?`<button class="back" data-iq="${q-1}">← Back</button>`:`<button class="back" data-step="home">← Back</button>`}${nxt?`<button class="cta iq-next" data-iq="${q+1}">${lbl}</button>`:`<button class="cta iq-next" data-step="who">Let's pick!</button>`}</div>`;
+ const where=it.pi!=null?`<div class="iq-pw">${POWS.map((p,k)=>`<button class="${k===it.pi?'on':k<it.pi?'done':''}" data-iq="${SEQ.findIndex(x=>x.t==='pow'&&x.pi===k)}" title="${p[1]}">${p[0]}</button>`).join('')}</div>`:'';
+ const top=`<div class="backrow"><span class="stepn">${q+1} of ${N}</span><button class="sublnk" data-step="who">Skip</button></div><div class="iq-bar"><i style="width:${(q+1)/N*100}%"></i></div>${where}`;
+ const byName=r=>F.findIndex(f=>r.test(f.n));
+ let body='';
+ if(it.t==='what'){const pics=[/^Eggland/,/^Whole milk/,/^Strawberr/,/^Black bean brownie/,/^Broccoli/,/^Blueberr/].map(byName).filter(i=>i>=0);
+  body=`<p class="homeE">What's a power pack?</p><div class="iq-col">${pics.map(i=>thumb(i,'iq-pic')).join('')}</div><h1 class="stepH">A few foods that power up your whole body.</h1><p class="in-lead">Eat your power pack each day and your body gets everything it needs to grow, think and play.</p>`}
+ else if(it.t==='25'){body=`<p class="homeE">Why?</p><div class="iq-big">25</div><h1 class="stepH">Your body needs 25 nutrients every day.</h1><p class="in-lead">Vitamins, minerals, fiber and omega-3. They're tiny, but your body can't work without them.</p><div class="iq-icons">${POWS.map(x=>`<span>${x[0]}<small>${x[1]}</small></span>`).join('')}</div><p class="in-sub">We sort them into 7 body powers. Let's meet them one at a time!</p>`}
+ else if(it.t==='pow'){const [ic,tt,kd,ad,js]=POWS[it.pi];
+  body=`<p class="homeE">Power ${it.pi+1} of ${POWS.length}</p><div class="iq-ic">${ic}</div><h1 class="stepH">${tt}</h1><p class="in-lead">${kd}</p><p class="in-sub">${js.length===1?'1 nutrient charges':js.length+' nutrients charge'} this power:</p><div class="iq-chips">${js.map(j=>`<span>${NM(j)}</span>`).join('')}</div>`}
+ else if(it.t==='nut'){const j=it.j,[ic,tt,,,js]=POWS[it.pi],k=js.indexOf(j),bf=best(j);
+  const ppl=MEM.map(([mk])=>{const m=fam[mk];if(!m||!+m.age)return '';const dd=DRI[group(m)];if(!dd||!dd[j])return '';const b0=bf.find(i=>F[i].v[j]>0);const qq=b0!=null?dd[j]/F[b0].v[j]:0,qr=qq>=2?Math.round(qq*2)/2:Math.max(.25,Math.round(qq*4)/4);const fr=s=>s.replace(/^(\d*)\.(\d+)/,(m0,w,f)=>(w==='0'?'':w)+({'5':'½','25':'¼','75':'¾'}[f]||'.'+f)).replace(/Eggland's egg/,'egg');const eq=b0!=null?`≈ ${esc(fr(label(b0,qr)))}`:'';return `<div class="iq-pp">${av(mk,34)}<b>${esc(m.name||mk)}</b><em>${fmt(dd[j])} ${UN[j]}</em><small>${eq}</small></div>`}).join('');
+  body=`<p class="homeE">${ic} ${tt} · ${k+1} of ${js.length}</p><h1 class="stepH">${NM(j)}</h1>
+  <div class="iq-card"><h3>What is it?</h3><p>${esc(WHAT[j])}</p></div>
+  <div class="iq-card"><h3>How it helps</h3><p class="iq-k">${esc(WHY[j][0].replace(/^./,c=>c.toUpperCase()))}.</p><small>Grown-ups: ${esc(WHY[j][1])}.</small></div>
+  <div class="iq-card"><h3>Where to find it</h3><div class="iq-foods">${bf.map(i=>`<span>${thumb(i,'iq-fimg')}<b>${fn(i)}</b></span>`).join('')}</div></div>
+  ${ppl?`<details class="iq-need"><summary>How much do we need a day?</summary><div class="iq-ppl">${ppl}</div><p class="in-sub">The ≈ shows how much of one food would cover it all by itself.</p></details>`:''}`}
+ else{body=`<p class="homeE">You did it!</p><h1 class="stepH">Now let's build your power pack!</h1><div class="iq-steps"><div><span>1</span><b>Say which foods you like</b></div><div><span>2</span><b>Pick a pack made from them</b></div><div><span>3</span><b>Eat it, and all 7 powers are charged ⚡</b></div><div><span>4</span><b>The rest of the day is room to explore</b></div></div>`}
+ return top+`<div class="iq">${body}</div>`+nav}
 function homeScreen(){return `<div class="home">
  <div class="hav-row">${MEM.map(([k])=>av(k,32)).join('')}</div>
  <p class="homeE">Morton Power Packs</p>
  <h1 class="homeH">One power pack a day gives your body everything it needs.</h1>
  <p class="homeL">Then the rest is your choice!</p>
- <button class="cta" data-step="intro">Let's go</button><button class="sublnk home-sk" data-step="who">Skip to family →</button></div>`}
+ <button class="cta" data-step="intro" data-iq0="1">Let's go</button><button class="sublnk home-sk" data-step="who">Skip to family →</button></div>`}
 function whoScreen(){const done=MEM.filter(([k])=>fam[k].locked).length;
  return `<div class="backrow"><button class="back" data-step="home">← Back</button><span></span></div><h1 class="stepH" style="margin-bottom:6px">Who's planning?</h1><p style="text-align:center;margin:0 0 10px"><button class="sublnk" data-step="intro">What's a power pack?</button></p>
  <p class="who-sub">${done?`${done} of 4 locked in`:'Tap your name'}</p>
@@ -1236,9 +1301,10 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(d.tundo){if(ui.ti>0){ui.ti--;const f=ui.tpool[ui.ti];const m=fam[cur];{const set=f===-1?[...EGGS]:f===-2?[...MILK]:[f];m.loves=(m.loves||[]).filter(x=>!set.includes(x));m.loveX=(m.loveX||[]).filter(x=>x!==f)}if(f===PBJ){m.pbj='';save(cur);renderPlan();return}if(TSI(f)){const key=TSI(f)[1];m.tofuLikes=(m.tofuLikes||[]).filter(x=>x!==key);m.tofuNo=(m.tofuNo||[]).filter(x=>x!==key);save(cur);renderPlan();return}if(f===-1){m.likes=(m.likes||[]).filter(x=>!EGGS.has(x));m.noEggs=false}if(f===-2){m.likes=(m.likes||[]).filter(x=>!MILK.has(x));m.dislikes=(m.dislikes||[]).filter(x=>!MILK.has(x))}m.likes=(m.likes||[]).filter(x=>x!==f);m.dislikes=(m.dislikes||[]).filter(x=>x!==f);save(cur)}renderPlan();return}
  if(d.tdone){fam[cur].tasted=true;save(cur);ui.tpool=null;ui.step=nextStep(cur);renderPlan();window.scrollTo(0,0);return}
  if(d.retaste){fam[cur].tasted=false;ui.tpool=null;ui.step='taste';renderPlan();window.scrollTo(0,0);return}
- if(d.q!==undefined){ui.q=+d.q;renderPlan();setTimeout(()=>{const i=document.querySelector('#who input');if(i&&i.focus)i.focus()},0);return}
+ if(d.iq!==undefined){ui.iq=+d.iq;renderPlan();window.scrollTo(0,0);return}
+  if(d.q!==undefined){ui.q=+d.q;renderPlan();setTimeout(()=>{const i=document.querySelector('#who input');if(i&&i.focus)i.focus()},0);return}
  if(d.act!==undefined){fam[cur].act=+d.act;save(cur);ui.q=0;ui.step=nextStep(cur);renderPlan();window.scrollTo(0,0);return}
- if(d.step){if(d.step==='stats')ui.q=KNOWN_AGE[cur]?1:0;if(d.step==='next'){ui.step=nextStep(cur);ui.swap=null;renderPlan();window.scrollTo(0,0);return}ui.step=d.step;ui.swap=null;ui.repick=false;renderPlan();window.scrollTo(0,0);return}
+ if(d.step){if(d.step==='stats')ui.q=KNOWN_AGE[cur]?1:0;if(d.step==='next'){ui.step=nextStep(cur);ui.swap=null;renderPlan();window.scrollTo(0,0);return}if(d.step==='intro')ui.iq=0;ui.step=d.step;ui.swap=null;ui.repick=false;renderPlan();window.scrollTo(0,0);return}
  if(d.openday!==undefined){ui.step='day';ui.slot=+d.openday;ui.editing={};ui.swap=null;renderPlan();window.scrollTo(0,0);return}
  if(d.doneForm){ui.step=nextStep(cur);renderPlan();window.scrollTo(0,0);return}
 
