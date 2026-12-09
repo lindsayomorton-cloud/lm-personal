@@ -1745,6 +1745,40 @@ body.deep:has(#who .op) .op-pw>span{display:grid!important;place-items:center}
 @keyframes fsIn{from{opacity:0;transform:scale(.5) rotate(-8deg)}to{opacity:1;transform:none}}
 @keyframes fsBob{from{translate:0 0;rotate:-1.2deg;scale:1}to{translate:0 -8px;rotate:1.2deg;scale:1.025}}
 @media (prefers-reduced-motion:reduce){.fsplash img{animation:none}}
+
+/* ===== Home v2: logo, gems, big CTA ===== */
+.home2{display:grid;justify-items:center;gap:clamp(10px,2vh,22px);text-align:center;padding:clamp(4px,1vh,12px) 0}
+.hlogo{margin:0;line-height:0}
+.hlogo img{width:min(640px,92%);height:auto;filter:drop-shadow(0 10px 20px rgba(60,0,120,.22));animation:fsIn .8s cubic-bezier(.2,1.4,.4,1) both}
+.homeT{margin:0;font-size:clamp(20px,2.6vw,34px);font-weight:800;line-height:1.25;color:#1e1060;max-width:24ch}
+.hgems{display:flex;justify-content:center;gap:clamp(4px,1vw,14px);flex-wrap:nowrap;width:100%}
+.hgems>span{font-size:clamp(34px,6.4vw,78px);animation:gemBob 2.6s ease-in-out var(--d) infinite alternate;line-height:0}
+.hgems .gel{width:1.25em;height:1.1em}
+@keyframes gemBob{from{translate:0 0}to{translate:0 -7px}}
+.hcta{display:flex;align-items:center;justify-content:center;gap:clamp(8px,2vw,22px);width:100%}
+.hcta .cta{margin:0!important;width:min(560px,78%)!important;font-style:italic;font-weight:900!important;font-size:clamp(22px,3.2vw,38px)!important;color:#1e1060!important}
+.spk{width:clamp(22px,3vw,40px);height:clamp(30px,4vw,54px);position:relative;flex:0 0 auto}
+.spk::before,.spk::after,.spk{background:none}
+.spk::before,.spk::after{content:'';position:absolute;width:100%;height:5px;border-radius:5px;background:#e8ff3a;box-shadow:0 0 8px #c6ff1a}
+.spk.l::before{top:20%;transform:rotate(30deg)}.spk.l::after{bottom:20%;transform:rotate(-30deg)}
+.spk.r::before{top:20%;transform:rotate(-30deg)}.spk.r::after{bottom:20%;transform:rotate(30deg)}
+.spk{animation:spk 1.4s ease-in-out infinite alternate}@keyframes spk{from{opacity:.5;scale:.9}to{opacity:1;scale:1.08}}
+@media (prefers-reduced-motion:reduce){.hgems>span,.spk{animation:none}}
+/* ===== Name tabs v2: glossy pill images ===== */
+.namebar{top:6px!important;align-items:center!important;gap:clamp(4px,.8vw,12px)!important}
+body{padding-top:clamp(56px,7vw,84px)!important}
+.nb-tab{border:0!important;border-radius:0!important;box-shadow:none!important;background:center/100% 100% no-repeat!important;height:clamp(40px,5.4vw,66px)!important;padding:0 clamp(8px,1.6vw,22px)!important;display:flex!important;align-items:center;justify-content:center;gap:clamp(4px,.7vw,10px);filter:drop-shadow(0 6px 12px rgba(11,37,69,.2))}
+.nb-home{background-image:url(img/tab-home.webp)!important;width:clamp(42px,5.6vw,68px)!important;padding:4px!important}
+.nb-case{background-image:url(img/tab-case.webp)!important}.nb-lindsay{background-image:url(img/tab-lindsay.webp)!important}.nb-van{background-image:url(img/tab-van.webp)!important}.nb-dean{background-image:url(img/tab-dean.webp)!important}
+.nb-ic{display:grid;place-items:center;width:clamp(18px,2.6vw,36px);height:clamp(18px,2.6vw,36px);flex:0 0 auto}.nb-ic svg{width:100%;height:100%;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}
+.nb-nm{font-style:italic;font-weight:900;font-size:clamp(11px,2vw,28px);letter-spacing:-.01em;color:#fff;white-space:nowrap;text-shadow:0 2px 0 rgba(0,0,0,.28),0 0 1px rgba(0,0,0,.4);font-family:Figtree,system-ui,sans-serif}
+.nb-nm b{font-size:1.12em;font-weight:900}
+.nb-wrap:not(.on) .nb-tab,.nb-home:not(.on){height:clamp(40px,5.4vw,66px)!important;opacity:.92}
+.nb-wrap.on .nb-tab,.nb-home.on{height:clamp(44px,6vw,72px)!important;opacity:1;filter:drop-shadow(0 0 10px rgba(255,255,255,.9)) drop-shadow(0 8px 16px rgba(11,37,69,.3))!important;box-shadow:none!important}
+@media (max-width:520px){.nb-nm{font-size:0}.nb-nm b{font-size:18px}.nb-ic{width:20px;height:20px}}
+@media (max-width:600px){.hcta .spk{display:none}.hcta .cta{width:100%!important;font-size:20px!important;padding:0 18px!important}}
+.hgems>span{font-size:clamp(34px,6.8vw,88px)}
+.nb-nm{font-size:clamp(11px,2.1vw,30px)}
 </style>
 </main>
 
@@ -2398,13 +2432,12 @@ function nodScreen(){const j=nodIndex(),pi=POWS.findIndex(p=>p[4].includes(j)),[
  <details class="iq-need sec"><summary>Does our pack have enough?</summary><div class="iq-ppl">${ppl}</div></details></div>
  <div class="iq-nav"><button class="back" data-step="who">← Back</button><button class="cta iq-next" data-step="who">Done</button></div>`}
 function speak(t){try{const s=window.speechSynthesis;if(!s)return;s.cancel();const u=new SpeechSynthesisUtterance(t);u.rate=.92;u.pitch=1.05;s.speak(u)}catch(e){}}
-function homeScreen(){return `<div class="home">
- <div class="hav-row ptabs">${MEM.map(([k])=>av(k,44)).join('')}</div>
- <div class="fsplash" aria-hidden="true"><img src="img/fruit-splash.webp" alt=""></div>
- <h1 class="homeH">One <mark class="hm-pp">power pack</mark> a day gives your body everything it needs.</h1>
- <p class="homeL">Then the rest of the day is room to explore!</p>
- <button class="cta" data-step="intro" data-iq0="1">Let's go</button><button class="sublnk home-sk" data-step="who">Skip to family →</button>
- <p class="homeE home-brand">Morton Power Packs</p></div>`}
+function homeScreen(){return `<div class="home home2">
+ <h1 class="hlogo"><img src="img/logo.webp" alt="Morton Power Packs"></h1>
+ <p class="homeT rd">One power pack a day gives your body everything it needs.</p>
+ <div class="hgems">${POWS.map((p,k)=>`<span style="--d:${k*.18}s" title="${p[1]}">${p[0]}</span>`).join('')}</div>
+ <div class="hcta"><i class="spk l"></i><button class="cta" data-step="intro" data-iq0="1">Build My Power Pack</button><i class="spk r"></i></div>
+ </div>`}
 function whoScreen(){const done=MEM.filter(([k])=>fam[k].locked).length;
  return `<div class="backrow"><button class="back" data-step="home">← Back</button><span></span></div><h1 class="stepH" style="margin-bottom:6px">Who's planning?</h1>
  <p class="who-sub">${done?`${done} of 4 locked in`:'Tap your name'}</p>
@@ -2575,8 +2608,9 @@ new MutationObserver(()=>{const g=document.querySelector('.asmg:not([data-done])
  for(let k=0;k<18;k++){const b=document.createElement('i');const s=10+Math.random()*46;b.style.cssText=`left:${Math.random()*100}%;width:${s}px;height:${s}px;animation-duration:${9+Math.random()*12}s;animation-delay:${-Math.random()*20}s;--sway:${(Math.random()*60-30).toFixed(0)}px`;L.appendChild(b)}
  document.body.appendChild(L)})();
 const NB_STAR=`<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 34c-4-1-6 2-5 4M56 34c4-1 6 2 5 4" stroke="#0b2545" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M32 4l8.2 16.6 18.3 2.7-13.2 12.9 3.1 18.2L32 45.8l-16.4 8.6 3.1-18.2L5.5 23.3l18.3-2.7z" fill="#ffd400" stroke="#0b2545" stroke-width="3" stroke-linejoin="round"/><circle cx="26.5" cy="29" r="2.6" fill="#0b2545"/><circle cx="37.5" cy="29" r="2.6" fill="#0b2545"/><path d="M26 35.5q6 5.5 12 0" stroke="#0b2545" stroke-width="2.8" fill="none" stroke-linecap="round"/><circle cx="22.5" cy="34" r="2.4" fill="#ff8fb8"/><circle cx="41.5" cy="34" r="2.4" fill="#ff8fb8"/></svg>`;
+const NB_IC={"case": "<svg viewBox=\"0 0 24 24\"><path d=\"M13.5 1.5 4 13.5h6.2L8.8 22.5 20 9.6h-6.5z\" fill=\"#fff35a\" stroke=\"#fff\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/></svg>", "lindsay": "<svg viewBox=\"0 0 24 24\"><path d=\"M12 7.5C10 3.4 3.6 1.8 2.4 5c-1 2.7 1.6 6 5 6.6-3 .7-4.6 3.6-3 6 1.7 2.6 5.8 1 7.6-3.3 1.8 4.3 5.9 5.9 7.6 3.3 1.6-2.4 0-5.3-3-6 3.4-.6 6-3.9 5-6.6C20.4 1.8 14 3.4 12 7.5z\" fill=\"#ff9ad6\" stroke=\"#fff\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><path d=\"M12 7v13\" stroke=\"#fff\" stroke-width=\"1.6\" stroke-linecap=\"round\"/></svg>", "van": "<svg viewBox=\"0 0 24 24\"><path d=\"M20.5 8.5C18.6 4.4 13.4 2.6 9 4.6 4.2 6.8 2.3 12.4 4.6 17c2.4 4.6 8.4 5.6 11.6 2.2-3.6.9-7-1-7.6-4.4-.6-3.3 1.7-6.4 5-6.6 2.6-.2 4.4 1 5.6 2.8z\" fill=\"#7fe3ff\" stroke=\"#fff\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/></svg>", "dean": "<svg viewBox=\"0 0 24 24\"><path d=\"M21.5 2.5 9.6 10.4a6 6 0 1 0 4 4z\" fill=\"#ffd23a\" stroke=\"#fff\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><circle cx=\"9.5\" cy=\"14.5\" r=\"3.4\" fill=\"#fff6c8\"/></svg>"};
 function navTabs(step,cur,MEM,AV){const n=document.querySelector('.namebar');if(!n)return;const home=['home','intro','nod','clues','who'].includes(step);
- n.innerHTML=`<button class="nb-tab nb-home${home?' on':''}" data-step="home" aria-label="Home" title="Home">${NB_STAR}</button>`+MEM.map(([k,nm])=>{const on=!home&&cur===k;return `<span class="nb-wrap${on?' on':''}" style="--c:${(AV[k]||['#777'])[0]}"><button class="nb-tab" data-mem="${k}" aria-label="${nm}'s power packs" title="${nm}'s power packs"><img src="img/plate-${k}.png" alt=""></button>${on?`<button class="nb-x" data-step="home" aria-label="Close ${nm}'s page" title="Back to home">×</button>`:''}</span>`}).join('')}
+ n.innerHTML=`<button class="nb-tab nb-home${home?' on':''}" data-step="home" aria-label="Home" title="Home">${NB_STAR}</button>`+MEM.map(([k,nm])=>{const on=!home&&cur===k;return `<span class="nb-wrap${on?' on':''}" style="--c:${(AV[k]||['#777'])[0]}"><button class="nb-tab nb-${k}" data-mem="${k}" aria-label="${nm}'s power packs" title="${nm}'s power packs"><span class="nb-ic">${NB_IC[k]||''}</span><span class="nb-nm"><b>${nm[0]}</b>MORTON</span></button>${on?`<button class="nb-x" data-step="home" aria-label="Close ${nm}'s page" title="Back to home">×</button>`:''}</span>`}).join('')}
 document.addEventListener('click',e=>{if(e.target.closest('.namebar button')&&location.hash&&location.hash!=='#plan'){history.replaceState(null,'','#plan');window.dispatchEvent(new HashChangeEvent('hashchange'))}},true);
 
 (()=>{const s=document.querySelector('.sky');if(!s||matchMedia('(prefers-reduced-motion: reduce)').matches)return;let tx=0,ty=0,x=0,y=0;
