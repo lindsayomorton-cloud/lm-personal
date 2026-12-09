@@ -1367,6 +1367,10 @@ body.bare #who .who-av,.who-av{padding:10px 14px!important;width:min(100%,220px)
 .avatar.plate{padding:4% 6%!important}
 .avatar.plate img,.who-av img{filter:drop-shadow(0 1px 1.5px rgba(11,37,69,.45)) drop-shadow(0 0 6px rgba(11,37,69,.15))!important}
 body.bare #who .who-av,.who-av{padding:8px 10px!important}
+.avatar.plate{display:inline-flex!important;align-items:center;justify-content:center}
+.avatar.plate img,.who-av img{width:100%!important;height:auto!important;max-height:100%;max-width:100%}
+.who-av{display:flex!important;align-items:center;justify-content:center}
+.avatar.plate{padding:3px 8px!important}
 </style>
 </main>
 
@@ -1957,8 +1961,8 @@ function storyPage(q){const d=DRI['4-8'],byName=r=>F.findIndex(f=>r.test(f.n));
   ['They\'re called <b>vitamins and minerals</b>. They\'re way too tiny to see, but they do giant jobs.','Some build your bones. Some fight germs. Some help your brain learn and your eyes see in the dark.','Your body can\'t make most of them, so they have to come from <b>food</b>, every single day.'],
   `${grid(()=>true,'pop')}<p class="stb-cap">25 helpers, each with a job to do</p>`);
  if(q===1){const fs=[[/^Strawberr/,1],[/^Whole milk/,1],[/^Eggland/,2]].map(([r,qq])=>[byName(r),qq]).filter(x=>x[0]>=0);
-  return page(1,"What's a power pack?",'Every food is good at different helpers.',
-  ['Strawberries are packed with <b>vitamin C</b>. Milk is full of <b>calcium</b>. Eggs have <b>B12</b> and <b>choline</b>.','But no single food has all 25. Strawberries have almost no calcium. Milk has almost no vitamin C.','That\'s why <b>one food can\'t do it alone.</b>'],
+  return page(1,"What's a power pack?",'No one food has all 25.',
+  ['Every food brings <b>some</b> of the helpers. Strawberries bring lots of <b>vitamin C</b>. Milk brings <b>calcium</b>. Eggs bring <b>B12</b> and <b>choline</b>.','But strawberries have almost no calcium, and milk has almost no vitamin C.','So to get all 25, you need <b>a few different foods working together</b>.'],
   `<div class="stb-foods">${fs.map(([i,qq])=>{const on=j=>F[i].v[j]*qq/d[j]>=.2,n=Array.from({length:25},(_,j)=>on(j)).filter(Boolean).length;return `<div class="stbf">${thumb(i,'stbf-img')}<b>${esc(kfn(i))}</b>${grid(on,'mini')}<small>${n} of 25</small></div>`}).join('')}</div>`)}
  if(q===2){const pk=P.filter(x=>x.g==="Kids' favorites"&&/ages 4-8/.test(x.s)&&!x.it.some(([i])=>BANNED.has(i))).sort((a,b)=>a.it.filter(([i])=>PUSH.has(i)).length-b.it.filter(([i])=>PUSH.has(i)).length)[0];
   const t=Array(25).fill(0);pk.it.forEach(([i,qq])=>{if(F[i])for(let j=0;j<25;j++)t[j]+=F[i].v[j]*qq});const vis=pk.it.filter(([i])=>F[i]&&!PUSH.has(i)&&pic(i)).slice(0,6);const n=t.filter((v,j)=>v>=d[j]).length;
