@@ -609,6 +609,29 @@ body.bare #who .tb.love:active{transform:translateY(6px);box-shadow:0 2px 0 #0b2
 .nchips i:first-child{background:#c6ff1a}
 .ft-sm .nchips i{font-size:11px;padding:3px 5px}
 .nleg{margin:0 0 8px;font-size:14px;color:#1d3a5c;text-align:center}
+
+/* nutrient thermometers */
+.thermo{margin-top:14px;border-radius:20px;background:rgba(255,255,255,.75);border:2px solid #e6eef6;padding:4px 12px}
+.thermo summary{cursor:pointer;min-height:48px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:clamp(16px,1.8vw,19px);color:#0b2545;list-style:none}
+.thermo summary::-webkit-details-marker{display:none}
+.thermo[open] summary{border-bottom:2px dashed #d6e2ee;margin-bottom:12px}
+.th-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:14px 8px;padding:4px 0 6px}
+.th{display:grid;justify-items:center;gap:2px;text-align:center}
+.th-tube{position:relative;width:18px;height:90px;border-radius:10px 10px 0 0;background:#eef3f8;border:2px solid #c9d7e6;border-bottom:0;overflow:hidden}
+.th-tube i{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(0deg,#ff7a00,#ffb800);border-radius:6px 6px 0 0}
+.th-b{width:30px;height:30px;margin-top:-6px;border-radius:50%;background:#ff7a00;border:2px solid #c9d7e6}
+.th.ok .th-tube i{background:linear-gradient(0deg,#2fae4a,#8fe000)}.th.ok .th-b{background:#2fae4a}
+.th.over .th-tube i{background:linear-gradient(0deg,#c2006a,#ff3fa4)}.th.over .th-b{background:#c2006a}
+.th b{font-size:13px;color:#0b2545;line-height:1.1;margin-top:4px}
+.th em{font-style:normal;font-size:15px;font-weight:800;color:#0b2545}
+.th small{font-size:11px;color:#1d3a5c;line-height:1.2}
+.th.ok small{color:#2a7a00;font-weight:700}
+.th-note{margin:4px 0 8px;font-size:13px;color:#1d3a5c;text-align:center}
+
+.th-tube s{position:absolute;left:-4px;right:-4px;bottom:50%;height:0;border-top:3px solid #0b2545}
+.th-cal .th-tube{width:22px}
+.th-cal .th-tube i{background:linear-gradient(0deg,#0a6cf0,#7fd6ff)}.th-cal .th-b{background:#0a6cf0}
+.th-cal em{font-size:16px}
 </style>
 </main>
 
@@ -807,6 +830,7 @@ function kidPickScreen(slot){const k=cur,m=fam[k],n=esc(m.name),b=baseline(m),ke
  <div class="kp"><div class="kp-top"><b>${esc(title(p,KID))}</b><span>${j+1} of ${deck.length}</span></div>
  <p class="nleg">% = how much of the day's need each food covers</p><div class="kp-foods">${it.map(([i,t])=>{const row=i>=0?p.it.findIndex(a=>a[0]===i):-1,on=ui.ksw&&ui.ksw.pid===p.id&&ui.ksw.row===row;const lvT=i>=0?(m.loves||[]).includes(i):i===-1?[...EGGS].some(x=>(m.loves||[]).includes(x)):i===-2?[...MILK].some(x=>(m.loves||[]).includes(x)):false;const gi=i===-1?p.it.filter(([x])=>EGGS.has(x)):i===-2?p.it.filter(([x])=>MILK.has(x)):p.it.filter(([x])=>x===i);return `<div class="kp-f${on?' on':''}${lvT?' kp-love':''}">${thumb(i,'kp-p')}<span>${esc(t)}</span>${nutChips(gi,m,3)}${row>=0?`<button class="kswb fswap${on||EXOTIC.test(F[i].n)?' show':''}" data-ksw="${slot},${p.id},${row}">${on?'Close':'🔄 Find swap'}</button>`:''}</div>`}).join('')}</div>${ui.ksw&&ui.ksw.pid===p.id?kswPanel(slot,p):''}
  ${(()=>{const lv=new Set(m.loves||[]);const L2=[...new Set(p.it.filter(([i])=>lv.has(i)).map(([i])=>EGGS.has(i)&&KID?'eggs':MILK.has(i)&&KID?'milk':(KID?kidName(F[i].d[3]||F[i].n):F[i].d[3]||F[i].n)))];return L2.length?`<div class="kp-star"><span>★</span>Built around ${esc(L2.join(', ').replace(/, ([^,]*)$/,' & $1'))}</div>`:''})()}
+ ${thermos(p.it,m,false)}
  <div class="kp-cal"><b>${p.k.toLocaleString()} cal</b> · <span>${left>=0?left.toLocaleString()+' cal free':Math.abs(left).toLocaleString()+' over'}</span> · <span>about ${protOf(p.it)} g protein</span></div>${mealsHtml(p.it,m,bd)}</div>
  <div class="tbtns"><button class="tb no" data-knext="${slot}" aria-label="Show another pack">✕</button><button class="tb yes" data-use="${p.id}" data-slot="${slot}" ${bd?'data-bd="1"':''} aria-label="Pick this pack">♥</button></div>
  <div class="kp-lab"><span>Another pack</span><span>Pick it!</span></div>
@@ -818,6 +842,13 @@ function pickScreen(slot){if(!ui.browse||ui.browse!==slot+1)return kidPickScreen
 const KS=['Vit A','Vit C','Vit D','Vit E','Vit K','B1','B2','Niacin','B5','B6','Folate','B12','Choline','Calcium','Iron','Magnesium','Potassium','Zinc','Phosphorus','Selenium','Copper','Manganese','Iodine','Fiber','Omega-3'];
 function nutTop(items,m,n=3){const d=DRI[group(m)];if(!d)return [];const t=Array(25).fill(0);items.forEach(([i,q])=>{if(F[i])for(let j=0;j<25;j++)t[j]+=F[i].v[j]*q});return t.map((v,j)=>[j,d[j]?Math.round(v/d[j]*100):0]).filter(x=>x[1]>=10).sort((a,b)=>b[1]-a[1]).slice(0,n)}
 const nutChips=(items,m,n=3)=>{const t=nutTop(items,m,n);return t.length?`<span class="nchips">${t.map(([j,p])=>`<i>${KS[j]} ${p}%</i>`).join('')}</span>`:''};
+function thermos(items,m,open){const g=group(m),d=DRI[g],u=ulOf(g)||{};if(!d)return '';const t=Array(25).fill(0);items.forEach(([i,q])=>{if(F[i])for(let j=0;j<25;j++)t[j]+=F[i].v[j]*q});
+ const fmt=v=>v>=100?Math.round(v).toLocaleString():v>=10?Math.round(v):Math.round(v*10)/10;
+ const cells=t.map((v,j)=>{const pct=d[j]?v/d[j]*100:0,fill=Math.min(100,pct/2),left=Math.max(0,d[j]-v),over=u[j]!=null&&v>u[j];
+  return `<div class="th${pct>=100?' ok':''}${over?' over':''}" title="${KN[j]}: ${fmt(v)} of ${fmt(d[j])} ${UN[j]}"><div class="th-tube"><i style="height:${fill}%"></i><s></s></div><span class="th-b"></span><b>${KS[j]}</b><em>${Math.round(pct)}%</em><small>${over?'over limit':left>0?fmt(left)+' '+UN[j]+' left':'✓ covered'}</small></div>`}).join('');
+ const lo=t.map((v,j)=>[j,d[j]?v/d[j]:9]).filter(x=>x[1]<1).length;const b=baseline(m),kc=Math.round(items.reduce((s,[i,q])=>s+(F[i]?F[i].k*q:0),0)),kp=b?Math.min(100,kc/b*100):0;
+ const cal=b?`<div class="th th-cal"><div class="th-tube"><i style="height:${kp}%"></i></div><span class="th-b"></span><b>Calories</b><em>${kc.toLocaleString()}</em><small>${Math.max(0,b-kc).toLocaleString()} free for the day</small></div>`:'';
+ return `<details class="thermo"${open?' open':''}><summary>🌡️ All 25 nutrients · ${lo?lo+' still to go':'everything covered'}</summary><div class="th-g">${cal}${cells}</div><p class="th-note">The line in each tube is ${isKid(cur,m)?'your':esc(m.name)+"'s"} full day. Above the line = extra. Calories show what's left to eat however ${isKid(cur,m)?'you':'they'} like.</p></details>`}
 function foodTiles(items,kid,cls='ft',slot){const out=[];if(kid){const e=eggCount(items),mk=milkCups(items);if(e)out.push([-1,`${e} eggs`]);if(mk)out.push([-2,`${mk} cup${mk>1?'s':''} milk`])}
  items.forEach(([i,q],row)=>{if((kid&&(EGGS.has(i)||MILK.has(i)))||i===SALT||i===D3)return;out.push([i,kid?kidName(label(i,q)):label(i,q)+(i===TOFU?` (${tStyles()})`:''),row])});
  const ex=items.filter(([i])=>i===SALT||i===D3).map(([i,q])=>label(i,q));
@@ -842,7 +873,7 @@ function dayCard(slot){const k=cur,m=fam[k],pk=m.packs[slot],b=baseline(m),L=m.l
  const status=issues.length?`<div class="status warn"><details><summary>${issues.length} thing${issues.length>1?'s':''} to fix</summary><p style="margin:6px 0 0">${issues.map(esc).join(', ')}. Tap Edit, then Swap or − on a food.</p></details></div>`:`<div class="status ok">Every vitamin and mineral covered</div>`;
  const last=pk.swaps&&pk.swaps.length?pk.swaps[pk.swaps.length-1]:null;
  let list;
- if(!ed)list=foodTiles(pk.items,isKid(k,m),'ft ft-lg',L?undefined:slot)+(ui.swap&&ui.swap.slot===slot?`<div class="dswap"><div class="dswap-h"><b>Swaps for ${esc((isKid(k,m)?kidName:(s=>s))(F[pk.items[ui.swap.row][0]].d[3]||F[pk.items[ui.swap.row][0]].n))}</b><button class="sublnk" data-dsw="${slot},${ui.swap.row}">Close</button></div>${drawer()}</div>`:'')+mealsHtml(pk.items,m,pk.burger);else if(false)list=`<ul class="foods">${pk.items.map(([i,q])=>`<li><span>${esc(label(i,q))}</span><span class="k">${Math.round(F[i].k*q)} cal</span></li>`).join('')}</ul>`;
+ if(!ed)list=foodTiles(pk.items,isKid(k,m),'ft ft-lg',L?undefined:slot)+thermos(pk.items,m,true)+(ui.swap&&ui.swap.slot===slot?`<div class="dswap"><div class="dswap-h"><b>Swaps for ${esc((isKid(k,m)?kidName:(s=>s))(F[pk.items[ui.swap.row][0]].d[3]||F[pk.items[ui.swap.row][0]].n))}</b><button class="sublnk" data-dsw="${slot},${ui.swap.row}">Close</button></div>${drawer()}</div>`:'')+mealsHtml(pk.items,m,pk.burger);else if(false)list=`<ul class="foods">${pk.items.map(([i,q])=>`<li><span>${esc(label(i,q))}</span><span class="k">${Math.round(F[i].k*q)} cal</span></li>`).join('')}</ul>`;
  else if(false){const e=eggCount(pk.items),ek=Math.round(pk.items.filter(([i])=>EGGS.has(i)).reduce((s,[i,q])=>s+F[i].k*q,0));list=`<ul class="foods">${e?`<li><span>${e} eggs <span class="k">any mix that meets the targets</span></span><span class="k">${ek} cal</span></li>`:''}${(()=>{const mk=milkCups(pk.items);return mk?`<li><span>${mk} cup${mk>1?'s':''} milk <span class="k">fortified, any kind that fits</span></span><span class="k">${Math.round(pk.items.filter(([i])=>MILK.has(i)).reduce((s,[i,q])=>s+F[i].k*q,0))} cal</span></li>`:''})()}${pk.items.filter(([i])=>!EGGS.has(i)&&!MILK.has(i)).map(([i,q])=>`<li><span>${esc(kidName(label(i,q)))}</span><span class="k">${Math.round(F[i].k*q)} cal</span></li>`).join('')}</ul>`}
  else list=`${last?`<div class="undo">Swapped ${esc(F[last.out[0]].n.toLowerCase())}${last.in.length?' for '+last.in.map(([i,q])=>esc(label(i,q))).join(' + '):''}. <button class="lnk" data-undo="${slot}">Undo</button></div>`:''}<ul class="foods ed">${pk.items.map(([i,q],x)=>{const open=ui.swap&&ui.swap.slot===slot&&ui.swap.row===x;return `<li><div class="q"><button data-dq="${slot},${x}" aria-label="Less">−</button><button data-iq="${slot},${x}" aria-label="More" ${q>=MAXU[i]?'disabled':''}>+</button></div><span>${esc(label(i,q))}</span><button class="swb" data-sw="${slot},${x}" aria-expanded="${open}">Swap</button>${open?drawer():''}</li>`}).join('')}</ul>
  <select class="sel" data-add="${slot}" aria-label="Add a food"><option value="">+ Add a food</option>${F.map((f,i)=>`<option value="${i}">${esc(f.n)}</option>`).join('')}</select>`;
