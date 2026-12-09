@@ -20,7 +20,7 @@ button{cursor:pointer}
 ::selection{background:var(--pink);color:#fff}
 a:focus-visible,button:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.page{max-width:1600px;margin:auto;overflow:clip}
+.page{max-width:none;margin:auto;overflow:clip}
 
 /* the pink dot after headings */
 .dot{color:var(--pink)}
