@@ -6,7 +6,7 @@
 <title>Morton Power Packs</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Lexend:wght@400;500;700;800;900&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday, calm, kitchen-table
    IDEA a family's fridge-door plan: one card per person, one clear number, everything else tucked away
@@ -1318,6 +1318,46 @@ body.deep .cmx .cf{max-width:none}
 .tk.on .tk-w,.tk.on .tk-ic{color:#fff}
 .tk:not(.on) .tk-w{opacity:.18}
 .tkg.mini .tk-w,.tkg.mini .tk-ic,.tkg.mini .tk b{display:none}
+
+/* ===== readability for new readers & dyslexia ===== */
+body.bare #who,body.bare #who button,body.bare #who input{font-family:Lexend,Figtree,system-ui,sans-serif!important;word-spacing:.08em;letter-spacing:.01em}
+body.bare #who p,body.bare #who li{line-height:1.55}
+/* calmer, more solid glass so text isn't over a busy photo */
+body.bare #who{background:linear-gradient(135deg,rgba(255,255,255,.86),rgba(240,250,255,.78))!important}
+/* no all-caps labels, no italics */
+body.bare #who .homeE,.iq-card h3,.pdo small,.feel h4,.hz-n,.clue-q span,.iq-body h3,.wz-stat small,.jar span,.stb-t .homeE{text-transform:none!important;letter-spacing:.01em!important}
+body.bare #who .homeE{font-size:clamp(16px,1.6vw,19px)!important;font-weight:800!important}
+.iq-card h3,.iq-body h3,.feel h4,.iq-card.feel h3{font-size:16px!important;font-weight:800!important;color:#1e5fb4!important}
+.pdo small{font-size:15px!important}
+.feel p,.feel p *{font-style:normal!important}
+.clue-q span{font-size:16px!important}
+/* dark text everywhere (no faint grey) */
+.in-sub,.clue-foot,.iq-card small,.wz-i p,.jar span,.jars-n,.stb-cap,.np-pack,.edu-s,.th-note,.who-pk,.nod small,.bdg-l small,.iq-pp small,.sbf small,.stbd small,.pdo small,.hz p,.cmx p,.zoom p{color:#0b2545!important;opacity:1!important}
+.in-sub,.clue-foot,.jars-n{font-size:16px!important}
+/* bigger small text */
+.pdo span{font-size:16px!important}
+.iq-foods b,.qz-b b{font-size:16px!important}
+.np-pack{font-size:15px!important}
+.wz-i p{font-size:17px!important}
+.jar span{font-size:15px!important}
+/* storybook text on a solid card */
+.stb-t{background:rgba(255,255,255,.95);border-radius:26px;padding:clamp(18px,2.6vw,32px);box-shadow:0 8px 24px rgba(11,37,69,.08)}
+.stb-p{color:#0b2545}
+/* nutrient tiles: solid name label */
+.tk-w{opacity:.24}
+.tk.on b{background:#fff;color:#0b2545!important;text-shadow:none!important;border-radius:5cqw;padding:2.5cqw 4cqw;margin:0 5%;font-size:14.5cqw;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.tk.on b.long{font-size:12cqw}
+.tk:not(.on) b{color:#0b2545}
+/* power chips on food photos and highlight marks stay */
+.wp-t p,.edu-f,.edu-r span{color:#0b2545}
+
+.tkg:not(.mini){width:min(600px,100%)!important}
+.tkg.light{width:min(460px,100%)!important}
+.tk.on b{font-size:17cqw!important;padding:3cqw 4cqw!important}
+.tk.on b.long{font-size:13.5cqw!important}
+.tl,.tb-l,.tlab{color:#0b2545}
+.tbw span{color:#0b2545!important;font-size:clamp(17px,2vw,20px)!important;font-weight:900!important}
+.tl{font-size:clamp(20px,2.6vw,28px)}
 </style>
 </main>
 
@@ -1660,7 +1700,7 @@ function tasteScreen(){const m=fam[cur],n=esc(m.name);if(!ui.tpool||ui.tpoolFor!
  <h1 class="stepH">${isKid(cur,m)?`${n}, do you like it?`:`Does ${n} like it?`}</h1>
  <div class="deck"><div class="tcard${pic(f)?' has-pic':''}" id="tcard">${pic(f)?`<img class="tpic" src="${pic(f)}" alt="" draggable="false">`:`<div class="temo">${emo(f)}</div>`}<div class="tname">${f===PBJ?'PB & J':TSI(f)?(isKid(cur,m)?TSI(f)[2]:TSI(f)[3]):f===-1?'Eggs':f===-2?'Milk':esc((s=>s.charAt(0).toUpperCase()+s.slice(1))(isKid(cur,m)?kidName(F[f].n):F[f].n.replace(/ \(e\.g\. [^)]*\)/,'')).replace(/ \(sunned\)/,'').replace(/, cooked/,''))}</div><div class="tl nope">NOPE</div><div class="tl yes">YUM</div></div></div>
  ${eduHtml(f,m)}
- <div class="tbtns tb3"><div class="tbw"><button class="tb no tb-s" data-like="0" aria-label="No">${svgI('x')}</button><span>No</span></div><div class="tbw"><button class="tb yes" data-like="1" aria-label="Yes">${svgI('heart','fill')}</button><span>Yes</span></div><div class="tbw"><button class="tb love" data-like="2" aria-label="Love it">${svgI('star','fill')}</button><span>LOVE IT!</span></div></div>
+ <div class="tbtns tb3"><div class="tbw"><button class="tb no tb-s" data-like="0" aria-label="No">${svgI('x')}</button><span>No</span></div><div class="tbw"><button class="tb yes" data-like="1" aria-label="Yes">${svgI('heart','fill')}</button><span>Yes</span></div><div class="tbw"><button class="tb love" data-like="2" aria-label="Love it">${svgI('star','fill')}</button><span>Love it!</span></div></div>
  <div style="text-align:center"><button class="lnk" data-like="0">Skip this one</button></div>`}
 function answerTaste(like,love){if(!ui.tpool||ui.ti>=ui.tpool.length)return;const m=fam[cur],f=ui.tpool[ui.ti];{const set=f===-1?[...EGGS]:f===-2?[...MILK]:f>=0?[f]:[];m.loves=(m.loves||[]).filter(x=>!set.includes(x));if(love)m.loves.push(...set);if(f===PBJ||TSI(f)){m.loveX=(m.loveX||[]).filter(x=>x!==f);if(love)m.loveX.push(f)}}
  if(f===PBJ){m.pbj=like?'yes':'no';{const pbI=F.findIndex(x=>x.n==='Peanut butter');if(pbI>=0){m.likes=(m.likes||[]).filter(x=>x!==pbI);m.dislikes=(m.dislikes||[]).filter(x=>x!==pbI);m.loves=(m.loves||[]).filter(x=>x!==pbI);(like?m.likes:m.dislikes).push(pbI);if(love)m.loves.push(pbI)}}ui.thist.push(f);ui.ti++;save(cur);renderPlan();return}
@@ -1899,7 +1939,7 @@ function cluesScreen(){const N=CLUES.length,q=Math.max(0,Math.min(N,ui.cq||0));u
 const STORY=4;
 function storyPage(q){const d=DRI['4-8'],byName=r=>F.findIndex(f=>r.test(f.n));
  const CODE=['A','C','D','E','K','B1','B2','B3','B5','B6','B9','B12','','Ca','Fe','Mg','K','Zn','P','Se','Cu','Mn','I','',''];
- const NAMEK=['Vitamin A','Vitamin C','Vitamin D','Vitamin E','Vitamin K','Thiamin','Riboflavin','Niacin','B5','B6','Folate','B12','Choline','Calcium','Iron','Magnesium','Potassium','Zinc','Phosphorus','Selenium','Copper','Manganese','Iodine','Fiber','Omega-3'];
+ const NAMEK=['Vitamin A','Vitamin C','Vitamin D','Vitamin E','Vitamin K','Thiamin','Riboflavin','Niacin','Vitamin B5','Vitamin B6','Folate','Vitamin B12','Choline','Calcium','Iron','Magnesium','Potassium','Zinc','Phosphorus','Selenium','Copper','Manganese','Iodine','Fiber','Omega-3'];
  const PICN=['bone','shield','zap','brain','eye','heart','sprout'];
  const tok=(j,on,k)=>{const pi=powOf(j),c=CODE[j],n=NAMEK[j];return `<span class="tk${on?' on':''}" style="--pc:${PCOL[pi]};--k:${k}" title="${KN[j]}"><i class="tk-w${c?' l'+c.length:' ic'}">${c||svgI(j===23?'sprout':j===24?'drop':'brain')}</i><em class="tk-ic">${svgI(PICN[pi])}</em><b class="${n.length>8?'long':''}">${n===c?'':n}</b></span>`};
  const grid=(onFn,cls='')=>`<div class="tkg ${cls}">${Array.from({length:25},(_,j)=>tok(j,onFn(j),j)).join('')}</div>`;
