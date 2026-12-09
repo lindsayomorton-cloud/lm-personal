@@ -752,6 +752,29 @@ body.bare #who{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://
  .pw-img{width:40px;height:40px}
  .thermo{padding:4px 8px}
 }
+
+.in-lead{text-align:center;font-size:clamp(17px,2vw,21px);line-height:1.45;color:#0b2545;max-width:620px;margin:6px auto 18px}
+.in-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:0 0 24px}
+.in-steps div{display:flex;gap:10px;align-items:center;background:rgba(255,255,255,.85);border:2px solid #fff;border-radius:18px;padding:12px 14px;color:#0b2545;font-size:16px}
+.in-steps span{flex:0 0 34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#0b2545;color:#d8ff3d;font-weight:900}
+.in-h2{text-align:center;margin:4px 0 2px;font-size:clamp(22px,2.6vw,28px);color:#0b2545}
+.in-sub{text-align:center;margin:0 0 14px;color:#1d3a5c;font-size:15px}
+.ipw summary{grid-template-areas:"ic t st"}
+.ipw .pw-st{color:#1e5fb4!important;font-size:13px}
+.in-l{display:grid;gap:8px;padding:0 14px 14px}
+.in-n{background:#f6f9fc;border-radius:14px;padding:10px 12px}
+.in-h{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline}.in-h b{font-size:16px;color:#0b2545}.in-h span{font-size:15px;color:#0b2545}
+.in-n small{display:block;font-size:12.5px;color:#4a6584;margin-top:2px}
+.in-f{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.in-f>span{display:flex;align-items:center;gap:6px;background:#fff;border-radius:999px;padding:3px 10px 3px 3px;font-size:13px;font-weight:700;color:#0b2545;box-shadow:0 1px 3px rgba(11,37,69,.12)}
+.in-img{width:28px;height:28px;border-radius:50%;object-fit:cover}
+.home-sk{display:block;margin:14px auto 0}
+@media(max-width:560px){.ipw summary{grid-template-areas:"ic t" "st st"}}
+
+.in-g{display:grid;gap:10px;max-width:720px;margin:0 auto}
+.ipw,.ipw *{text-align:left}
+.ipw summary{grid-template-columns:auto 1fr auto}
+.in-img.th-e{display:grid;place-items:center;font-size:18px;background:#f1f5fa}
 </style>
 </main>
 
@@ -997,7 +1020,7 @@ function thermos(items,m,open){const g=group(m),d=DRI[g],u=ulOf(g)||{};if(!d)ret
  const leg=`<div class="th-leg">${items.map(([i,q],k)=>`<span><i style="background:${col(k)}"></i>${esc(label(i,q))}</span>`).join('')}</div>`;
  const tbl=`<details class="th-tbl"><summary>📊 What each food gives (% of ${kid?'your':'the'} day)</summary><div class="th-sc"><table><thead><tr><th></th>${items.map(([i,q],k)=>`<th><i style="background:${col(k)}"></i>${esc(shortN(i,kid))}</th>`).join('')}<th>Total</th></tr></thead><tbody>${t.map((v,j)=>`<tr><th title="${esc(WHY[j][1])}">${KS[j]}</th>${items.map(([i,q])=>{const p=d[j]?Math.round(F[i].v[j]*q/d[j]*100):0;return `<td style="background:rgba(143,212,0,${Math.min(1,p/100)*0.55})">${p?p+'%':'–'}</td>`}).join('')}<td class="tt${v>=d[j]?' ok':''}">${d[j]?Math.round(v/d[j]*100):0}%</td></tr>`).join('')}</tbody></table></div></details>`;
  const cb=combos(items,m);const cbh=cb.length?`<details class="combo th-tbl"><summary>✨ ${cb.length} good combo${cb.length>1?'s':''}: ${cb.map(c=>c[0]).join(' ')}</summary>${cb.map(([ic,tt,tx,warn])=>`<div class="cb${warn?' warn':''}"><span>${ic}</span><div><b>${tt}</b><p>${esc(tx)}</p></div></div>`).join('')}</details>`:'';
- const POW=[['🦴','Strong Bones','Build bones that don\'t break','strong bones and teeth',[13,2,4,18,21]],['🛡️','Germ Shield','Fight off colds and heal fast','immune defense and healing',[1,17,19,3]],['⚡','Energy','Run, jump and play all day','energy and oxygen in your blood',[5,7,8,14,20]],['🧠','Brain Power','Think, learn and remember','memory, focus and mood',[11,12,24,22,9,10]],['👀','Super Eyes','See clearly, even at night','eyes and skin',[0,6]],['❤️','Heart & Muscles','A strong, steady heart','heart rhythm and muscles',[16,15]],['🌱','Happy Tummy','Feel full and go easy','digestion and fullness',[23]]];
+ const POW=POWS;
  const pw=POW.map(([ic,tt,kd,ad,js])=>{const ps=js.map(j=>d[j]?t[j]/d[j]*100:0),mn=Math.min(...ps),cells=Math.min(5,Math.floor(mn/20)),sup=mn>=200;
   const by={};js.forEach(j=>items.forEach(([i,q])=>{if(kid&&PUSH.has(i))return;const s=d[j]?F[i].v[j]*q/d[j]:0;by[i]=(by[i]||0)+s/js.length}));
   const tops=Object.entries(by).filter(x=>x[1]>=.05).sort((a,b)=>b[1]-a[1]).slice(0,3).map(x=>+x[0]);
@@ -1097,14 +1120,26 @@ function bindSwipe(){const c=document.getElementById('tcard');if(!c||!c.addEvent
  c.addEventListener('pointermove',e=>{if(x0===null)return;dx=e.clientX-x0;c.style.transform=`translateX(${dx}px) rotate(${dx/18}deg)`;c.classList.toggle('lean-yes',dx>40);c.classList.toggle('lean-no',dx<-40)});
  const end=()=>{if(x0===null)return;x0=null;c.style.transition='';if(Math.abs(dx)>90){c.style.transform=`translateX(${dx>0?600:-600}px) rotate(${dx/10}deg)`;setTimeout(()=>answerTaste(dx>0),160)}else{c.style.transform='';c.classList.remove('lean-yes','lean-no')}};
  c.addEventListener('pointerup',end);c.addEventListener('pointercancel',end)}
+const POWS=[['🦴','Strong Bones','Build bones that don\'t break','strong bones and teeth',[13,2,4,18,21]],['🛡️','Germ Shield','Fight off colds and heal fast','immune defense and healing',[1,17,19,3]],['⚡','Energy','Run, jump and play all day','energy and oxygen in your blood',[5,7,8,14,20]],['🧠','Brain Power','Think, learn and remember','memory, focus and mood',[11,12,24,22,9,10]],['👀','Super Eyes','See clearly, even at night','eyes and skin',[0,6]],['❤️','Heart & Muscles','A strong, steady heart','heart rhythm and muscles',[16,15]],['🌱','Happy Tummy','Feel full and go easy','digestion and fullness',[23]]];
+function introScreen(){const d=DRI['4-8'];const fam1=new Set();P.filter(x=>/Kids|Strawberry|Family/i.test(x.g+' '+x.s)).forEach(x=>x.it.forEach(([i])=>fam1.add(i)));const ok=[...fam1].filter(i=>F[i]&&!PUSH.has(i)&&!/oat milk|soy|orange juice|edamame|bread/i.test(F[i].n)&&!/oil|salt|lichen|liver|quail|goose|duck|buckthorn|baobab|acerola|elderberr|currant|gooseberr|golden|mulberr/i.test(F[i].n));
+ const best=j=>ok.map(i=>[i,F[i].v[j]/d[j]]).sort((a,b)=>b[1]-a[1]).slice(0,3).map(x=>x[0]);
+ const cards=POWS.map(([ic,tt,kd,ad,js])=>`<details class="pw ipw"><summary><span class="pw-ic">${ic}</span><span class="pw-t"><b>${tt}</b><small>${kd}</small></span><span class="pw-st">${js.length} nutrient${js.length>1?'s':''} ▾</span></summary><div class="in-l">${js.map(j=>`<div class="in-n"><div class="in-h"><b>${KN[j].replace(/^./,c=>c.toUpperCase())}</b><span>${esc(WHY[j][0])}</span></div><small>${esc(WHY[j][1].replace(/^./,c=>c.toUpperCase()))}</small><div class="in-f">${best(j).map(i=>`<span>${thumb(i,'in-img')}${esc(shortN(i,true).replace(/^Eggland's egg$/,'Eggs').replace(/ meat$/,''))}</span>`).join('')}</div></div>`).join('')}</div></details>`).join('');
+ return `<div class="backrow"><button class="back" data-step="home">← Back</button><button class="sublnk" data-step="who">Skip</button></div>
+ <p class="homeE">What's a power pack?</p>
+ <h1 class="stepH">Your body needs 25 nutrients every day.</h1>
+ <p class="in-lead">A power pack is the foods that give you all 25. Eat it, and every power in your body is charged.</p>
+ <div class="in-steps"><div><span>1</span><b>Say which foods you like</b></div><div><span>2</span><b>Pick a pack made from them</b></div><div><span>3</span><b>The rest of the day is room to explore</b></div></div>
+ <h2 class="in-h2">Your 7 body powers</h2><p class="in-sub">Tap one to see the nutrients inside and where to find them.</p>
+ <div class="in-g">${cards}</div>
+ <button class="cta" data-step="who" style="margin-top:26px">Let's pick!</button>`}
 function homeScreen(){return `<div class="home">
  <div class="hav-row">${MEM.map(([k])=>av(k,32)).join('')}</div>
  <p class="homeE">Morton Power Packs</p>
  <h1 class="homeH">One power pack a day gives your body everything it needs.</h1>
  <p class="homeL">Then the rest is your choice!</p>
- <button class="cta" data-step="who">Let's go</button></div>`}
+ <button class="cta" data-step="intro">Let's go</button><button class="sublnk home-sk" data-step="who">Skip to family →</button></div>`}
 function whoScreen(){const done=MEM.filter(([k])=>fam[k].locked).length;
- return `<div class="backrow"><button class="back" data-step="home">← Back</button><span></span></div><h1 class="stepH" style="margin-bottom:6px">Who's planning?</h1>
+ return `<div class="backrow"><button class="back" data-step="home">← Back</button><span></span></div><h1 class="stepH" style="margin-bottom:6px">Who's planning?</h1><p style="text-align:center;margin:0 0 10px"><button class="sublnk" data-step="intro">What's a power pack?</button></p>
  <p class="who-sub">${done?`${done} of 4 locked in`:'Tap your name'}</p>
  <div class="who-g">${MEM.map(([k])=>{const m=fam[k],[c,l,tc='#fff']=AV[k],n=m.packs.filter(Boolean).length,st=m.locked?'Done ✓':!hasStats(m)?'Start':n===2?'Ready':n?'1 of 2':'Pick packs';
   return `<button class="who-c${m.locked?' is-done':''}" data-mem="${k}" style="--c:${c};--tc:${tc}"><span class="who-av">${l}</span><b class="who-n">${esc(m.name)}</b>
@@ -1137,13 +1172,13 @@ function needsScreen(){const m=fam[cur],n=esc(m.name),b=baseline(m),d=DRI[group(
  ${KID?'':`<details class="need-all"><summary>All 25 vitamins and minerals</summary><table><tbody>${d.map((v,j)=>`<tr><td>${KN[j].charAt(0).toUpperCase()+KN[j].slice(1)}</td><td class="r">${f(j)}</td></tr>`).join('')}</tbody></table></details>`}
  <button class="btn pri qnext" style="margin-top:22px" data-step="${m.packs.every(Boolean)?'review':'next'}">${m.packs.every(Boolean)?'Back to plan':(KID?'Pick your pack →':'Pick a pack →')}</button>`}
 function renderWho(){const m=fam[cur];let s=ui.step;
- if(s!=='home'&&s!=='who'&&s!=='stats'&&!hasStats(m))s=ui.step='stats';
+ if(s!=='home'&&s!=='intro'&&s!=='who'&&s!=='stats'&&!hasStats(m))s=ui.step='stats';
  if(((s==='review')&&!m.packs.every(Boolean))||(s==='day'&&!m.packs[ui.slot]))s=ui.step=m.packs[0]?'pickB':'pickA';
  if(s==='pickA'&&m.packs[0]&&!ui.repick)s=ui.step=m.packs[1]?'review':'pickB';
  if(s==='pickB'&&m.packs[1]&&!ui.repick)s=ui.step='review';
  renderBar();
  {const v=(location.hash||'#plan').slice(1);document.body&&document.body.classList&&document.body.classList.toggle('bare',!MEM.every(([k])=>fam[k]&&fam[k].packs&&fam[k].packs.every(Boolean))&&(v==='plan'||!['shop','learn','packs'].includes(v)))}
- $('#who').innerHTML=s==='home'?homeScreen():s==='who'?whoScreen():s==='stats'?statsScreen():s==='needs'?needsScreen():s==='taste'?tasteScreen():s==='pickA'?pickScreen(0):s==='pickB'?pickScreen(1):s==='day'?dayScreen(ui.slot):reviewScreen()}
+ $('#who').innerHTML=s==='home'?homeScreen():s==='intro'?introScreen():s==='who'?whoScreen():s==='stats'?statsScreen():s==='needs'?needsScreen():s==='taste'?tasteScreen():s==='pickA'?pickScreen(0):s==='pickB'?pickScreen(1):s==='day'?dayScreen(ui.slot):reviewScreen()}
 function renderPlan(){renderWho();if(ui.step==='taste')bindSwipe()}
 // ---------- shop ----------
 let shopDone={};try{shopDone=JSON.parse(localStorage.getItem('mpv2shop')||'{}')}catch(e){}
