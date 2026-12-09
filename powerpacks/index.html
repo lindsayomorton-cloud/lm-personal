@@ -1925,6 +1925,42 @@ body.bare:has(.home3) #who{width:min(calc(100vw - 24px),1280px)!important;max-wi
 .h3-pg{display:flex!important;flex-wrap:wrap;justify-content:center}.h3-pg>button{width:calc(25% - 6px)}
 .h3-fg{grid-template-columns:repeat(4,1fr)}.h3-ft b{white-space:normal;line-height:1.05;min-height:2.1em;display:flex;align-items:center;text-overflow:clip}
 .sum2 .dp-day{white-space:nowrap}@media (max-width:600px){.sum2 .dp-day{font-size:16px!important;padding:5px 12px}.ph-nm{font-size:40px}}
+
+/* ===== Pack detail: neon glass board (green pack 1, pink pack 2) ===== */
+.dk{--g1:#c9ff5a;--g2:#4fe07a;--rim:#7be000;position:relative;border-radius:clamp(26px,3vw,42px);padding:clamp(14px,2vw,26px);padding-top:clamp(56px,7vw,88px);margin-top:clamp(40px,5vw,60px);background:radial-gradient(80% 40% at 50% 0,rgba(255,255,170,.55),rgba(255,255,255,0) 60%),linear-gradient(160deg,color-mix(in srgb,var(--g1) 80%,#fff),color-mix(in srgb,var(--g2) 70%,#bff6ff));border:4px solid rgba(255,255,255,.9);box-shadow:0 0 0 4px var(--rim),0 0 34px color-mix(in srgb,var(--rim) 70%,transparent),inset 0 4px 20px rgba(255,255,255,.6),0 20px 50px rgba(11,60,120,.2)}
+.dk1{--g1:#ffb3ec;--g2:#ff5fc8;--rim:#ff3fc0}
+.dk-h{position:absolute;left:clamp(14px,2.5vw,40px);right:clamp(14px,6vw,90px);top:clamp(-40px,-4.4vw,-30px);display:flex;align-items:center}
+.dk-av{flex:0 0 auto;width:clamp(76px,10vw,128px);aspect-ratio:1;border-radius:50%;overflow:hidden;border:5px solid #fff;box-shadow:0 0 0 4px var(--rim),0 0 22px var(--rim),0 10px 20px rgba(11,37,69,.25);z-index:2;background:#fff}
+.dk-av img{width:100%;height:100%;object-fit:cover;transform:scale(1.18)}
+.dk-bar{flex:1;margin-left:-22px;padding:clamp(8px,1vw,14px) 22px clamp(8px,1vw,14px) 40px;border-radius:0 999px 999px 0;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;background:radial-gradient(90% 60% at 50% 0,rgba(255,255,255,.7),rgba(255,255,255,0) 60%),linear-gradient(180deg,color-mix(in srgb,var(--g1) 85%,#fff),var(--rim));border:3px solid #fff;box-shadow:0 8px 18px rgba(11,60,120,.18)}
+.dk-bar b{font:italic 900 clamp(26px,3.6vw,48px)/1 Figtree,sans-serif;color:#fff;text-shadow:0 3px 0 rgba(0,40,0,.35)}
+.dk1 .dk-bar b{text-shadow:0 3px 0 rgba(90,0,60,.35)}
+.dk-bar span{font:italic 900 clamp(16px,1.8vw,24px)/1 Figtree,sans-serif;color:#fff;opacity:.95;text-shadow:0 2px 0 rgba(0,0,0,.25)}
+.dk .day{background:none!important;border:0!important;box-shadow:none!important;padding:0!important}
+.dk .day>*{border-radius:24px}
+.dk .dh{text-align:left;margin:0 0 4px!important}.dk .dh span{display:none}
+.dk .dh small{font:800 clamp(16px,1.6vw,20px)/1.3 Figtree,sans-serif;color:#0b3a20}
+.dk1 .dh small{color:#5a0b3a}
+.dk .pstrip,.dk details,.dk .status,.dk .dswap{background:linear-gradient(180deg,rgba(255,255,255,.78),rgba(235,255,250,.55))!important;border:2.5px solid #fff!important;box-shadow:inset 0 2px 0 #fff,inset 0 -8px 18px rgba(150,230,200,.25),0 8px 18px rgba(11,60,120,.12)!important;padding:14px!important}
+.dk1 .pstrip,.dk1 details,.dk1 .status{background:linear-gradient(180deg,rgba(255,255,255,.78),rgba(255,235,248,.6))!important}
+.dk .ft-lg{display:grid!important;grid-template-columns:repeat(3,1fr);gap:12px}
+.dk .ft-lg .ft-f{background:linear-gradient(180deg,rgba(255,255,255,.8),rgba(235,255,250,.55));border:2.5px solid #fff;border-radius:22px;padding:8px;box-shadow:inset 0 2px 0 #fff,0 8px 16px rgba(11,60,120,.12)}
+.dk .acts{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.dk .acts .btn,.dk .acts .lnk{border-radius:999px!important;border:2.5px solid #fff!important;background:radial-gradient(90% 55% at 50% 0,rgba(255,255,255,.7),rgba(255,255,255,0) 60%),linear-gradient(180deg,rgba(255,255,255,.9),color-mix(in srgb,var(--g1) 60%,#fff))!important;color:#0b2545!important;font-weight:900!important;box-shadow:0 6px 14px rgba(11,60,120,.16)!important;padding:12px 22px!important}
+@media (min-width:860px){
+.dk .day{display:grid!important;grid-template-columns:minmax(0,.9fr) minmax(0,1.25fr);grid-template-areas:"dh dh" "ps ft" "ps th" "ps ml" "st st" "ac ac";gap:14px 18px;align-items:start}
+.dk .dh{grid-area:dh}.dk .ft-lg{grid-area:ft}.dk .pstrip{grid-area:ps;align-self:stretch}.dk details.thermo{grid-area:th}.dk details.meals{grid-area:ml}.dk .status{grid-area:st}.dk .acts{grid-area:ac}
+.dk .pstrip>div{display:grid!important;grid-template-columns:1fr;gap:10px}
+.dk .pstrip>div>span{display:grid!important;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;font-size:34px}
+.dk .pstrip>div>span small{grid-column:3;grid-row:1;font-size:15px!important;font-weight:900;color:#0b2545;min-width:6em;text-align:left;order:3}
+.dk .pstrip>div>span i{grid-column:2;grid-row:1;height:16px!important}
+.dk .pstrip>p{font:italic 900 22px/1.1 Figtree,sans-serif!important;color:#0b2545}
+}
+@media (min-width:860px){.dk .pstrip>div>span i{width:100%!important;max-width:none!important;display:block}.dk .pstrip>div>span{grid-template-columns:auto 1fr 7em!important}}
+.sum2 .ft-sm{display:grid!important;grid-template-columns:repeat(3,1fr);gap:10px}
+.sum2 .ft-sm .ft-f{background:linear-gradient(180deg,rgba(255,255,255,.85),rgba(255,255,255,.55));border:2.5px solid #fff;border-radius:20px;padding:6px;box-shadow:inset 0 2px 0 #fff,0 6px 14px rgba(11,60,120,.12)}
+.sum2 .pstrip{background:linear-gradient(180deg,rgba(255,255,255,.85),rgba(255,255,255,.55));border:2.5px solid #fff;border-radius:22px;padding:10px;box-shadow:inset 0 2px 0 #fff,0 6px 14px rgba(11,60,120,.12)}
+.sum2 .dp-go{display:inline-block;margin-top:6px;padding:8px 18px;border-radius:999px;background:rgba(255,255,255,.85);border:2px solid #fff;box-shadow:0 4px 10px rgba(11,60,120,.12)}
 </style>
 </main>
 
@@ -2214,7 +2250,7 @@ function reviewScreen(){const m=fam[cur],b=baseline(m);
  ${m.locked?`<div class="acts" style="margin-top:14px;justify-content:center">${nextPerson()}</div>`:''}
  <div class="sublinks">${m.locked?'':'<button class="sublnk" data-step="stats">Edit stats</button>'}<button class="sublnk" data-step="needs">Daily needs</button><button class="sublnk" data-retaste="1">Redo likes</button></div>`}
 function nextPerson(){const n=MEM.find(([k])=>k!==cur&&!fam[k].locked);return n?`<button class="btn pri qnext" data-mem="${n[0]}">Next: ${esc(fam[n[0]].name)} →</button>`:`<a class="btn pri" href="#shop" style="display:inline-flex;align-items:center;text-decoration:none">Everyone's in. See the shopping list</a>`}
-function dayScreen(slot){return `${back('review','Back to plan')}<div class="one">${dayCard(slot)}</div>`}
+function dayScreen(slot){const m=fam[cur];return `${back('review','Back to plan')}<div class="one dk dk${slot?1:0}"><div class="dk-h"><span class="dk-av"><img src="img/av-${cur}.webp" alt=""></span><div class="dk-bar"><b>${esc(m.name)}</b><span>Power pack ${slot?2:1}</span></div></div>${dayCard(slot)}</div>`}
 function dayCard(slot){const k=cur,m=fam[k],pk=m.packs[slot],b=baseline(m),L=m.locked;
  const kc=kcalOf(pk.items),left=b?b-kc:null,r=check(m,pk.items),ed=ui.editing[slot]&&!L,src=PI[pk.id];
  const issues=[...r.short.map(([j,p])=>`${KN[j]} at ${p}%`),...r.over.map(j=>`too much ${KN[j]}`)];
