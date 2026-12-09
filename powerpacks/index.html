@@ -1615,13 +1615,13 @@ body.deep:has(#who .op) .rdme{display:flex!important;align-items:center;justify-
 body.deep:has(#who .op) .rdme svg{width:1.796cqw!important;height:1.796cqw!important}
 body.deep:has(#who .op) .sublnk:not(.back){position:absolute!important;left:85.635%;top:8.748%;width:6.906%;height:4.604%;margin:0!important}
 body.deep:has(#who .op) .sublnk:not(.back){font-size:1.934cqw!important;font-weight:800;color:#0b2545!important;text-decoration:underline;text-underline-offset:4px;background:none!important;border:0!important;box-shadow:none!important}
-body.deep:has(#who .op) .op-pw span:nth-child(1){position:absolute!important;left:27.348%;top:10.405%;width:5.525%;height:7.366%;margin:0!important}
-body.deep:has(#who .op) .op-pw span:nth-child(2){position:absolute!important;left:34.047%;top:10.405%;width:5.525%;height:7.366%;margin:0!important}
-body.deep:has(#who .op) .op-pw span:nth-child(3){position:absolute!important;left:40.677%;top:10.405%;width:5.525%;height:7.366%;margin:0!important}
-body.deep:has(#who .op) .op-pw span:nth-child(4){position:absolute!important;left:47.307%;top:10.405%;width:5.525%;height:7.366%;margin:0!important}
-body.deep:has(#who .op) .op-pw span:nth-child(5){position:absolute!important;left:53.867%;top:10.405%;width:5.525%;height:7.366%;margin:0!important}
-body.deep:has(#who .op) .op-pw span:nth-child(6){position:absolute!important;left:60.497%;top:10.405%;width:5.525%;height:7.366%;margin:0!important}
-body.deep:has(#who .op) .op-pw span:nth-child(7){position:absolute!important;left:67.196%;top:10.405%;width:5.525%;height:7.366%;margin:0!important}
+body.deep:has(#who .op) .op-pw>span:nth-child(1){position:absolute!important;left:27.348%;top:10.405%;width:5.525%;height:7.366%;margin:0!important}
+body.deep:has(#who .op) .op-pw>span:nth-child(2){position:absolute!important;left:34.047%;top:10.405%;width:5.525%;height:7.366%;margin:0!important}
+body.deep:has(#who .op) .op-pw>span:nth-child(3){position:absolute!important;left:40.677%;top:10.405%;width:5.525%;height:7.366%;margin:0!important}
+body.deep:has(#who .op) .op-pw>span:nth-child(4){position:absolute!important;left:47.307%;top:10.405%;width:5.525%;height:7.366%;margin:0!important}
+body.deep:has(#who .op) .op-pw>span:nth-child(5){position:absolute!important;left:53.867%;top:10.405%;width:5.525%;height:7.366%;margin:0!important}
+body.deep:has(#who .op) .op-pw>span:nth-child(6){position:absolute!important;left:60.497%;top:10.405%;width:5.525%;height:7.366%;margin:0!important}
+body.deep:has(#who .op) .op-pw>span:nth-child(7){position:absolute!important;left:67.196%;top:10.405%;width:5.525%;height:7.366%;margin:0!important}
 body.deep:has(#who .op) .op-pw span svg{width:50%!important;height:50%!important}
 body.deep:has(#who .op) .op-e{position:absolute!important;left:32.459%;top:19.153%;width:35.221%;height:5.157%;margin:0!important}
 body.deep:has(#who .op) .op-e{display:flex!important;align-items:center;justify-content:center;font-size:2.072cqw!important;letter-spacing:.06em}
@@ -1717,6 +1717,27 @@ body.bare:not(.deep) #who{background:radial-gradient(120% 60% at 20% 0,rgba(255,
 /* candy-glass name tabs */
 .nb-tab{background:radial-gradient(100% 60% at 50% 0,rgba(255,255,255,.75),rgba(255,255,255,0) 58%),linear-gradient(180deg,color-mix(in srgb,var(--c) 70%,#fff),var(--c) 70%,color-mix(in srgb,var(--c) 80%,#000))!important}
 .nb-home{background:radial-gradient(100% 60% at 50% 0,#fff,rgba(255,255,255,0) 60%),linear-gradient(180deg,#f2fbff,#bfe6ff)!important}
+
+/* ===== Gel power icons + wordmark badges ===== */
+.gel{display:inline-grid;place-items:center;width:1.45em;height:1.2em;vertical-align:middle;line-height:0}
+.gel img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 .06em .1em rgba(0,0,0,.18));pointer-events:none}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.pw-badge{margin:0 auto 4px;display:flex;justify-content:center;position:relative}
+.pw-badge img{width:min(520px,80%);height:auto;filter:drop-shadow(0 10px 22px rgba(11,37,69,.22));animation:badgeIn .6s cubic-bezier(.2,1.4,.4,1) both,badgeBob 5s ease-in-out .6s infinite alternate}
+@keyframes badgeIn{from{opacity:0;transform:scale(.6) rotate(-6deg)}to{opacity:1;transform:none}}
+@keyframes badgeBob{from{translate:0 0;rotate:-1deg}to{translate:0 -6px;rotate:1deg}}
+@media (prefers-reduced-motion:reduce){.pw-badge img{animation:none}}
+.op-pw .opg{background:none!important;box-shadow:none!important;width:clamp(40px,11vw,62px);height:clamp(40px,11vw,62px);display:grid;place-items:center}
+.op-pw .opg .gel{width:1.4em;height:1.2em}
+/* bubble rows: gel icons sit inside the glass bubbles */
+body.deep:has(#who > .iq-nav):not(:has(#who .op)):not(:has(#who .ftabs)) #who>.iq-pw button .gel,body.deep:has(#who .op) .op-pw .gel{width:118%;height:118%;margin:-9%}
+body.deep:has(#who .op) .op-pw span.opg{font-size:inherit}
+.iq-pw button .gel{width:1.3em;height:1.1em}
+.pbar .pb-ic .gel{width:1.5em;height:1.25em}
+.ftab .gel,.tk .gel{width:1.2em;height:1em}
+body.deep:has(#who .ftabs) .pb-ic .gel{width:5.769cqw!important;height:4.808cqw!important}
+.cr-i .gel{width:1.7em;height:1.45em}
+body.deep:has(#who .op) .op-pw>span{display:grid!important;place-items:center}
 </style>
 </main>
 
@@ -2116,7 +2137,8 @@ waves:'<path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 
 plus:'<path d="M5 12h14M12 5v14"/>'});
 const PCOL=['#ff9f1c','#1e90ff','#ffb800','#ff3fa4','#00b8a9','#e5484d','#4cb800'];
 const picI=(n,c,cls='')=>`<span class="pic ${cls}" style="--pc:${c}">${svgI(n)}</span>`;
-const POWS=[[picI('bone',PCOL[0],'shd'),'Strong Bones','Build bones that don\'t break','strong bones and teeth',[13,2,4,18,21]],[picI('shield',PCOL[1],'shd'),'Germ Shield','Fight off colds and heal fast','immune defense and healing',[1,17,19,3]],[picI('zap',PCOL[2],'shd'),'Energy','Run, jump and play all day','energy and oxygen in your blood',[5,7,8,14,20]],[picI('brain',PCOL[3],'shd'),'Brain Power','Think, learn and remember','memory, focus and mood',[11,12,24,22,9,10]],[picI('eye',PCOL[4],'shd'),'Super Eyes','See clearly, even at night','eyes and skin',[0,6]],[picI('heart',PCOL[5],'shd'),'Heart & Muscles','A strong, steady heart','heart rhythm and muscles',[16,15]],[picI('sprout',PCOL[6],'shd'),'Happy Tummy','Feel full and go easy','digestion and fullness',[23]]];
+const gelI=k=>`<span class="gel" style="--pc:${PCOL[k]}"><img src="img/pw-${k}.webp" alt="" draggable="false"></span>`;
+const POWS=[[gelI(0),'Strong Bones','Build bones that don\'t break','strong bones and teeth',[13,2,4,18,21]],[gelI(1),'Germ Shield','Fight off colds and heal fast','immune defense and healing',[1,17,19,3]],[gelI(2),'Energy','Run, jump and play all day','energy and oxygen in your blood',[5,7,8,14,20]],[gelI(3),'Brain Power','Think, learn and remember','memory, focus and mood',[11,12,24,22,9,10]],[gelI(4),'Super Eyes','See clearly, even at night','eyes and skin',[0,6]],[gelI(5),'Heart & Muscles','A strong, steady heart','heart rhythm and muscles',[16,15]],[gelI(6),'Happy Tummy','Feel full and go easy','digestion and fullness',[23]]];
 const WHAT=["A vitamin your body stores for later. Orange foods like carrots and sweet potatoes are full of it.","A vitamin your body can't save up, so you need some every day. Fruits are packed with it.","The \"sunshine vitamin.\" Your skin makes some in the sun, and a few foods have it too.","A vitamin that works like a shield for your cells. Nuts and seeds have lots.","A vitamin that tells your blood when to stop and make a scab. Green veggies have it.","One of the B vitamins, a team that turns your food into energy. Its other name is thiamin.","Another B vitamin, also called riboflavin. It's so yellow it can turn things yellow!","A B vitamin (B3) that helps every cell in your body make energy.","A B vitamin whose name means \"from everywhere,\" because it's in so many foods.","A B vitamin that helps your brain make the signals for feeling happy and sleeping well.","A B vitamin whose name comes from \"foliage,\" or leaves. It helps your body make new cells.","The only vitamin made by tiny microbes. You get it from eggs, milk and meat.","A nutrient a lot like the B vitamins. Eggs are the best place to find it.","The most common mineral in your body. Almost all of it is in your bones and teeth.","A mineral in your red blood cells that grabs oxygen and carries it everywhere.","A mineral that helps with over 300 jobs in your body, like relaxing your muscles.","A mineral that helps send signals through your nerves and keeps your heart beating steady.","A mineral you need just a little of, for healing cuts and growing.","Calcium's best friend. Together they make your bones hard and strong.","A mineral you need only a tiny bit of. One Brazil nut has a whole day's worth!","Yes, like a penny! A tiny bit helps your body use iron and make blood.","A tiny-amount mineral that helps build bones and turn food into energy.","A mineral your body uses to set how fast it runs. It helps you grow and think.","The part of plants your body can't break down, and that's the point: it keeps your tummy moving.","A healthy fat your body can't make on its own. Your brain is built with a lot of it."];
 const HERO=[13,1,14,24,0,16,23],PSHORT=['Bones','Germ Shield','Energy','Brain','Eyes','Heart','Tummy'];
 const badges=()=>{try{return JSON.parse(localStorage.getItem('pp-badges')||'[]')}catch(e){return[]}};
@@ -2298,7 +2320,7 @@ function cluesScreen(){const N=CLUES.length,q=Math.max(0,Math.min(N,ui.cq||0));u
 const STORY=5;
 function storyPage(q){if(q===0)return openerPage();return storyPageOld(q-1).replace(/<div class="stb-dots">[\s\S]*?<\/div>/,`<div class="stb-dots">${[0,1,2,3,4].map(k=>`<i class="${k===q?'on':''}"></i>`).join('')}</div>`)}
 function openerPage(){const PICN=['bone','shield','zap','brain','eye','heart','sprout'];
- return `<div class="op"><div class="op-pw">${POWS.map((p,k)=>`<span style="--pc:${PCOL[k]}" title="${p[1]}">${svgI(PICN[k])}</span>`).join('')}</div><p class="homeE op-e">What's a power pack?</p><div class="op-g">${['eggs','milk','strawberries','banana','broccoli','blueberries'].map(f=>`<img src="img/${f}.jpg" alt="">`).join('')}</div><h1 class="op-h rd">A few foods that power up your whole body.</h1><p class="op-p rd">Your body has 7 powers. Your power pack charges all of them, every day.</p></div>`}
+ return `<div class="op"><div class="op-pw">${POWS.map((p,k)=>`<span class="opg" title="${p[1]}">${p[0]}</span>`).join('')}</div><p class="homeE op-e">What's a power pack?</p><div class="op-g">${['eggs','milk','strawberries','banana','broccoli','blueberries'].map(f=>`<img src="img/${f}.jpg" alt="">`).join('')}</div><h1 class="op-h rd">A few foods that power up your whole body.</h1><p class="op-p rd">Your body has 7 powers. Your power pack charges all of them, every day.</p></div>`}
 function storyPageOld(q){const d=DRI['4-8'],byName=r=>F.findIndex(f=>r.test(f.n));
  const CODE=['A','C','D','E','K','B1','B2','B3','B5','B6','B9','B12','','Ca','Fe','Mg','K','Zn','P','Se','Cu','Mn','I','',''];
  const NAMEK=['Vitamin A','Vitamin C','Vitamin D','Vitamin E','Vitamin K','Thiamin','Riboflavin','Niacin','Vitamin B5','Vitamin B6','Folate','Vitamin B12','Choline','Calcium','Iron','Magnesium','Potassium','Zinc','Phosphorus','Selenium','Copper','Manganese','Iodine','Fiber','Omega-3'];
@@ -2347,7 +2369,7 @@ function introScreen(){const N=POWS.length+STORY+1,q=Math.max(0,Math.min(N-1,ui.
  let body='';
  if(q<STORY){body=storyPage(q)}
  else if(q<N-1){const pi=q-STORY,[ic,tt,kd,,js]=POWS[pi],j=HERO[pi],bf=bestFor(j);addBadge(pi);
-  body=`<div class="iq-ic">${ic}</div><h1 class="stepH rd">${tt}</h1><p class="in-lead rd">${kd}.</p><div class="pdo"><small>This power helps you</small>${PDO[pi].map(t=>`<span class="rd">${t}</span>`).join('')}</div>
+  body=`<h1 class="pw-badge"><img src="img/pwb-${pi}.webp" alt="${tt}"><span class="vh rd">${tt}</span></h1><p class="in-lead rd">${kd}.</p><div class="pdo"><small>This power helps you</small>${PDO[pi].map(t=>`<span class="rd">${t}</span>`).join('')}</div>
   <div class="iq-card"><span class="sthelp" role="img" aria-label="Star helper" title="Star helper"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 34c-4-1-6 2-5 4M56 34c4-1 6 2 5 4" stroke="#0b2545" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M32 4l8.2 16.6 18.3 2.7-13.2 12.9 3.1 18.2L32 45.8l-16.4 8.6 3.1-18.2L5.5 23.3l18.3-2.7z" fill="#ffd400" stroke="#0b2545" stroke-width="3" stroke-linejoin="round"/><circle cx="26.5" cy="29" r="2.6" fill="#0b2545"/><circle cx="37.5" cy="29" r="2.6" fill="#0b2545"/><path d="M26 35.5q6 5.5 12 0" stroke="#0b2545" stroke-width="2.8" fill="none" stroke-linecap="round"/><circle cx="22.5" cy="34" r="2.4" fill="#ff8fb8"/><circle cx="41.5" cy="34" r="2.4" fill="#ff8fb8"/></svg></span><p class="iq-hero rd">${KN[j].replace(/^./,c=>c.toUpperCase())}</p><p class="rd">${esc(WHY[j][0].replace(/^./,c=>c.toUpperCase()))}.</p><div class="iq-foods">${bf.map(i=>`<span class="fhov" tabindex="0">${thumb(i,'iq-fimg')}${foodHover(i,j)}<b>${esc(kfn(i))}</b></span>`).join('')}</div><p class="fh-tip">Tap or hover a food to see how much it has.</p>${needHtml(j)}</div>
   <div class="iq-card iq-feel">${feelBlock(j)}</div>
   <div class="iq-card iq-body"><h3>${svgI('pin')} Where it lives in your body</h3>${whereViz2(pi)}</div>
