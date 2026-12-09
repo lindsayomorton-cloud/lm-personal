@@ -1192,6 +1192,34 @@ body.bare #who .who-av,.who-av{width:auto!important;min-width:0!important;height
 /* taste card edu fit on phones */
 .edu{box-sizing:border-box;width:min(440px,100%)!important;max-width:100%}
 @media(max-width:560px){.pp-arr{margin:2px 0!important}.pp-yp{display:none}.pp-eq{gap:8px}}
+
+body.bare #who .who-av,.who-av{color:#fff!important;gap:0!important;font-size:clamp(32px,4vw,40px)!important;text-shadow:0 1px 2px rgba(11,37,69,.35)}
+.who-av i{opacity:.5!important;letter-spacing:.1em!important;font-size:.42em!important}
+.hav-row{margin-bottom:22px!important}
+.hm-pp{background:linear-gradient(transparent 58%,#d8ff3d 58%,#d8ff3d 92%,transparent 92%);color:inherit;padding:0 .08em;border-radius:4px;white-space:nowrap}
+body.bare #who .home-brand{margin:26px auto 0!important;opacity:.85}
+
+/* what's a power pack: 4 beats */
+.wp{display:grid;gap:12px;max-width:720px;margin:0 auto}
+.wp-r{display:grid;grid-template-columns:40px 1fr auto;gap:14px;align-items:center;padding:14px 16px;border-radius:22px;background:rgba(255,255,255,.88);border:2px solid #fff;text-align:left;box-shadow:0 4px 14px rgba(11,37,69,.08)}
+.wp-n{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#0b2545;color:#d8ff3d;font-weight:900;font-size:18px}
+.wp-t p{margin:0;font-size:clamp(17px,1.9vw,20px);line-height:1.35;color:#0b2545}
+.wp-t b{font-weight:900}
+.wp-v{display:grid;justify-items:center}
+.wp-25{display:grid;justify-items:center;line-height:1}.wp-25 b{font-size:46px;font-weight:900;color:#0b2545;text-shadow:0 3px 0 #d8ff3d}.wp-25 small{font-size:11px;font-weight:800;color:#1d3a5c;margin-top:4px}
+.wp-one,.wp-pack{display:grid;justify-items:center;gap:6px}
+.wp-one .pp-img{width:56px;border-radius:12px}
+.wp-f{display:grid;grid-template-columns:repeat(6,1fr);gap:3px;width:180px}.wp-f .pp-img{border-radius:8px;border-width:1.5px}
+.wp-i{display:flex;gap:3px}
+.wp-i>span{font-size:22px;filter:grayscale(1);opacity:.3}
+.wp-i>span.on{filter:none;opacity:1}
+.wp-pack .wp-i>span{animation:ppOn .5s ease both;animation-delay:calc(.6s + var(--k,0)*.1s)}
+.wp-done{display:flex;align-items:center;gap:6px;font-size:36px;font-weight:900;color:#0b2545}.wp-done span{font-size:24px}
+@media(max-width:600px){
+ .wp-r{grid-template-columns:34px 1fr;grid-template-areas:"n t" "v v";row-gap:10px;padding:12px}
+ .wp-n{grid-area:n;width:32px;height:32px;font-size:16px}.wp-t{grid-area:t}.wp-v{grid-area:v}
+ .wp-t p{font-size:17px}
+}
 </style>
 </main>
 
@@ -1338,7 +1366,7 @@ function formHtml(m){return `<div class="form one">
  <button class="btn pri go" data-done-form="1" ${hasStats(m)?'':'disabled'}>Next</button></div>`}
 const back=(to,t)=>{const s=ui.step==='day'?'review':ui.step==='needs'?'stats':ui.step,i=STEPS.findIndex(x=>x[0]===s);return `<div class="backrow"><button class="back" data-step="${to}">← ${t}</button><span></span></div>`};
 const AV={case:['#f7ec1b','C','#1a1a1a'],lindsay:['#ff3fa4','L'],van:['#1e90ff','V'],dean:['#ff7a00','D']};
-const av=(k,s=36)=>{const [c,l,tc='#fff']=AV[k]||['#777','?'];return `<svg class="avatar plate" width="${Math.round(s*3.2)}" height="${s}" viewBox="0 0 115 36" aria-hidden="true"><defs><linearGradient id="pg${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><rect x="1" y="1" width="113" height="34" rx="10" fill="${c}" stroke="rgba(11,37,69,.25)" stroke-width="1"/><rect x="3" y="3" width="109" height="16" rx="8" fill="url(#pg${k})"/><text x="16" y="18" dy=".36em" font-size="21" font-weight="900" fill="${tc}" text-anchor="middle" font-family="Figtree,sans-serif">${l}</text><text x="30" y="18" dy=".36em" font-size="14" font-weight="900" letter-spacing="2.4" fill="#fff" fill-opacity=".2" font-family="Figtree,sans-serif">MORTON</text></svg>`};
+const av=(k,s=36)=>{const [c,l]=AV[k]||['#777','?'];return `<svg class="avatar plate" width="${Math.round(s*3.2)}" height="${s}" viewBox="0 0 115 36" aria-hidden="true"><defs><linearGradient id="pg${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><rect x="1" y="1" width="113" height="34" rx="10" fill="${c}" stroke="rgba(11,37,69,.25)" stroke-width="1"/><rect x="3" y="3" width="109" height="16" rx="8" fill="url(#pg${k})"/><text x="9" y="18" dy=".36em" font-weight="900" fill="#fff" font-family="Figtree,sans-serif" stroke="rgba(11,37,69,.28)" stroke-width="1.2" paint-order="stroke"><tspan font-size="28">${l}</tspan><tspan font-size="14.5" letter-spacing="1.6" fill-opacity=".5" stroke-opacity=".5">MORTON</tspan></text></svg>`};
 const EXOTIC=/mulberr|golden berr|passion|currant|gooseberr|guava|acerola|pomegranate|papaya|cantaloupe|fig|prune|apricot|medjool|elderberr|baobab|buckthorn/i;
 function kswPanel(slot,p){const r=ui.ksw.res,x=p.it[ui.ksw.row][0];const opts=r.opts.slice(0,3);
  return `<div class="ksw"><b>Instead of ${esc(isKid(cur,fam[cur])?kidName(F[x].d[3]||F[x].n):(F[x].d[3]||F[x].n).replace(/^fortified /,''))}, try:</b><div class="ksw-o">${r.remove?`<button class="ksw-b" data-kso="rm"><span class="ksw-p th-e">✕</span><span>Just skip it</span></button>`:''}${opts.map((o,j)=>`<button class="ksw-b" data-kso="${j}"><span class="ksw-ps">${o.map(([f])=>thumb(f,'ksw-p')).join('')}</span><span>${o.map(([f,q])=>esc(isKid(cur,fam[cur])?kidName(label(f,q)):label(f,q))).join(' + ')}</span></button>`).join('')||'<p>No easy swap for this one.</p>'}</div></div>`}
@@ -1771,17 +1799,20 @@ function cluesScreen(){const N=CLUES.length,q=Math.max(0,Math.min(N,ui.cq||0));u
  <p class="clue-foot">Clues can mean lots of things, like needing sleep, water or a rest. If you feel something a lot, tell a grown-up.</p></div>
  <div class="iq-nav"><button class="back" data-cqs="${Math.max(0,q-1)}" ${q?'':'data-step="who"'}>← Back</button><button class="cta iq-next" data-cqs="${q+1}">${q===N-1?'See my score':'Next clue'}</button></div>`}
 function introScreen(){const N=POWS.length+2,q=Math.max(0,Math.min(N-1,ui.iq||0));ui.qz=ui.qz||{};
- const nxt=q<N-1;const lbl=q===0?'See the powers':q===N-2?'Finish':'Next power';
+ const nxt=q<N-1;const lbl=q===0?'Meet the 7 powers':q===N-2?'Finish':'Next power';
  const nav=`<div class="iq-nav">${q?`<button class="back" data-iqs="${q-1}">← Back</button>`:`<button class="back" data-step="home">← Back</button>`}${nxt?`<button class="cta iq-next" data-iqs="${q+1}">${lbl}</button>`:`<button class="cta iq-next" data-step="who">Let's pick!</button>`}</div>`;
  const top=`<div class="iq-top">${sayBtn()}<button class="sublnk" data-step="who">Skip</button></div>${q===N-1||q===0?'':powRow(q>0&&q<N-1?q-1:-1)}`;
  const byName=r=>F.findIndex(f=>r.test(f.n));let body='';
  if(q===0){const pics=[/^Eggland/,/^Whole milk/,/^Strawberr/,/^Black bean brownie/,/^Broccoli/,/^Blueberr/].map(byName).filter(i=>i>=0);
-  const arr=`<svg class="pp-arr" viewBox="0 0 60 24" aria-hidden="true"><path d="M2 12h50" stroke="#0b2545" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 7"/><path d="M44 4l10 8-10 8" stroke="#0b2545" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-  body=`<p class="homeE">What's a power pack?</p><h1 class="stepH rd pp-h">Your power pack charges your whole body.</h1>
-  <div class="pp-eq"><div class="pp-col"><div class="pp-foods">${pics.map((i,k)=>`<span style="--k:${k}">${thumb(i,'pp-img')}</span>`).join('')}</div><small>Foods you like</small></div>${arr}
-  <div class="pp-col"><div class="pp-box"><span class="pp-zap">${picI('zap','#ffb800')}</span><b>POWER <br>PACK</b></div><small class="pp-yp">Your pack</small></div>${arr}
-  <div class="pp-col"><div class="pp-pows">${POWS.map((p,k)=>`<span style="--k:${k}" title="${p[1]}">${p[0]}</span>`).join('')}</div><small>7 powers charged!</small></div></div>
-  <p class="in-lead rd">A few foods you like go in. All 7 body powers come out charged, every day.</p>`}
+  const d=DRI['4-8'],st=byName(/^Strawberr/),lit=POWS.map(p=>Math.max(...p[4].map(j=>F[st].v[j]/d[j]))>=.5);
+  const row=(n,txt,vis)=>`<div class="wp-r"><span class="wp-n">${n}</span><div class="wp-t"><p class="rd">${txt}</p></div><div class="wp-v">${vis}</div></div>`;
+  const icons=on=>`<div class="wp-i">${POWS.map((p,k)=>`<span class="${on===true||(on&&on[k])?'on':''}">${p[0]}</span>`).join('')}</div>`;
+  body=`<p class="homeE">What's a power pack?</p><h1 class="stepH rd pp-h">Here's how it works</h1><div class="wp">
+  ${row(1,'Your body needs <b>25 tiny helpers</b> every day. They\'re called vitamins and minerals.',`<div class="wp-25"><b>25</b><small>vitamins &amp; minerals</small></div>`)}
+  ${row(2,'<b>One food can\'t give you all 25.</b> Strawberries charge only a little.',`<div class="wp-one">${thumb(st,'pp-img')}${icons(lit)}</div>`)}
+  ${row(3,'A <b>power pack</b> is a few foods that <b>together</b> give you all 25. Every power gets charged!',`<div class="wp-pack"><div class="wp-f">${pics.map(i=>thumb(i,'pp-img')).join('')}</div>${icons(true)}</div>`)}
+  ${row(4,'Eat your pack each day. <b>Then the rest of the day is room to explore!</b>',`<div class="wp-done">${picI('check','#4cb800')}<span>+</span>${picI('sparkle','#9b5cff')}</div>`)}
+  </div>`}
  else if(q<N-1){const pi=q-1,[ic,tt,kd,,js]=POWS[pi],j=HERO[pi],bf=bestFor(j);addBadge(pi);
   body=`<div class="iq-ic">${ic}</div><h1 class="stepH rd">${tt}</h1><p class="in-lead rd">${kd}.</p><div class="pdo"><small>This power helps you</small>${PDO[pi].map(t=>`<span class="rd">${t}</span>`).join('')}</div>
   <div class="iq-card"><h3>Star helper</h3><p class="iq-hero rd">${KN[j].replace(/^./,c=>c.toUpperCase())}</p><p class="rd">${esc(WHY[j][0].replace(/^./,c=>c.toUpperCase()))}.</p><div class="iq-foods">${bf.map(i=>`<span>${thumb(i,'iq-fimg')}<b>${esc(kfn(i))}</b></span>`).join('')}</div><div class="feel"><h4>If I don't get enough, I might feel</h4><p class="rd">"${esc(FEEL[j])}"</p></div>${needHtml(j)}</div>
@@ -1805,11 +1836,11 @@ function nodScreen(){const j=nodIndex(),pi=POWS.findIndex(p=>p[4].includes(j)),[
  <div class="iq-nav"><button class="back" data-step="who">← Back</button><button class="cta iq-next" data-step="who">Done</button></div>`}
 function speak(t){try{const s=window.speechSynthesis;if(!s)return;s.cancel();const u=new SpeechSynthesisUtterance(t);u.rate=.92;u.pitch=1.05;s.speak(u)}catch(e){}}
 function homeScreen(){return `<div class="home">
- <div class="hav-row">${MEM.map(([k])=>av(k,32)).join('')}</div>
- <p class="homeE">Morton Power Packs</p>
- <h1 class="homeH">One power pack a day gives your body everything it needs.</h1>
- <p class="homeL">Then the rest is your choice!</p>
- <button class="cta" data-step="intro" data-iq0="1">Let's go</button><button class="sublnk home-sk" data-step="who">Skip to family →</button></div>`}
+ <div class="hav-row">${MEM.map(([k])=>av(k,44)).join('')}</div>
+ <h1 class="homeH">One <mark class="hm-pp">power pack</mark> a day gives your body everything it needs.</h1>
+ <p class="homeL">Then the rest of the day is room to explore!</p>
+ <button class="cta" data-step="intro" data-iq0="1">Let's go</button><button class="sublnk home-sk" data-step="who">Skip to family →</button>
+ <p class="homeE home-brand">Morton Power Packs</p></div>`}
 function whoScreen(){const done=MEM.filter(([k])=>fam[k].locked).length;
  return `<div class="backrow"><button class="back" data-step="home">← Back</button><span></span></div><h1 class="stepH" style="margin-bottom:6px">Who's planning?</h1>
  <p class="who-sub">${done?`${done} of 4 locked in`:'Tap your name'}</p>
