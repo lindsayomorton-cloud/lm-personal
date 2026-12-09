@@ -716,6 +716,42 @@ body.bare #who{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://
 .rk.short .rk-v em{color:#b45a00}.rk.over .rk-v em{color:#c2006a}
 .rk-v small{font-size:12px;color:#1d3a5c}.rk-v .lf{color:#b45a00;font-weight:700}.rk-v .ul{color:#c2006a;font-weight:700}
 @media(max-width:560px){.rk-v{min-width:74px}.rk-m p{font-size:12px}}
+
+.thermo .v-pw,.thermo .v-rk,.thermo .v-tm{display:none}
+.thermo[data-v=pw] .v-pw,.thermo[data-v=rk] .v-rk,.thermo[data-v=tm] .v-tm{display:block}
+.thermo .v-th,.thermo .v-rank{display:block}
+.pw-head{text-align:center;font-weight:800;font-size:clamp(18px,2.2vw,22px);color:#0b2545;margin:0 0 12px}
+.pw-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.pw{border-radius:20px;background:#fff;border:3px solid #e6eef6;overflow:hidden}
+.pw.full{border-color:#b8ec5a;background:linear-gradient(180deg,#fbfff3,#fff)}
+.pw.sup{border-color:#ffd400;background:linear-gradient(180deg,#fffbe0,#fff)}
+.pw summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"ic t st" "ic bat bat" "f f f";gap:6px 10px;align-items:center;padding:12px 14px}
+.pw summary::-webkit-details-marker{display:none}
+.pw-ic{grid-area:ic;font-size:40px;line-height:1;align-self:start}
+.pw-t{grid-area:t;display:grid}.pw-t b{font-size:18px;color:#0b2545}.pw-t small{font-size:14px;color:#1d3a5c;line-height:1.25}
+.pw-st{grid-area:st;font-weight:900;font-size:14px;color:#2a7a00;white-space:nowrap}.pw.sup .pw-st{color:#b88a00}.pw:not(.full) .pw-st{color:#b45a00}
+.pw-bat{grid-area:bat;display:flex;gap:4px;padding:3px;border:2.5px solid #0b2545;border-radius:9px;position:relative;margin-right:8px}
+.pw-bat::after{content:"";position:absolute;right:-8px;top:50%;transform:translateY(-50%);width:5px;height:12px;background:#0b2545;border-radius:0 3px 3px 0}
+.pw-bat i{flex:1;height:16px;border-radius:4px;background:#e6eef6}
+.pw-bat i.on{background:linear-gradient(180deg,#d8ff3d,#5fc800)}.pw.sup .pw-bat i.on{background:linear-gradient(180deg,#fff27a,#ffb800)}
+.pw-f{grid-area:f;display:flex;gap:6px}.pw-f:empty{display:none}
+.pw-img{width:44px;height:44px;border-radius:12px;object-fit:cover;border:2px solid #fff;box-shadow:0 2px 6px rgba(11,37,69,.18)}
+.pw-d{padding:0 14px 12px;display:flex;flex-wrap:wrap;gap:6px;font-size:13.5px;color:#0b2545}
+.pw-d span{background:#f1f5fa;border-radius:999px;padding:4px 10px}.pw-d span.ok{background:#e9f9d4}
+.pw-d p{flex-basis:100%;margin:4px 0 0;font-size:13px;color:#1d3a5c}
+
+.vt.kid button:not([data-v=pw]){min-height:34px;padding:0 10px;border:0;background:none;font-size:13px;font-weight:700;color:#1e5fb4;text-decoration:underline}
+.vt.kid button:not([data-v=pw]).on{color:#0b2545;text-decoration:none}
+.vt{flex-wrap:wrap}
+@media(max-width:560px){
+ .vt:not(.kid) button{min-height:38px;padding:0 11px;font-size:13.5px}
+ .pw-g{grid-template-columns:1fr}
+ .pw summary{grid-template-columns:auto 1fr;grid-template-areas:"ic t" "st st" "bat bat" "f f";padding:10px 12px}
+ .pw-ic{font-size:32px}.pw-t b{font-size:17px}.pw-t small{font-size:13.5px}
+ .pw-st{justify-self:start;font-size:13px}
+ .pw-img{width:40px;height:40px}
+ .thermo{padding:4px 8px}
+}
 </style>
 </main>
 
@@ -961,6 +997,13 @@ function thermos(items,m,open){const g=group(m),d=DRI[g],u=ulOf(g)||{};if(!d)ret
  const leg=`<div class="th-leg">${items.map(([i,q],k)=>`<span><i style="background:${col(k)}"></i>${esc(label(i,q))}</span>`).join('')}</div>`;
  const tbl=`<details class="th-tbl"><summary>📊 What each food gives (% of ${kid?'your':'the'} day)</summary><div class="th-sc"><table><thead><tr><th></th>${items.map(([i,q],k)=>`<th><i style="background:${col(k)}"></i>${esc(shortN(i,kid))}</th>`).join('')}<th>Total</th></tr></thead><tbody>${t.map((v,j)=>`<tr><th title="${esc(WHY[j][1])}">${KS[j]}</th>${items.map(([i,q])=>{const p=d[j]?Math.round(F[i].v[j]*q/d[j]*100):0;return `<td style="background:rgba(143,212,0,${Math.min(1,p/100)*0.55})">${p?p+'%':'–'}</td>`}).join('')}<td class="tt${v>=d[j]?' ok':''}">${d[j]?Math.round(v/d[j]*100):0}%</td></tr>`).join('')}</tbody></table></div></details>`;
  const cb=combos(items,m);const cbh=cb.length?`<details class="combo th-tbl"><summary>✨ ${cb.length} good combo${cb.length>1?'s':''}: ${cb.map(c=>c[0]).join(' ')}</summary>${cb.map(([ic,tt,tx,warn])=>`<div class="cb${warn?' warn':''}"><span>${ic}</span><div><b>${tt}</b><p>${esc(tx)}</p></div></div>`).join('')}</details>`:'';
+ const POW=[['🦴','Strong Bones','Build bones that don\'t break','strong bones and teeth',[13,2,4,18,21]],['🛡️','Germ Shield','Fight off colds and heal fast','immune defense and healing',[1,17,19,3]],['⚡','Energy','Run, jump and play all day','energy and oxygen in your blood',[5,7,8,14,20]],['🧠','Brain Power','Think, learn and remember','memory, focus and mood',[11,12,24,22,9,10]],['👀','Super Eyes','See clearly, even at night','eyes and skin',[0,6]],['❤️','Heart & Muscles','A strong, steady heart','heart rhythm and muscles',[16,15]],['🌱','Happy Tummy','Feel full and go easy','digestion and fullness',[23]]];
+ const pw=POW.map(([ic,tt,kd,ad,js])=>{const ps=js.map(j=>d[j]?t[j]/d[j]*100:0),mn=Math.min(...ps),cells=Math.min(5,Math.floor(mn/20)),sup=mn>=200;
+  const by={};js.forEach(j=>items.forEach(([i,q])=>{if(kid&&PUSH.has(i))return;const s=d[j]?F[i].v[j]*q/d[j]:0;by[i]=(by[i]||0)+s/js.length}));
+  const tops=Object.entries(by).filter(x=>x[1]>=.05).sort((a,b)=>b[1]-a[1]).slice(0,3).map(x=>+x[0]);
+  return `<details class="pw${mn>=100?' full':''}${sup?' sup':''}"><summary><span class="pw-ic">${ic}</span><span class="pw-t"><b>${tt}</b><small>${kid?kd:ad}</small></span><span class="pw-bat" aria-label="${Math.round(Math.min(mn,100))}% charged">${[0,1,2,3,4].map(c=>`<i class="${c<cells?'on':''}"></i>`).join('')}</span><span class="pw-st">${sup?'⭐ SUPER':mn>=100?'FULL!':'Almost!'}</span><span class="pw-f">${tops.map(i=>thumb(i,'pw-img')).join('')}</span></summary><div class="pw-d">${js.map(j=>`<span class="${t[j]>=d[j]?'ok':''}">${t[j]>=d[j]?'✓':'·'} ${KS[j]} <b>${Math.round(d[j]?t[j]/d[j]*100:0)}%</b></span>`).join('')}${tops.length?`<p>Powered by ${tops.map(i=>esc(shortN(i,kid))).join(', ')}</p>`:''}</div></details>`}).join('');
+ const fullN=POW.filter(x=>Math.min(...x[4].map(j=>d[j]?t[j]/d[j]:0))>=1).length;
+ const powers=`<p class="pw-head">${fullN===POW.length?`⚡ All ${POW.length} powers charged!`:`${fullN} of ${POW.length} powers charged`}</p><div class="pw-g">${pw}</div><p class="th-note">Tap a power to see what's inside</p>`;
  const GRP=j=>j<=12?'vitamin':j<=22?'mineral':'other';const NM=j=>KN[j].replace(/^./,c=>c.toUpperCase());
  const rk=t.map((v,j)=>({j,v,p:d[j]?v/d[j]*100:0})).sort((a,b)=>b.p-a.p);
  const rows=rk.map((r,n)=>{const j=r.j,src=items.map(([i,q],k)=>({k,i,p:d[j]?F[i].v[j]*q/d[j]*100:0})).filter(x=>x.p>=1).sort((a,b)=>b.p-a.p);let bw=0;
@@ -969,7 +1012,8 @@ function thermos(items,m,open){const g=group(m),d=DRI[g],u=ulOf(g)||{};if(!d)ret
   return `<div class="rk${r.p<100?' short':''}${over?' over':''}" title="${esc(WHY[j][kid?0:1])}"><span class="rk-n">${n+1}</span><div class="rk-m"><div class="rk-h"><b>${NM(j)}</b><small>${GRP(j)}</small></div><div class="rk-bar">${bar}<s></s></div><p>${src.slice(0,3).map(x=>`<i style="background:${col(x.k)}"></i>${esc(shortN(x.i,kid))} ${Math.round(x.p)}%`).join(' · ')||'none in this pack'}</p></div><div class="rk-v"><em>${Math.round(r.p)}%</em><small>${fmt(r.v)} of ${fmt(d[j])} ${UN[j]}</small>${over?'<small class="ul">over limit</small>':r.p<100?`<small class="lf">${fmt(d[j]-r.v)} left</small>`:''}</div></div>`}).join('');
  const top3=rk.slice(0,3).map(r=>KS[r.j]).join(', '),low3=rk.slice(-3).reverse().map(r=>`${KS[r.j]} ${Math.round(r.p)}%`).join(', ');
  const rank=`<div class="rk-sum"><span>💪 Strongest: <b>${top3}</b></span><span>🎯 Closest to the line: <b>${low3}</b></span></div><div class="rk-l">${rows}</div><p class="th-note">Ranked by % of ${kid?'your':'the'} day · bar line = 100% · colors = foods</p>`;
- return `<details class="thermo rankv"${open?' open':''}><summary>📋 All 25 nutrients · ${lo?lo+' still to go':'everything covered'}</summary><div class="vt"><button type="button" class="on" onclick="const t=this.closest('.thermo');t.classList.add('rankv');this.classList.add('on');this.nextElementSibling.classList.remove('on')">📋 Ranked list</button><button type="button" onclick="const t=this.closest('.thermo');t.classList.remove('rankv');this.classList.add('on');this.previousElementSibling.classList.remove('on')">🌡️ Thermometers</button></div>${leg}<div class="v-rank">${rank}</div><div class="v-th"><div class="th-g">${cal}${cells}</div><p class="th-note">Colors = foods · line = full power for the day · hover a tube for details</p></div>${tbl}${cbh}</details>`}
+ const tab=(v,lb)=>`<button type="button" data-v="${v}" onclick="const t=this.closest('.thermo');t.dataset.v='${v}';t.querySelectorAll('.vt button').forEach(b=>b.classList.toggle('on',b.dataset.v==='${v}'))" class="${(kid?'pw':'rk')===v?'on':''}">${lb}</button>`;
+ return `<details class="thermo" data-v="${kid?'pw':'rk'}"${open?' open':''}><summary>${kid?'⚡ Your body powers':'📋 All 25 nutrients'} · ${lo?lo+' still to go':kid?'all charged':'everything covered'}</summary><div class="vt${kid?' kid':''}">${tab('pw','⚡ Powers')}${tab('rk',kid?'Grown-up list':'📋 Ranked')}${tab('tm',kid?'Thermometers':'🌡️ Thermometers')}</div><div class="v-pw">${powers}</div><div class="v-rk">${leg}${rank}</div><div class="v-tm">${leg}<div class="th-g">${cal}${cells}</div><p class="th-note">Colors = foods · line = full power for the day · hover a tube for details</p></div>${tbl}${cbh}</details>`}
 function foodTiles(items,kid,cls='ft',slot){const out=[];if(kid){const e=eggCount(items),mk=milkCups(items);if(e)out.push([-1,`${e} eggs`]);if(mk)out.push([-2,`${mk} cup${mk>1?'s':''} milk`])}
  items.forEach(([i,q],row)=>{if((kid&&(EGGS.has(i)||MILK.has(i)))||i===SALT||i===D3)return;out.push([i,kid?kidName(label(i,q)):label(i,q)+(i===TOFU?` (${tStyles()})`:''),row])});
  const ex=items.filter(([i])=>i===SALT||i===D3).map(([i,q])=>label(i,q));
