@@ -1961,6 +1961,35 @@ body.bare:has(.home3) #who{width:min(calc(100vw - 24px),1280px)!important;max-wi
 .sum2 .ft-sm .ft-f{background:linear-gradient(180deg,rgba(255,255,255,.85),rgba(255,255,255,.55));border:2.5px solid #fff;border-radius:20px;padding:6px;box-shadow:inset 0 2px 0 #fff,0 6px 14px rgba(11,60,120,.12)}
 .sum2 .pstrip{background:linear-gradient(180deg,rgba(255,255,255,.85),rgba(255,255,255,.55));border:2.5px solid #fff;border-radius:22px;padding:10px;box-shadow:inset 0 2px 0 #fff,0 6px 14px rgba(11,60,120,.12)}
 .sum2 .dp-go{display:inline-block;margin-top:6px;padding:8px 18px;border-radius:999px;background:rgba(255,255,255,.85);border:2px solid #fff;box-shadow:0 4px 10px rgba(11,60,120,.12)}
+
+/* pack board takes the person's color */
+.dk.dk-case{--g1:#e6ff5a;--g2:#7be000;--rim:#8ee000}
+.dk.dk-lindsay{--g1:#ffb3ec;--g2:#ff5fc8;--rim:#ff3fc0}
+.dk.dk-van{--g1:#a8ecff;--g2:#2fa8ff;--rim:#1e90ff}
+.dk.dk-dean{--g1:#ffe15a;--g2:#ff8a1e;--rim:#ff7a1a}
+.dk.dk-dean .pstrip,.dk.dk-dean details,.dk.dk-dean .status{background:linear-gradient(120deg,rgba(255,246,190,.85),rgba(255,205,215,.7))!important}
+.dk.dk-dean .ft-lg .ft-f{background:linear-gradient(180deg,rgba(255,250,235,.9),rgba(255,210,200,.6))}
+.dk.dk-dean .dh small{color:#6a2a00}
+.dk.dk-van .pstrip,.dk.dk-van details,.dk.dk-van .status{background:linear-gradient(180deg,rgba(255,255,255,.8),rgba(220,244,255,.6))!important}
+.dk.dk-van .dh small{color:#0b2a5a}
+.dk.dk-case .dh small{color:#2a4a00}
+.dk.dk-lindsay .dh small{color:#5a0b3a}
+@media (min-width:860px){.dk .pstrip>div>span{grid-template-columns:auto minmax(0,1fr) 118px!important}}
+/* per-person board themes (matching Lindsay's four board colors) */
+.dk.dk-case{--g1:#d8ff4a;--g2:#3fe07a;--rim:#7be000;--bar:linear-gradient(180deg,#c8ff3a,#6cd400);--tile:linear-gradient(180deg,rgba(225,255,240,.9),rgba(200,250,210,.6))}
+.dk.dk-dean{--g1:#ffcf3a;--g2:#ff7a1a;--rim:#ff8a1e;--bar:linear-gradient(180deg,#ffe25a,#ffb800);--tile:linear-gradient(135deg,rgba(255,240,170,.92),rgba(255,180,200,.7))}
+.dk.dk-lindsay{--g1:#c77dff;--g2:#7a2ee0;--rim:#e040ff;--bar:linear-gradient(90deg,#ffc23a,#ff4fa8);--tile:linear-gradient(160deg,rgba(200,170,255,.9),rgba(255,180,230,.75) 70%,rgba(255,220,170,.7))}
+.dk.dk-van{--g1:#9ff6ff;--g2:#2fd0f0;--rim:#3fe0ff;--bar:linear-gradient(90deg,#5ff0ff,#e8ff6a 60%,#5ff0ff);--tile:linear-gradient(160deg,rgba(200,255,255,.92),rgba(200,210,255,.7))}
+.dk.dk-case,.dk.dk-dean,.dk.dk-lindsay,.dk.dk-van{background:radial-gradient(70% 30% at 50% 0,rgba(255,255,190,.7),rgba(255,255,255,0) 60%),linear-gradient(160deg,var(--g1),var(--g2))!important}
+.dk[class*=dk-] .dk-bar{background:radial-gradient(90% 60% at 50% 0,rgba(255,255,255,.65),rgba(255,255,255,0) 60%),var(--bar)!important}
+.dk[class*=dk-] .pstrip,.dk[class*=dk-] details,.dk[class*=dk-] .status,.dk[class*=dk-] .ft-lg .ft-f{background:var(--tile)!important}
+.dk.dk-lindsay .dh small,.dk.dk-lindsay .dk-bar span{color:#fff}
+.dk.dk-lindsay .dh small{text-shadow:0 1px 2px rgba(60,0,90,.5)}
+.dk.dk-dean .dk-bar b,.dk.dk-van .dk-bar b,.dk.dk-case .dk-bar b{color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.28),0 0 2px rgba(0,0,0,.3)}
+.dk.dk-van .dh small{color:#0b3a5a}
+.h3-l{text-decoration:none}.h3-l.l4{background:radial-gradient(90% 55% at 50% 0,rgba(255,255,255,.55),rgba(255,255,255,0) 60%),linear-gradient(180deg,#ffb83a,#ff7a1a)}
+.dk.dk-van .dk-bar b{color:#0b3a6a;text-shadow:0 2px 0 rgba(255,255,255,.7)}.dk.dk-van .dk-bar span{color:#0b3a6a;text-shadow:none}
+body:not(.bare) .top{top:56px!important}
 </style>
 </main>
 
@@ -2250,7 +2279,7 @@ function reviewScreen(){const m=fam[cur],b=baseline(m);
  ${m.locked?`<div class="acts" style="margin-top:14px;justify-content:center">${nextPerson()}</div>`:''}
  <div class="sublinks">${m.locked?'':'<button class="sublnk" data-step="stats">Edit stats</button>'}<button class="sublnk" data-step="needs">Daily needs</button><button class="sublnk" data-retaste="1">Redo likes</button></div>`}
 function nextPerson(){const n=MEM.find(([k])=>k!==cur&&!fam[k].locked);return n?`<button class="btn pri qnext" data-mem="${n[0]}">Next: ${esc(fam[n[0]].name)} →</button>`:`<a class="btn pri" href="#shop" style="display:inline-flex;align-items:center;text-decoration:none">Everyone's in. See the shopping list</a>`}
-function dayScreen(slot){const m=fam[cur];return `${back('review','Back to plan')}<div class="one dk dk${slot?1:0}"><div class="dk-h"><span class="dk-av"><img src="img/av-${cur}.webp" alt=""></span><div class="dk-bar"><b>${esc(m.name)}</b><span>Power pack ${slot?2:1}</span></div></div>${dayCard(slot)}</div>`}
+function dayScreen(slot){const m=fam[cur];return `${back('review','Back to plan')}<div class="one dk dk${slot?1:0} dk-${cur}"><div class="dk-h"><span class="dk-av"><img src="img/av-${cur}.webp" alt=""></span><div class="dk-bar"><b>${esc(m.name)}</b><span>Power pack ${slot?2:1}</span></div></div>${dayCard(slot)}</div>`}
 function dayCard(slot){const k=cur,m=fam[k],pk=m.packs[slot],b=baseline(m),L=m.locked;
  const kc=kcalOf(pk.items),left=b?b-kc:null,r=check(m,pk.items),ed=ui.editing[slot]&&!L,src=PI[pk.id];
  const issues=[...r.short.map(([j,p])=>`${KN[j]} at ${p}%`),...r.over.map(j=>`too much ${KN[j]}`)];
@@ -2626,7 +2655,7 @@ function homeScreen(){const FC=['#ff3fa4','#ffb800','#1e90ff','#4cb800','#ff7a1a
  <section class="h3-card h3-fd"><h2><span class="h3-ic apple">${svgI('heart')}</span>Today's foods</h2><p class="h3-sub">Power pack picks to fuel the family!</p>
   <div class="h3-fg">${homeFoods().map((i,n)=>`<span class="h3-ft" style="--fc:${FC[n%FC.length]}">${thumb(i,'h3-fi')}<b>${esc(kfn(i))}</b></span>`).join('')}</div></section>
  <div class="h3-go"><p class="h3-choose">Choose your pack!</p><button class="hbtn" data-step="intro" data-iq0="1" aria-label="Build my power pack"><img src="img/btn-build.webp" alt="" draggable="false"></button></div>
- <nav class="h3-links"><button class="h3-l l1" data-step="intro" data-iq0="1">${svgI('star')}<span>Learn</span></button><button class="h3-l l2" data-step="clues">${svgI('pulse')}<span>Body clues</span></button><button class="h3-l l3" data-step="who">${svgI('smile')}<span>Family</span></button></nav>
+ <nav class="h3-links"><button class="h3-l l1" data-step="intro" data-iq0="1">${svgI('star')}<span>Learn</span></button><button class="h3-l l2" data-step="clues">${svgI('pulse')}<span>Body clues</span></button><a class="h3-l l4" href="#shop">${svgI('cart')}<span>Shopping list</span></a><button class="h3-l l3" data-step="who">${svgI('smile')}<span>Family</span></button></nav>
  </div>`}
 function whoScreen(){const done=MEM.filter(([k])=>fam[k].locked).length;
  return `<div class="backrow"><button class="back" data-step="home">← Back</button><span></span></div><h1 class="stepH" style="margin-bottom:6px">Who's planning?</h1>
@@ -2667,7 +2696,7 @@ function renderWho(){{const a=[ui.step,cur,MEM,AV];setTimeout(()=>navTabs(...a))
  if(s==='pickA'&&m.packs[0]&&!ui.repick)s=ui.step=m.packs[1]?'review':'pickB';
  if(s==='pickB'&&m.packs[1]&&!ui.repick)s=ui.step='review';
  renderBar();
- {const v=(location.hash||'#plan').slice(1);document.body&&document.body.classList&&document.body.classList.toggle('bare',!MEM.every(([k])=>fam[k]&&fam[k].packs&&fam[k].packs.every(Boolean))&&(v==='plan'||!['shop','learn','packs'].includes(v)))}
+ {const v=(location.hash||'#plan').slice(1);document.body&&document.body.classList&&document.body.classList.toggle('bare',v==='plan'||!['shop','learn','packs'].includes(v))}
  $('#who').innerHTML=s==='home'?homeScreen():s==='intro'?introScreen():s==='nod'?nodScreen():s==='clues'?cluesScreen():s==='who'?whoScreen():s==='stats'?statsScreen():s==='needs'?needsScreen():s==='taste'?tasteScreen():s==='pickA'?pickScreen(0):s==='pickB'?pickScreen(1):s==='day'?dayScreen(ui.slot):reviewScreen()}
 function renderPlan(){document.body.classList.toggle('hometabs',ui.step==='home');document.body.classList.toggle('deep',['intro','nod','clues'].includes(ui.step));try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}renderWho();if(ui.step==='taste')bindSwipe()}
 // ---------- shop ----------
