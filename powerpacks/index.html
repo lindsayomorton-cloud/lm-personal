@@ -639,6 +639,35 @@ body.bare #who .tb.love:active{transform:translateY(6px);box-shadow:0 2px 0 #0b2
 .edu-r b{flex:0 0 auto;min-width:118px}.edu-r em{font-style:normal;color:#c2006a}
 .edu-s{margin:6px 0 0;font-size:13px;color:#1d3a5c}
 .nwhy{display:block;margin-top:4px;font-size:12.5px;line-height:1.3;color:#1d3a5c;text-align:center}
+
+.th-tube i{width:auto}
+.th:not(.th-cal) .th-tube i{border-radius:0}
+.th-leg{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;margin:0 0 14px;font-size:14px;font-weight:700;color:#0b2545}
+.th-leg span,.th-tbl th{white-space:nowrap}
+.th-leg i,.th-tbl thead i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:6px;vertical-align:-1px}
+.th-tbl{margin:10px 0;border-top:2px dashed #d6e2ee}
+.th-tbl summary,.combo h4{cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px;color:#0b2545;margin:0}
+.th-sc{overflow-x:auto}
+.th-tbl table{border-collapse:collapse;width:100%;font-size:13.5px;color:#0b2545}
+.th-tbl th,.th-tbl td{padding:5px 8px;border-bottom:1px solid #e6eef6;text-align:center}
+.th-tbl tbody th{text-align:left;font-weight:700}
+.th-tbl thead th{font-size:12.5px;vertical-align:bottom}
+.th-tbl td.tt{font-weight:800;color:#b45a00}.th-tbl td.tt.ok{color:#2a7a00}
+.combo{border-top:2px dashed #d6e2ee;padding:4px 0 10px}
+.cb{display:flex;gap:12px;align-items:flex-start;background:#f3fbe6;border:2px solid #c8ef7a;border-radius:16px;padding:10px 14px;margin:8px 0;color:#0b2545}
+.cb.warn{background:#fff6e8;border-color:#ffd28a}
+.cb>span{font-size:26px;line-height:1}.cb b{font-size:15.5px}.cb p{margin:2px 0 0;font-size:14.5px;line-height:1.35}
+
+.nwhy{display:none}
+.nchips{position:relative;cursor:help;outline:none}
+.nchips u{text-decoration:none;font-size:11px;font-weight:800;color:#1d3a5c;background:#e8f0f8;border-radius:999px;padding:2px 7px;margin-left:3px}
+.npop{display:none;position:absolute;z-index:20;left:50%;top:calc(100% + 6px);transform:translateX(-50%);width:220px;padding:10px 12px;border-radius:14px;background:#0b2545;color:#fff;text-align:left;box-shadow:0 10px 24px rgba(0,0,0,.25);font-size:13px;line-height:1.35}
+.npop>span{display:block;padding:3px 0}.npop b{color:#d8ff3d}
+.nchips:hover .npop,.nchips:focus .npop,.nchips:focus-within .npop{display:block}
+.edu details summary{cursor:pointer;font-weight:800;font-size:14px;color:#1e5fb4;list-style:none;padding-top:4px}
+.edu details summary::-webkit-details-marker{display:none}
+.combo summary{gap:6px}
+.npop,.npop span{color:#fff!important;font-size:13px!important;font-weight:500!important;text-align:left!important}.npop b{color:#d8ff3d!important;font-weight:800!important}
 </style>
 </main>
 
@@ -827,9 +856,9 @@ function mealIdeas(items0,m){const KID=isKid(cur,m),n=i=>F[i].n;
 function mealsHtml(items,m,burger){const ideas=mealIdeas(items,m).map(x=>[x[0],x[1],(x[2]||'').replace(/ \(blended into a smoothie\)/g,''),x[3]]);ideas.sort((a,b)=>(b[3]?1:0)-(a[3]?1:0));
  const free=[...(burger?[['img/burger.jpg','Burger',`about ${BURGER.kcal} cal · ${BURGER.prot} g protein`]]:[]),...(m.pbj==='yes'?[['img/pbj.jpg','PB&J','about 350 cal']]:[])];
  if(!ideas.length&&!free.length)return '';const sel=new Set(m.smoothie||[]);const extra=[...sel].reduce((s,k)=>s+((SMX.find(x=>x[0]===k)||[0,0,0])[2]),0);
- const smx=`<div class="smx"><b>${isKid(cur,m)?'Add what you like:':'Your extras:'}</b><div class="smx-c">${SMX.map(([k,t])=>`<button class="smx-b${sel.has(k)?' on':''}" data-smx="${k}" aria-pressed="${sel.has(k)}">${t}</button>`).join('')}</div>${extra?`<p class="smx-n">+${extra} cal from free calories</p>`:''}</div>`;
+ const smx=`<div class="smx"><b>${isKid(cur,m)?'Add what you like:':'Your extras:'}</b><div class="smx-c">${SMX.map(([k,t])=>`<button class="smx-b${sel.has(k)?' on':''}" data-smx="${k}" aria-pressed="${sel.has(k)}">${t}</button>`).join('')}</div>${extra?`<p class="smx-n">+${extra} cal from your room to explore</p>`:''}</div>`;
  const card=([img,t,d,isSm])=>`<div class="meal${isSm?' meal-sm':''}">${img?`<img class="meal-p" src="${img}" alt="" loading="lazy">`:'<span class="meal-p meal-x">🍽️</span>'}<div class="meal-t"><b>${esc(t)}</b>${d?`<i>${esc(d)}${isSm&&sel.size?` + ${[...sel].map(k=>SMX.find(x=>x[0]===k)[1].replace(/^\S+ /,'').toLowerCase()).join(', ')}`:''}</i>`:''}${isSm?smx:''}</div></div>`;
- return `<div class="meals"><b class="meals-h">What it looks like</b><div class="meal-g">${ideas.map(card).join('')}</div>${free.length?`<b class="meals-h2">With your free calories</b><div class="meal-g meal-free">${free.map(card).join('')}</div>`:''}</div>`}
+ return `<div class="meals"><b class="meals-h">What it looks like</b><div class="meal-g">${ideas.map(card).join('')}</div>${free.length?`<b class="meals-h2">With your room to explore</b><div class="meal-g meal-free">${free.map(card).join('')}</div>`:''}</div>`}
 function kidPickScreen(slot){const k=cur,m=fam[k],n=esc(m.name),b=baseline(m),keep=ui.more[slot];ui.more[slot]=true;let deck=suggestions(k,slot);ui.more[slot]=keep;
  const bd=k===BURGER.k&&ui.burger&&ui.burger[slot];if(!bd)deck=deck.filter(p=>!/burger day/.test(p.s));if(bd){ui.more[slot]=true;const bp=P.filter(p=>/burger day/.test(p.s)&&!(m.packs[1-slot]&&m.packs[1-slot].id===p.id));deck=[...bp,...deck.filter(p=>!/burger day/.test(p.s))].sort((x,y)=>protOf(x.it)-protOf(y.it)).filter(p=>!p.it.some(([i])=>/nugget|Salmon|Goose/i.test(F[i].n))&&p.k<=b-BURGER.kcal+150);ui.more[slot]=keep;if(!deck.length)deck=suggestions(k,slot).sort((x,y)=>protOf(x.it)-protOf(y.it)).slice(0,3)}
  const j=((ui.kpi&&ui.kpi[slot])||0)%Math.max(deck.length,1),p=deck[j];if(!p)return `<p class="gi-none">No packs fit. Tap Back.</p>`;
@@ -841,13 +870,13 @@ function kidPickScreen(slot){const k=cur,m=fam[k],n=esc(m.name),b=baseline(m),ke
  <p class="nleg">% = how much of the day's need each food covers</p><div class="kp-foods">${it.map(([i,t])=>{const row=i>=0?p.it.findIndex(a=>a[0]===i):-1,on=ui.ksw&&ui.ksw.pid===p.id&&ui.ksw.row===row;const lvT=i>=0?(m.loves||[]).includes(i):i===-1?[...EGGS].some(x=>(m.loves||[]).includes(x)):i===-2?[...MILK].some(x=>(m.loves||[]).includes(x)):false;const gi=i===-1?p.it.filter(([x])=>EGGS.has(x)):i===-2?p.it.filter(([x])=>MILK.has(x)):p.it.filter(([x])=>x===i);return `<div class="kp-f${on?' on':''}${lvT?' kp-love':''}">${thumb(i,'kp-p')}<span>${esc(t)}</span>${nutChips(gi,m,3)}${row>=0?`<button class="kswb fswap${on||EXOTIC.test(F[i].n)?' show':''}" data-ksw="${slot},${p.id},${row}">${on?'Close':'🔄 Find swap'}</button>`:''}</div>`}).join('')}</div>${ui.ksw&&ui.ksw.pid===p.id?kswPanel(slot,p):''}
  ${(()=>{const lv=new Set(m.loves||[]);const L2=[...new Set(p.it.filter(([i])=>lv.has(i)).map(([i])=>EGGS.has(i)&&KID?'eggs':MILK.has(i)&&KID?'milk':(KID?kidName(F[i].d[3]||F[i].n):F[i].d[3]||F[i].n)))];return L2.length?`<div class="kp-star"><span>★</span>Built around ${esc(L2.join(', ').replace(/, ([^,]*)$/,' & $1'))}</div>`:''})()}
  ${thermos(p.it,m,false)}
- <div class="kp-cal"><b>${p.k.toLocaleString()} cal</b> · <span>${left>=0?left.toLocaleString()+' cal free':Math.abs(left).toLocaleString()+' over'}</span> · <span>about ${protOf(p.it)} g protein</span></div>${mealsHtml(p.it,m,bd)}</div>
+ <div class="kp-cal"><b>${p.k.toLocaleString()} cal</b> · <span>${left>=0?left.toLocaleString()+' cal room to explore':Math.abs(left).toLocaleString()+' over'}</span> · <span>about ${protOf(p.it)} g protein</span></div>${mealsHtml(p.it,m,bd)}</div>
  <div class="tbtns"><button class="tb no" data-knext="${slot}" aria-label="Show another pack">✕</button><button class="tb yes" data-use="${p.id}" data-slot="${slot}" ${bd?'data-bd="1"':''} aria-label="Pick this pack">♥</button></div>
  <div class="kp-lab"><span>Another pack</span><span>Pick it!</span></div>
  <div class="acts" style="justify-content:center;margin-top:8px"><button class="lnk" data-useswap="${p.id}" data-slot="${slot}">Change a food</button></div>${KID?'':`<div class="sublinks"><button class="sublnk" data-browseall="${slot}">See all packs as a list</button></div>`}`}
 function pickScreen(slot){if(!ui.browse||ui.browse!==slot+1)return kidPickScreen(slot);const k=cur,m=fam[k],KID=isKid(k,m),b=baseline(m),sug=suggestions(k,slot).slice(0,ui.more[slot]?8:3);
  return `${back(m.packs.every(Boolean)?'review':'who',m.packs.every(Boolean)?'Back to plan':'Family')}<h1 class="stepH hav">${av(k,44)}<span>${KID?`Pick your ${slot?'second':'first'} pack`:`Pick ${esc(m.name)}'s ${slot?'second':'first'} pack`}</span></h1>
- <div class="picks one">${sug.map(p=>{const left=b?b-p.k:null;return `<button class="pick" data-use="${p.id}" data-slot="${slot}"><b>${esc(title(p,KID))}</b><span class="fl">${esc(short(p,KID))}</span><span class="meta">${p.k.toLocaleString()} cal${left!==null?` · <span class="left">${left>=0?left.toLocaleString()+' cal free':Math.abs(left).toLocaleString()+' over'}</span>`:''}</span></button>`}).join('')}</div>
+ <div class="picks one">${sug.map(p=>{const left=b?b-p.k:null;return `<button class="pick" data-use="${p.id}" data-slot="${slot}"><b>${esc(title(p,KID))}</b><span class="fl">${esc(short(p,KID))}</span><span class="meta">${p.k.toLocaleString()} cal${left!==null?` · <span class="left">${left>=0?left.toLocaleString()+' cal room to explore':Math.abs(left).toLocaleString()+' over'}</span>`:''}</span></button>`}).join('')}</div>
  <div class="acts" style="margin-top:10px">${ui.more[slot]?'':`<button class="lnk" data-more="${slot}">More</button>`}<button class="lnk" data-browse="${slot}">See all</button></div>`}
 const KS=['Vit A','Vit C','Vit D','Vit E','Vit K','B1','B2','Niacin','B5','B6','Folate','B12','Choline','Calcium','Iron','Magnesium','Potassium','Zinc','Phosphorus','Selenium','Copper','Manganese','Iodine','Fiber','Omega-3'];
 function nutTop(items,m,n=3){const d=DRI[group(m)];if(!d)return [];const t=Array(25).fill(0);items.forEach(([i,q])=>{if(F[i])for(let j=0;j<25;j++)t[j]+=F[i].v[j]*q});return t.map((v,j)=>[j,d[j]?Math.round(v/d[j]*100):0]).filter(x=>x[1]>=10).sort((a,b)=>b[1]-a[1]).slice(0,n)}
@@ -856,27 +885,47 @@ const FUN=[[/^Eggland|egg$/i,'Eggs have almost every vitamin your body needs to 
 const baseOf=f=>f===-1?F.findIndex(x=>/^Eggland/.test(x.n)):f===-2?WHOLE:f===PBJ?F.findIndex(x=>x.n==='Peanut butter'):TSI(f)?TOFU:f;
 function eduHtml(f,m){const i=baseOf(f);if(i==null||i<0||!F[i])return '';const kid=isKid(cur,m),top=nutTop([[i,1]],m,2),fn=FUN.find(([r])=>r.test(F[i].n)),fact=fn?(kid?fn[1]:fn[2]):'';
  const serv=f===-1?'1 egg':f===-2?'1 cup of milk':f===PBJ?'2 tbsp peanut butter':TSI(f)?'½ cup tofu':label(i,1);
- return `<div class="edu">${fact?`<p class="edu-f">${esc(fact)}</p>`:''}${top.map(([j,p])=>`<div class="edu-r"><b>${KS[j]} <em>${p}%</em></b><span>${kid?'':'→ '}${esc(WHY[j][kid?0:1])}</span></div>`).join('')}<p class="edu-s">${kid?'In':'Per'} ${esc(serv)}${top.length?` · % of ${kid?'your':'a'} day`:''}</p></div>`}
-const nutChips=(items,m,n=3)=>{const t=nutTop(items,m,n);return t.length?`<span class="nchips">${t.map(([j,p])=>`<i title="${esc(KN[j])}: ${esc(WHY[j][1])}">${KS[j]} ${p}%</i>`).join('')}</span><span class="nwhy">${KS[t[0][0]]}: ${esc(WHY[t[0][0]][isKid(cur,m)?0:1])}</span>`:''};
-function thermos(items,m,open){const g=group(m),d=DRI[g],u=ulOf(g)||{};if(!d)return '';const t=Array(25).fill(0);items.forEach(([i,q])=>{if(F[i])for(let j=0;j<25;j++)t[j]+=F[i].v[j]*q});
+ const row=([j,p])=>`<div class="edu-r"><b>${KS[j]} <em>${p}%</em></b><span>${esc(WHY[j][kid?0:1])}</span></div>`;const more=top.slice(fact?0:1);
+ return `<div class="edu">${fact?`<p class="edu-f">${esc(fact)}</p>`:top[0]?row(top[0]):''}${more.length?`<details><summary>${kid?'What\'s inside?':'Nutrients'} ▾</summary>${more.map(row).join('')}<p class="edu-s">${kid?'In':'Per'} ${esc(serv)} · % of ${kid?'your':'a'} day</p></details>`:''}</div>`}
+const nutChips=(items,m,n=3)=>{const t=nutTop(items,m,n);const kd=isKid(cur,m);return t.length?`<span class="nchips" tabindex="0"><i>${KS[t[0][0]]} ${t[0][1]}%</i>${t.length>1?`<u>+${t.length-1}</u>`:''}<span class="npop">${t.map(([j,p])=>`<span><b>${KS[j]} ${p}%</b> ${esc(WHY[j][kd?0:1])}</span>`).join('')}</span></span>`:''};
+const SEG=['#ff7a00','#1e90ff','#ff3fa4','#8fd400','#9b5cff','#00b8a9','#ffb800','#e5484d','#3a5ba0','#7a4a2a'];
+const shortN=(i,kid)=>{const n=F[i].d[2]||F[i].n;return (kid?kidName(n):n).replace(/ \(.*?\)/g,'').replace(/^./,c=>c.toUpperCase())};
+const FATS=/egg|avocado|walnut|almond|pili|sunflower|pumpkin seed|sesame|chia|brazil|pine nut|cashew|hazelnut|pistachio|pecan|macadamia|peanut|salmon|whole milk|oil|flax|hemp|cacao|watermelon seed|beef|turkey|drumstick|brownie/i;
+const MEAT=/salmon|beef|turkey|drumstick|nugget/i;
+function combos(items,m){const d=DRI[group(m)];if(!d)return [];const kid=isKid(cur,m);const src=j=>items.filter(([i,q])=>F[i]&&d[j]&&F[i].v[j]*q/d[j]>=0.1).map(([i])=>i);
+ const vb=(a,s,pl)=>new Set(a).size>1?pl:s;const nm=a=>[...new Set(a.map(i=>shortN(i,kid)))].slice(0,3).join(', ').replace(/, ([^,]*)$/,' and $1');
+ const iron=src(14),vc=src(1),ca=src(13),vd=src(2),va=src(0),ve=src(3),vk=src(4),fat=items.filter(([i])=>F[i]&&FATS.test(F[i].n)).map(([i])=>i),meat=items.filter(([i])=>F[i]&&MEAT.test(F[i].n)).map(([i])=>i);
+ const plantFe=iron.filter(i=>!MEAT.test(F[i].n)&&F[i].c!=='eggs'),out=[];const not=(a,b)=>a.filter(i=>!b.includes(i));
+ {const vc2=not(vc,plantFe),fe2=vc2.length?plantFe:not(plantFe,vc);if(fe2.length&&(vc2.length||vc.length))out.push(['🍊','Iron + Vitamin C',kid?`Eat ${nm(vc2.length?vc2:vc)} with ${nm(fe2)}. Vitamin C helps your body grab the iron.`:`Vitamin C from ${nm(vc2.length?vc2:vc)} helps you absorb the plant iron in ${nm(fe2)} (often 2–3× more). Eat them in the same meal.`])}
+ if(plantFe.length&&meat.length)out.push(['🍗','Meat + plant iron',kid?`${nm(meat)} ${vb(meat,'helps','help')} you use the iron in ${nm(plantFe)}.`:`Meat and fish (${nm(meat)}) boost absorption of the plant iron in ${nm(plantFe)}.`]);
+ {const ca2=not(ca,vd).length?not(ca,vd):ca;if(ca.length&&vd.length)out.push(['🦴','Calcium + Vitamin D',kid?`Vitamin D in ${nm(vd)} ${vb(vd,'helps','help')} the calcium in ${nm(ca2)} build your bones.`:`Vitamin D from ${nm(vd)} is what lets you absorb the calcium in ${nm(ca2)}.`])}
+ const fsv=[...new Set([...va,...ve,...vk])].filter(i=>!FATS.test(F[i].n));if(fsv.length&&fat.length)out.push(['🥑','Fat + Vitamins A, E, K',kid?`${nm(fat)} ${vb(fat,'helps','help')} your body soak up the vitamins in ${nm(fsv)}.`:`Vitamins A, E and K in ${nm(fsv)} need fat to absorb. Pair them with ${nm(fat)}.`]);
+ const milk=ca.filter(i=>/milk|tofu/i.test(F[i].n));if(milk.length&&plantFe.length)out.push(['⏰','Split these up',kid?`Have ${nm(milk)} at a different time than ${nm(plantFe)} so you get more iron.`:`Calcium in ${nm(milk)} can block iron. Have it a couple of hours apart from ${nm(plantFe)}.`,1]);
+ return out}
+function thermos(items,m,open){const g=group(m),d=DRI[g],u=ulOf(g)||{};if(!d)return '';const kid=isKid(cur,m);items=items.filter(([i])=>F[i]);const t=Array(25).fill(0);items.forEach(([i,q])=>{for(let j=0;j<25;j++)t[j]+=F[i].v[j]*q});
  const fmt=v=>v>=100?Math.round(v).toLocaleString():v>=10?Math.round(v):Math.round(v*10)/10;
- const cells=t.map((v,j)=>{const pct=d[j]?v/d[j]*100:0,fill=Math.min(100,pct/2),left=Math.max(0,d[j]-v),over=u[j]!=null&&v>u[j];
-  return `<div class="th${pct>=100?' ok':''}${over?' over':''}" title="${KN[j]}: ${fmt(v)} of ${fmt(d[j])} ${UN[j]}. ${WHY[j][1]}"><div class="th-tube"><i style="height:${fill}%"></i><s></s></div><span class="th-b"></span><b>${KS[j]}</b><em>${Math.round(pct)}%</em><small>${over?'over limit':left>0?fmt(left)+' '+UN[j]+' left':'✓ covered'}</small></div>`}).join('');
- const lo=t.map((v,j)=>[j,d[j]?v/d[j]:9]).filter(x=>x[1]<1).length;const b=baseline(m),kc=Math.round(items.reduce((s,[i,q])=>s+(F[i]?F[i].k*q:0),0)),kp=b?Math.min(100,kc/b*100):0;
- const cal=b?`<div class="th th-cal"><div class="th-tube"><i style="height:${kp}%"></i></div><span class="th-b"></span><b>Calories</b><em>${kc.toLocaleString()}</em><small>${Math.max(0,b-kc).toLocaleString()} free for the day</small></div>`:'';
- return `<details class="thermo"${open?' open':''}><summary>🌡️ All 25 nutrients · ${lo?lo+' still to go':'everything covered'}</summary><div class="th-g">${cal}${cells}</div><p class="th-note">The line in each tube is ${isKid(cur,m)?'your':esc(m.name)+"'s"} full day. Above the line = extra. Calories show what's left to eat however ${isKid(cur,m)?'you':'they'} like.</p></details>`}
+ const col=k=>SEG[k%SEG.length];
+ const cells=t.map((v,j)=>{const pct=d[j]?v/d[j]*100:0,left=Math.max(0,d[j]-v),over=u[j]!=null&&v>u[j];let b=0;
+  const segs=items.map(([i,q],k)=>{const sp=d[j]?F[i].v[j]*q/d[j]*100:0,hh=Math.max(0,Math.min(sp/2,100-b));const o=hh>0?`<i style="bottom:${b}%;height:${hh}%;background:${col(k)}" title="${esc(shortN(i,kid))}: ${Math.round(sp)}%"></i>`:'';b+=hh;return o}).join('');
+  return `<div class="th${pct>=100?' ok':''}${over?' over':''}" title="${KN[j]}: ${fmt(v)} of ${fmt(d[j])} ${UN[j]}. ${WHY[j][1]}"><div class="th-tube">${segs}<s></s></div><span class="th-b"></span><b>${KS[j]}</b><em>${Math.round(pct)}%</em><small>${over?'over limit':left>0?fmt(left)+' '+UN[j]+' left':'✓ covered'}</small></div>`}).join('');
+ const lo=t.map((v,j)=>[j,d[j]?v/d[j]:9]).filter(x=>x[1]<1).length;const bl=baseline(m),kc=Math.round(items.reduce((s,[i,q])=>s+F[i].k*q,0)),kp=bl?Math.min(100,kc/bl*100):0;
+ const cal=bl?`<div class="th th-cal"><div class="th-tube"><i style="bottom:0;height:${kp}%"></i></div><span class="th-b"></span><b>Energy</b><em>${kc.toLocaleString()} cal</em><small>of ${bl.toLocaleString()} for full power · ${Math.max(0,bl-kc).toLocaleString()} room to explore</small></div>`:'';
+ const leg=`<div class="th-leg">${items.map(([i,q],k)=>`<span><i style="background:${col(k)}"></i>${esc(label(i,q))}</span>`).join('')}</div>`;
+ const tbl=`<details class="th-tbl"><summary>📊 What each food gives (% of ${kid?'your':'the'} day)</summary><div class="th-sc"><table><thead><tr><th></th>${items.map(([i,q],k)=>`<th><i style="background:${col(k)}"></i>${esc(shortN(i,kid))}</th>`).join('')}<th>Total</th></tr></thead><tbody>${t.map((v,j)=>`<tr><th title="${esc(WHY[j][1])}">${KS[j]}</th>${items.map(([i,q])=>{const p=d[j]?Math.round(F[i].v[j]*q/d[j]*100):0;return `<td style="background:rgba(143,212,0,${Math.min(1,p/100)*0.55})">${p?p+'%':'–'}</td>`}).join('')}<td class="tt${v>=d[j]?' ok':''}">${d[j]?Math.round(v/d[j]*100):0}%</td></tr>`).join('')}</tbody></table></div></details>`;
+ const cb=combos(items,m);const cbh=cb.length?`<details class="combo th-tbl"><summary>✨ ${cb.length} good combo${cb.length>1?'s':''}: ${cb.map(c=>c[0]).join(' ')}</summary>${cb.map(([ic,tt,tx,warn])=>`<div class="cb${warn?' warn':''}"><span>${ic}</span><div><b>${tt}</b><p>${esc(tx)}</p></div></div>`).join('')}</details>`:'';
+ return `<details class="thermo"${open?' open':''}><summary>🌡️ All 25 nutrients · ${lo?lo+' still to go':'everything covered'}</summary>${leg}<div class="th-g">${cal}${cells}</div><p class="th-note">Colors = foods · line = full power for the day · hover a tube for details</p>${tbl}${cbh}</details>`}
 function foodTiles(items,kid,cls='ft',slot){const out=[];if(kid){const e=eggCount(items),mk=milkCups(items);if(e)out.push([-1,`${e} eggs`]);if(mk)out.push([-2,`${mk} cup${mk>1?'s':''} milk`])}
  items.forEach(([i,q],row)=>{if((kid&&(EGGS.has(i)||MILK.has(i)))||i===SALT||i===D3)return;out.push([i,kid?kidName(label(i,q)):label(i,q)+(i===TOFU?` (${tStyles()})`:''),row])});
  const ex=items.filter(([i])=>i===SALT||i===D3).map(([i,q])=>label(i,q));
  const mm=fam[cur],grpItems=i=>i===-1?items.filter(([x])=>EGGS.has(x)):i===-2?items.filter(([x])=>MILK.has(x)):items.filter(([x],r)=>x===i);
  return `<div class="${cls}">${out.map(([i,t,row])=>`<div class="ft-f">${thumb(i,'ft-p')}<span>${esc(t)}</span>${nutChips(grpItems(i),mm,cls.includes('ft-sm')?2:3)}${slot!==undefined&&row!==undefined?`<button class="fswap${ui.swap&&ui.swap.slot===slot&&ui.swap.row===row?' show':''}" data-dsw="${slot},${row}">${ui.swap&&ui.swap.slot===slot&&ui.swap.row===row?'Close':'🔄 Find swap'}</button>`:''}</div>`).join('')}</div>${ex.length?`<p class="ft-ex">+ ${esc(ex.join(' + '))}</p>`:''}`}
 function calBar(kc,b){if(!b)return `<div class="cb-t"><b>${kc.toLocaleString()}</b> cal</div>`;const pct=Math.min(100,Math.round(kc/b*100)),over=kc>b;
- return `<div class="cb"><div class="cb-bar"><i style="width:${pct}%"></i></div><div class="cb-t"><span><b>${kc.toLocaleString()}</b> pack</span><span class="${over?'cb-over':'cb-free'}"><b>${Math.abs(b-kc).toLocaleString()}</b> ${over?'over':'free'}</span></div></div>`}
+ return `<div class="cb"><div class="cb-bar"><i style="width:${pct}%"></i></div><div class="cb-t"><span><b>${kc.toLocaleString()}</b> pack</span><span class="${over?'cb-over':'cb-free'}"><b>${Math.abs(b-kc).toLocaleString()}</b> ${over?'over':'room to explore'}</span></div></div>`}
 function daySum(slot){const m=fam[cur],pk=m.packs[slot],b=baseline(m),kc=kcalOf(pk.items),r=check(m,pk.items),src=PI[pk.id],n=r.short.length+r.over.length,KID=isKid(cur,m);const nos=[...new Set(pk.items.filter(([i])=>(m.dislikes||[]).includes(i)&&!(KID&&PUSH.has(i))).map(([i])=>F[i].d[3]||F[i].n))];
  return `<button class="dpan" data-openday="${slot}"><div class="dp-h"><span class="dp-day">Day ${slot?'B':'A'}</span><span class="dp-st ${n?'bad':'ok'}">${n?`${n} to fix`:'✓ All covered'}</span></div>
  <b class="dp-t">${esc(src?title(src,KID):'Custom')}${pk.edited?' · edited':''}</b>${nos.length?`<span class="dp-no">Has ${esc(nos.join(', '))}, which ${esc(m.name)} said no to. Open and pick a different pack.</span>`:''}${foodTiles(pk.items,KID,'ft ft-sm')}${calBar(kc,b)}<span class="dp-go">Open Day ${slot?'B':'A'} →</span></button>`}
 function reviewScreen(){const m=fam[cur],b=baseline(m);
- return `${back('who','Family')}<h1 class="stepH hav">${av(cur,44)}<span>${esc(m.name)}'s plan</span></h1><p class="stepP">${b.toLocaleString()} calories a day</p>
+ return `${back('who','Family')}<h1 class="stepH hav">${av(cur,44)}<span>${esc(m.name)}'s plan</span></h1><p class="stepP">${b.toLocaleString()} energy units (calories) a day for full power</p>
  <div class="sum2">${daySum(0)}${daySum(1)}</div>
  <div class="lockrow">${m.locked?`<b class="lockd">✓ Locked in</b><button class="sublnk" data-unlock="1">Unlock to change</button>`:`<button class="btn pri lockbtn" data-lock="1">Lock in ${esc(m.name)}'s plan</button>`}<span class="saved" id="savedNote"></span></div>
  ${m.locked?`<div class="acts" style="margin-top:14px;justify-content:center">${nextPerson()}</div>`:''}
@@ -889,7 +938,7 @@ function dayCard(slot){const k=cur,m=fam[k],pk=m.packs[slot],b=baseline(m),L=m.l
  const status=issues.length?`<div class="status warn"><details><summary>${issues.length} thing${issues.length>1?'s':''} to fix</summary><p style="margin:6px 0 0">${issues.map(esc).join(', ')}. Tap Edit, then Swap or − on a food.</p></details></div>`:`<div class="status ok">Every vitamin and mineral covered</div>`;
  const last=pk.swaps&&pk.swaps.length?pk.swaps[pk.swaps.length-1]:null;
  let list;
- if(!ed)list=foodTiles(pk.items,isKid(k,m),'ft ft-lg',L?undefined:slot)+thermos(pk.items,m,true)+(ui.swap&&ui.swap.slot===slot?`<div class="dswap"><div class="dswap-h"><b>Swaps for ${esc((isKid(k,m)?kidName:(s=>s))(F[pk.items[ui.swap.row][0]].d[3]||F[pk.items[ui.swap.row][0]].n))}</b><button class="sublnk" data-dsw="${slot},${ui.swap.row}">Close</button></div>${drawer()}</div>`:'')+mealsHtml(pk.items,m,pk.burger);else if(false)list=`<ul class="foods">${pk.items.map(([i,q])=>`<li><span>${esc(label(i,q))}</span><span class="k">${Math.round(F[i].k*q)} cal</span></li>`).join('')}</ul>`;
+ if(!ed)list=foodTiles(pk.items,isKid(k,m),'ft ft-lg',L?undefined:slot)+thermos(pk.items,m,false)+(ui.swap&&ui.swap.slot===slot?`<div class="dswap"><div class="dswap-h"><b>Swaps for ${esc((isKid(k,m)?kidName:(s=>s))(F[pk.items[ui.swap.row][0]].d[3]||F[pk.items[ui.swap.row][0]].n))}</b><button class="sublnk" data-dsw="${slot},${ui.swap.row}">Close</button></div>${drawer()}</div>`:'')+mealsHtml(pk.items,m,pk.burger);else if(false)list=`<ul class="foods">${pk.items.map(([i,q])=>`<li><span>${esc(label(i,q))}</span><span class="k">${Math.round(F[i].k*q)} cal</span></li>`).join('')}</ul>`;
  else if(false){const e=eggCount(pk.items),ek=Math.round(pk.items.filter(([i])=>EGGS.has(i)).reduce((s,[i,q])=>s+F[i].k*q,0));list=`<ul class="foods">${e?`<li><span>${e} eggs <span class="k">any mix that meets the targets</span></span><span class="k">${ek} cal</span></li>`:''}${(()=>{const mk=milkCups(pk.items);return mk?`<li><span>${mk} cup${mk>1?'s':''} milk <span class="k">fortified, any kind that fits</span></span><span class="k">${Math.round(pk.items.filter(([i])=>MILK.has(i)).reduce((s,[i,q])=>s+F[i].k*q,0))} cal</span></li>`:''})()}${pk.items.filter(([i])=>!EGGS.has(i)&&!MILK.has(i)).map(([i,q])=>`<li><span>${esc(kidName(label(i,q)))}</span><span class="k">${Math.round(F[i].k*q)} cal</span></li>`).join('')}</ul>`}
  else list=`${last?`<div class="undo">Swapped ${esc(F[last.out[0]].n.toLowerCase())}${last.in.length?' for '+last.in.map(([i,q])=>esc(label(i,q))).join(' + '):''}. <button class="lnk" data-undo="${slot}">Undo</button></div>`:''}<ul class="foods ed">${pk.items.map(([i,q],x)=>{const open=ui.swap&&ui.swap.slot===slot&&ui.swap.row===x;return `<li><div class="q"><button data-dq="${slot},${x}" aria-label="Less">−</button><button data-iq="${slot},${x}" aria-label="More" ${q>=MAXU[i]?'disabled':''}>+</button></div><span>${esc(label(i,q))}</span><button class="swb" data-sw="${slot},${x}" aria-expanded="${open}">Swap</button>${open?drawer():''}</li>`}).join('')}</ul>
  <select class="sel" data-add="${slot}" aria-label="Add a food"><option value="">+ Add a food</option>${F.map((f,i)=>`<option value="${i}">${esc(f.n)}</option>`).join('')}</select>`;
@@ -984,7 +1033,7 @@ function needsScreen(){const m=fam[cur],n=esc(m.name),b=baseline(m),d=DRI[group(
  const tile=(ic,lab,num,unit,hint)=>`<div class="nt"><div class="ntic">${ic}</div><div class="ntl">${lab}</div><div class="ntn">${num}</div><div class="ntu">${unit}</div><div class="nth">${hint}</div></div>`;
  return `<div class="backrow"><button class="back" data-step="stats">← Back</button><span></span></div>
  <h1 class="stepH hav">${av(cur,44)}<span>${KID?'What you need':`What ${n} needs`} each day</span></h1>
- <div class="ntiles">${tile(NI.energy,'Energy',b.toLocaleString(),'calories','to run and play')}${tile(NI.bone,'Strong bones',ca.toLocaleString(),'mg calcium',`like ${halfs(ca/276)} cups of milk`)}${tile(NI.muscle,'Muscles',pr,'grams protein',`like ${Math.round(pr/6.3)} eggs`)}</div>
+ <div class="ntiles">${tile(NI.energy,'Energy',b.toLocaleString(),'calories','for full power')}${tile(NI.bone,'Strong bones',ca.toLocaleString(),'mg calcium',`like ${halfs(ca/276)} cups of milk`)}${tile(NI.muscle,'Muscles',pr,'grams protein',`like ${Math.round(pr/6.3)} eggs`)}</div>
  ${KID?'':`<details class="need-all"><summary>All 25 vitamins and minerals</summary><table><tbody>${d.map((v,j)=>`<tr><td>${KN[j].charAt(0).toUpperCase()+KN[j].slice(1)}</td><td class="r">${f(j)}</td></tr>`).join('')}</tbody></table></details>`}
  <button class="btn pri qnext" style="margin-top:22px" data-step="${m.packs.every(Boolean)?'review':'next'}">${m.packs.every(Boolean)?'Back to plan':(KID?'Pick your pack →':'Pick a pack →')}</button>`}
 function renderWho(){const m=fam[cur];let s=ui.step;
