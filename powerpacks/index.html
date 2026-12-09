@@ -1371,6 +1371,99 @@ body.bare #who .who-av,.who-av{padding:8px 10px!important}
 .avatar.plate img,.who-av img{width:100%!important;height:auto!important;max-height:100%;max-width:100%}
 .who-av{display:flex!important;align-items:center;justify-content:center}
 .avatar.plate{padding:3px 8px!important}
+
+/* tank tiles */
+.tk.fl{background:linear-gradient(to top,var(--pc) var(--f),rgba(255,255,255,.75) var(--f))!important;border:2px solid rgba(11,37,69,.18)!important;transition:background .6s ease;color:#0b2545}
+.tk.fl .tk-w,.tk.fl .tk-ic{color:#0b2545}
+.tk.fl b{background:#fff;color:#0b2545;border-radius:5cqw;padding:3cqw 4cqw;margin:0 5%;font-size:17cqw;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.tk.fl b.long{font-size:13.5cqw}
+.tk.fl.full{border:2px solid #fff!important;box-shadow:0 0 0 2px #5fc800,0 4px 12px rgba(95,200,0,.35)}
+.tk.fl.full .tk-w,.tk.fl.full .tk-ic{color:#fff}
+.tk.fl.full::after{content:'✓';position:absolute;top:4%;right:6%;font-size:20cqw;font-weight:900;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.3)}
+.tk.fl{transition:--f .6s}
+.ftabs{display:flex;gap:10px;justify-content:center;margin-bottom:6px}
+.ftab{display:flex;align-items:center;gap:8px;padding:6px 14px 6px 6px;border-radius:999px;border:2.5px solid #fff;background:rgba(255,255,255,.7);font:inherit;cursor:pointer;color:#0b2545;box-shadow:0 3px 8px rgba(11,37,69,.12)}
+.ftab b{font-size:clamp(15px,1.6vw,18px)}
+.ftab-img{width:40px;height:40px;border-radius:50%;object-fit:cover}
+.ftab.on{background:#0b2545;color:#fff;border-color:#0b2545}
+.fpane{display:none;justify-items:center;gap:12px;width:100%}.fpane.on{display:grid}
+.fpane .tkg{margin:0 auto}
+.tm-f{opacity:.35;transition:opacity .4s,transform .4s;display:inline-block}.tm-f.on{opacity:1;transform:scale(1.1)}
+.tm-count{font-size:clamp(18px,2vw,22px)}
+.tm-play{margin-top:0}
+@media(max-width:560px){.ftab{padding:4px 10px 4px 4px}.ftab-img{width:32px;height:32px}.ftab b{font-size:14px}}
+
+/* page 1: tiles fly together into 25 */
+.asm{position:relative;display:grid;place-items:center;width:100%}
+.asmg .tk{animation:asmIn .9s cubic-bezier(.2,1.1,.3,1) both;animation-delay:calc(.2s + var(--k)*.05s)}
+.asmg:not(.go) .tk{opacity:0}
+@keyframes asmIn{from{transform:translate(var(--dx,0),var(--dy,0)) rotate(var(--dr,0)) scale(1.35);opacity:0}25%{opacity:1}to{transform:none;opacity:1}}
+.asm-25{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(120px,18vw,230px);font-weight:900;color:#fff;letter-spacing:-.04em;text-shadow:0 6px 0 #0b2545,0 0 40px rgba(11,37,69,.35);-webkit-text-stroke:5px #0b2545;paint-order:stroke fill;pointer-events:none;animation:a25 3.2s ease 1.8s both}
+@keyframes a25{0%{opacity:0;transform:scale(.4)}25%{opacity:1;transform:scale(1.05)}70%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.1)}}
+@media(prefers-reduced-motion:reduce){.asmg .tk{animation:none!important;opacity:1!important}.asm-25{display:none}}
+/* story text: smaller h1, wider column */
+.stb{grid-template-columns:1fr 1.15fr!important}
+.stb-h{font-size:clamp(26px,2.7vw,38px)!important;line-height:1.15!important;margin-bottom:14px!important}
+.stb-t{max-width:none}
+/* rising bubbles */
+.bubbles{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;display:none}
+body.bare .bubbles{display:block}
+.bubbles i{position:absolute;bottom:-70px;border-radius:50%;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.95) 0 10%,rgba(255,255,255,.25) 18%,rgba(160,225,255,.12) 55%,rgba(255,255,255,.55) 72%,rgba(255,255,255,0) 74%);box-shadow:inset 0 0 6px rgba(255,255,255,.6);animation:bubUp linear infinite}
+@keyframes bubUp{0%{transform:translate(0,0);opacity:0}10%{opacity:.9}50%{transform:translate(var(--sway),-55vh)}90%{opacity:.8}100%{transform:translate(0,-112vh);opacity:0}}
+/* nameplates v3: slanted plates to match the italic wordmarks */
+.avatar.plate,body.bare #who .who-av,.who-av{transform:skewX(-12deg);border-radius:10px!important}
+.avatar.plate img,.who-av img{transform:skewX(12deg) scale(1.08)}
+.avatar.plate{padding:2px 10px!important;background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,.05) 50%,rgba(0,0,0,.06)),var(--c)!important;border:2px solid rgba(255,255,255,.85);box-shadow:0 4px 10px rgba(11,37,69,.25),inset 0 -3px 6px rgba(0,0,0,.12)!important}
+.hav-row{gap:12px!important}
+body.bare #who .who-av,.who-av{background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,.05) 50%,rgba(0,0,0,.06)),var(--c)!important;border:2px solid rgba(255,255,255,.85)!important;width:min(100%,230px)!important;height:clamp(58px,6.4vw,74px)!important;padding:4px 12px!important}
+
+/* 7 power batteries */
+.pbars{display:grid;gap:clamp(6px,1vw,10px);width:min(520px,100%)}
+.pbar{display:grid;grid-template-columns:auto minmax(90px,auto) 1fr 52px;align-items:center;gap:10px;padding:8px 12px;border-radius:16px;background:rgba(255,255,255,.92);border:2px solid #fff;box-shadow:0 3px 8px rgba(11,37,69,.08)}
+.pb-ic{font-size:clamp(26px,2.6vw,32px)}
+.pbar b{font-size:clamp(15px,1.6vw,18px);font-weight:800;color:#0b2545;white-space:nowrap}
+.pb-bat{position:relative;height:20px;border-radius:7px;border:2.5px solid #0b2545;background:#eef3f8;overflow:visible}
+.pb-bat::after{content:'';position:absolute;right:-7px;top:50%;transform:translateY(-50%);width:4px;height:9px;border-radius:0 2px 2px 0;background:#0b2545}
+.pb-bat i{position:absolute;left:2px;top:2px;bottom:2px;width:calc((100% - 4px) * var(--f) / 100%);width:calc(var(--f) - 4px*var(--f)/100%);border-radius:4px;background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,0) 60%),var(--pc);transition:width .9s cubic-bezier(.3,1,.4,1);max-width:calc(100% - 4px)}
+.pbar em{font-style:normal;font-weight:900;font-size:15px;color:#2a7a00}
+.pbar.full{box-shadow:0 0 0 3px #8fe000,0 4px 14px rgba(95,200,0,.3)}
+@media(max-width:560px){.pbar{grid-template-columns:auto 1fr 44px;grid-template-areas:"ic b em" "bat bat bat";row-gap:6px}.pb-ic{grid-area:ic}.pbar b{grid-area:b}.pbar em{grid-area:em}.pb-bat{grid-area:bat}}
+/* bubbles must stay fixed behind everything */
+body.bare>.bubbles{position:fixed!important;z-index:0!important}
+.stb-t{position:relative;z-index:2}
+
+/* page 4: FREEDOM with swirling foods + confetti */
+.frd{position:relative;width:min(480px,100%);aspect-ratio:1;display:grid;place-items:center}
+.frd-word{position:relative;z-index:2;font-size:clamp(40px,6vw,76px);font-weight:900;letter-spacing:.02em;color:#fff;-webkit-text-stroke:4px #0b2545;paint-order:stroke fill;text-shadow:0 5px 0 #0b2545,0 0 30px rgba(255,212,0,.8);transform:rotate(-6deg);animation:frdPop .8s cubic-bezier(.3,1.6,.5,1) .3s both}
+.frd-orbit{position:absolute;inset:0;animation:frdSpin 18s linear infinite}
+.frd-f{position:absolute;left:50%;top:50%;width:22%;aspect-ratio:1;transform:rotate(calc(var(--k)*45deg)) translateY(-150%) rotate(calc(var(--k)*-45deg));margin:-11% 0 0 -11%}
+.frd-f img{width:100%;height:100%;object-fit:cover;border-radius:50%;border:4px solid #fff;box-shadow:0 6px 16px rgba(11,37,69,.25);animation:frdCounter 18s linear infinite}
+.frd-conf{position:absolute;inset:-10% -10% 0;overflow:hidden;pointer-events:none;z-index:3}
+.frd-conf i{position:absolute;top:-12px;width:10px;height:16px;border-radius:2px;background:var(--c);transform:rotate(var(--r));animation:frdFall 3.4s linear var(--d) infinite;opacity:.9}
+@keyframes frdSpin{to{transform:rotate(360deg)}}
+@keyframes frdCounter{to{transform:rotate(-360deg)}}
+@keyframes frdPop{from{transform:rotate(-6deg) scale(.3);opacity:0}to{transform:rotate(-6deg) scale(1);opacity:1}}
+@keyframes frdFall{0%{transform:translateY(0) rotate(var(--r))}100%{transform:translateY(520px) rotate(calc(var(--r) + 540deg))}}
+@media(prefers-reduced-motion:reduce){.frd *{animation:none!important}}
+/* phones: stack storybook pages */
+@media(max-width:760px){.stb{grid-template-columns:1fr!important}}
+
+.frd-cl{position:absolute;z-index:0;pointer-events:none;filter:drop-shadow(0 6px 10px rgba(11,37,69,.18))}
+.frd-cl.c1{width:46%;left:-6%;top:8%;animation:clDrift 9s ease-in-out infinite alternate}
+.frd-cl.c2{width:40%;right:-4%;top:24%;animation:clDrift 11s ease-in-out -3s infinite alternate-reverse}
+.frd-cl.c3{width:52%;left:22%;bottom:4%;animation:clDrift 13s ease-in-out -6s infinite alternate}
+.frd-orbit{z-index:1}
+@keyframes clDrift{from{transform:translateX(-14px) rotate(-2deg)}to{transform:translateX(14px) rotate(2deg)}}
+.sthelp{display:block;width:52px;height:52px;opacity:.5;margin:-4px 0 2px}
+.sthelp svg{width:100%;height:100%}
+.frd-conf{inset:0 -6% 0!important}
+
+/* power icons as glossy shields */
+.pic.shd{clip-path:polygon(0 9%,50% 0,100% 9%,100% 50%,97% 63%,90% 75%,79% 86%,65% 94%,50% 100%,35% 94%,21% 86%,10% 75%,3% 63%,0 50%);border-radius:0!important;background:radial-gradient(ellipse at 50% 0,rgba(255,255,255,.75),rgba(255,255,255,0) 55%),linear-gradient(180deg,rgba(255,255,255,.15),rgba(0,0,0,.12)),var(--pc)!important;box-shadow:inset 0 0 0 .07em rgba(255,255,255,.85),inset 0 -.08em .12em rgba(0,0,0,.18)!important;width:1.15em!important;height:1.3em!important}
+.pic.shd .ico{margin-top:-14%;width:58%!important;height:58%!important}
+.pbar{grid-template-columns:auto 165px 1fr 52px}
+@media(max-width:560px){.pbar{grid-template-columns:auto 1fr 44px}}
+.cr-i{filter:drop-shadow(0 0 12px rgba(255,230,80,.9))}
 </style>
 </main>
 
@@ -1501,7 +1594,7 @@ function swapOptions(k,items,row){const m=fam[k];const [x,qx]=items[row],d=DRI[g
  return res}
 
 // ---------- plan render (steps) ----------
-const STEPS=[['who','Person'],['stats','Stats'],['pickA','Day A'],['pickB','Day B'],['review','Review']];
+const STEPS=[['who','Person'],['stats','Stats'],['pickA','Pack 1'],['pickB','Pack 2'],['review','Review']];
 ui.step='home';
 function statusOf(k){const m=fam[k];if(m.locked)return['Done ✓','st-locked'];if(!hasStats(m))return['Start',''];const n=m.packs.filter(Boolean).length;return n===2?['Ready','']:[n+' of 2','']}
 function nextStep(k){const m=fam[k];if(!hasStats(m)){ui.q=!+m.age?0:!(+m.ft||+m.inch)?1:2;return'stats'}if(m.locked||m.packs.every(Boolean))return'review';if(!m.tasted)return'taste';return m.packs[0]?'pickB':'pickA'}
@@ -1650,8 +1743,8 @@ function foodTiles(items,kid,cls='ft',slot){const out=[];if(kid){const e=eggCoun
 function calBar(kc,b){if(!b)return `<div class="cb-t"><b>${kc.toLocaleString()}</b> cal</div>`;const pct=Math.min(100,Math.round(kc/b*100)),over=kc>b;
  return `<div class="cb"><div class="cb-bar"><i style="width:${pct}%"></i></div><div class="cb-t"><span><b>${kc.toLocaleString()}</b> pack</span><span class="${over?'cb-over':'cb-free'}"><b>${Math.abs(b-kc).toLocaleString()}</b> ${over?'over':'room to explore'}</span></div></div>`}
 function daySum(slot){const m=fam[cur],pk=m.packs[slot],b=baseline(m),kc=kcalOf(pk.items),r=check(m,pk.items),src=PI[pk.id],n=r.short.length+r.over.length,KID=isKid(cur,m);const nos=[...new Set(pk.items.filter(([i])=>(m.dislikes||[]).includes(i)&&!(KID&&PUSH.has(i))).map(([i])=>F[i].d[3]||F[i].n))];
- return `<button class="dpan" data-openday="${slot}"><div class="dp-h"><span class="dp-day">Day ${slot?'B':'A'}</span><span class="dp-st ${n?'bad':'ok'}">${n?`${n} to fix`:'✓ All covered'}</span></div>
- <b class="dp-t">${esc(src?title(src,KID):'Custom')}${pk.edited?' · edited':''}</b>${nos.length?`<span class="dp-no">Has ${esc(nos.join(', '))}, which ${esc(m.name)} said no to. Open and pick a different pack.</span>`:''}${foodTiles(pk.items,KID,'ft ft-sm')}${KID?powStrip(pk.items,m,true):calBar(kc,b)}<span class="dp-go">Open Day ${slot?'B':'A'} →</span></button>`}
+ return `<button class="dpan" data-openday="${slot}"><div class="dp-h"><span class="dp-day">Power pack ${slot?2:1}</span><span class="dp-st ${n?'bad':'ok'}">${n?`${n} to fix`:'✓ All covered'}</span></div>
+ <b class="dp-t">${esc(src?title(src,KID):'Custom')}${pk.edited?' · edited':''}</b>${nos.length?`<span class="dp-no">Has ${esc(nos.join(', '))}, which ${esc(m.name)} said no to. Open and pick a different pack.</span>`:''}${foodTiles(pk.items,KID,'ft ft-sm')}${KID?powStrip(pk.items,m,true):calBar(kc,b)}<span class="dp-go">Open pack ${slot?2:1} →</span></button>`}
 function reviewScreen(){const m=fam[cur],b=baseline(m);
  return `${back('who','Family')}<h1 class="stepH hav">${av(cur,44)}<span>${esc(m.name)}'s plan</span></h1><p class="stepP">${isKid(cur,m)?'Your packs charge all 7 powers':b.toLocaleString()+' energy units (calories) a day for full power'}</p>
  <div class="sum2">${daySum(0)}${daySum(1)}</div>
@@ -1670,7 +1763,7 @@ function dayCard(slot){const k=cur,m=fam[k],pk=m.packs[slot],b=baseline(m),L=m.l
  else if(false){const e=eggCount(pk.items),ek=Math.round(pk.items.filter(([i])=>EGGS.has(i)).reduce((s,[i,q])=>s+F[i].k*q,0));list=`<ul class="foods">${e?`<li><span>${e} eggs <span class="k">any mix that meets the targets</span></span><span class="k">${ek} cal</span></li>`:''}${(()=>{const mk=milkCups(pk.items);return mk?`<li><span>${mk} cup${mk>1?'s':''} milk <span class="k">fortified, any kind that fits</span></span><span class="k">${Math.round(pk.items.filter(([i])=>MILK.has(i)).reduce((s,[i,q])=>s+F[i].k*q,0))} cal</span></li>`:''})()}${pk.items.filter(([i])=>!EGGS.has(i)&&!MILK.has(i)).map(([i,q])=>`<li><span>${esc(kidName(label(i,q)))}</span><span class="k">${Math.round(F[i].k*q)} cal</span></li>`).join('')}</ul>`}
  else list=`${last?`<div class="undo">Swapped ${esc(F[last.out[0]].n.toLowerCase())}${last.in.length?' for '+last.in.map(([i,q])=>esc(label(i,q))).join(' + '):''}. <button class="lnk" data-undo="${slot}">Undo</button></div>`:''}<ul class="foods ed">${pk.items.map(([i,q],x)=>{const open=ui.swap&&ui.swap.slot===slot&&ui.swap.row===x;return `<li><div class="q"><button data-dq="${slot},${x}" aria-label="Less">−</button><button data-iq="${slot},${x}" aria-label="More" ${q>=MAXU[i]?'disabled':''}>+</button></div><span>${esc(label(i,q))}</span><button class="swb" data-sw="${slot},${x}" aria-expanded="${open}">Swap</button>${open?drawer():''}</li>`}).join('')}</ul>
  <select class="sel" data-add="${slot}" aria-label="Add a food"><option value="">+ Add a food</option>${F.map((f,i)=>`<option value="${i}">${esc(f.n)}</option>`).join('')}</select>`;
- return `<div class="day"><h2 class="dh"><span>Day ${slot?'B':'A'}</span>${src?`<small>${esc(title(src,isKid(k,m)))}${pk.edited?' · edited':''}</small>`:''}</h2>
+ return `<div class="day"><h2 class="dh"><span>Power pack ${slot?2:1}</span>${src?`<small>${esc(title(src,isKid(k,m)))}${pk.edited?' · edited':''}</small>`:''}</h2>
  ${isKid(k,m)?'':calBar(kc,b)}
  ${list}${status}
  ${L?'':`<div class="acts">${ed?`<button class="btn pri" data-edit="${slot}">Done editing</button><button class="lnk" data-reset="${slot}">Reset</button>`:`<button class="btn" data-edit="${slot}">Edit or swap foods</button><button class="lnk" data-clear="${slot}">Pick a different pack</button>`}</div>`}</div>`}
@@ -1769,8 +1862,8 @@ msg:'<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>',
 waves:'<path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/>',
 plus:'<path d="M5 12h14M12 5v14"/>'});
 const PCOL=['#ff9f1c','#1e90ff','#ffb800','#ff3fa4','#00b8a9','#e5484d','#4cb800'];
-const picI=(n,c)=>`<span class="pic" style="--pc:${c}">${svgI(n)}</span>`;
-const POWS=[[picI('bone',PCOL[0]),'Strong Bones','Build bones that don\'t break','strong bones and teeth',[13,2,4,18,21]],[picI('shield',PCOL[1]),'Germ Shield','Fight off colds and heal fast','immune defense and healing',[1,17,19,3]],[picI('zap',PCOL[2]),'Energy','Run, jump and play all day','energy and oxygen in your blood',[5,7,8,14,20]],[picI('brain',PCOL[3]),'Brain Power','Think, learn and remember','memory, focus and mood',[11,12,24,22,9,10]],[picI('eye',PCOL[4]),'Super Eyes','See clearly, even at night','eyes and skin',[0,6]],[picI('heart',PCOL[5]),'Heart & Muscles','A strong, steady heart','heart rhythm and muscles',[16,15]],[picI('sprout',PCOL[6]),'Happy Tummy','Feel full and go easy','digestion and fullness',[23]]];
+const picI=(n,c,cls='')=>`<span class="pic ${cls}" style="--pc:${c}">${svgI(n)}</span>`;
+const POWS=[[picI('bone',PCOL[0],'shd'),'Strong Bones','Build bones that don\'t break','strong bones and teeth',[13,2,4,18,21]],[picI('shield',PCOL[1],'shd'),'Germ Shield','Fight off colds and heal fast','immune defense and healing',[1,17,19,3]],[picI('zap',PCOL[2],'shd'),'Energy','Run, jump and play all day','energy and oxygen in your blood',[5,7,8,14,20]],[picI('brain',PCOL[3],'shd'),'Brain Power','Think, learn and remember','memory, focus and mood',[11,12,24,22,9,10]],[picI('eye',PCOL[4],'shd'),'Super Eyes','See clearly, even at night','eyes and skin',[0,6]],[picI('heart',PCOL[5],'shd'),'Heart & Muscles','A strong, steady heart','heart rhythm and muscles',[16,15]],[picI('sprout',PCOL[6],'shd'),'Happy Tummy','Feel full and go easy','digestion and fullness',[23]]];
 const WHAT=["A vitamin your body stores for later. Orange foods like carrots and sweet potatoes are full of it.","A vitamin your body can't save up, so you need some every day. Fruits are packed with it.","The \"sunshine vitamin.\" Your skin makes some in the sun, and a few foods have it too.","A vitamin that works like a shield for your cells. Nuts and seeds have lots.","A vitamin that tells your blood when to stop and make a scab. Green veggies have it.","One of the B vitamins, a team that turns your food into energy. Its other name is thiamin.","Another B vitamin, also called riboflavin. It's so yellow it can turn things yellow!","A B vitamin (B3) that helps every cell in your body make energy.","A B vitamin whose name means \"from everywhere,\" because it's in so many foods.","A B vitamin that helps your brain make the signals for feeling happy and sleeping well.","A B vitamin whose name comes from \"foliage,\" or leaves. It helps your body make new cells.","The only vitamin made by tiny microbes. You get it from eggs, milk and meat.","A nutrient a lot like the B vitamins. Eggs are the best place to find it.","The most common mineral in your body. Almost all of it is in your bones and teeth.","A mineral in your red blood cells that grabs oxygen and carries it everywhere.","A mineral that helps with over 300 jobs in your body, like relaxing your muscles.","A mineral that helps send signals through your nerves and keeps your heart beating steady.","A mineral you need just a little of, for healing cuts and growing.","Calcium's best friend. Together they make your bones hard and strong.","A mineral you need only a tiny bit of. One Brazil nut has a whole day's worth!","Yes, like a penny! A tiny bit helps your body use iron and make blood.","A tiny-amount mineral that helps build bones and turn food into energy.","A mineral your body uses to set how fast it runs. It helps you grow and think.","The part of plants your body can't break down, and that's the point: it keeps your tummy moving.","A healthy fat your body can't make on its own. Your brain is built with a lot of it."];
 const HERO=[13,1,14,24,0,16,23],PSHORT=['Bones','Germ Shield','Energy','Brain','Eyes','Heart','Tummy'];
 const badges=()=>{try{return JSON.parse(localStorage.getItem('pp-badges')||'[]')}catch(e){return[]}};
@@ -1954,24 +2047,36 @@ function storyPage(q){const d=DRI['4-8'],byName=r=>F.findIndex(f=>r.test(f.n));
  const CODE=['A','C','D','E','K','B1','B2','B3','B5','B6','B9','B12','','Ca','Fe','Mg','K','Zn','P','Se','Cu','Mn','I','',''];
  const NAMEK=['Vitamin A','Vitamin C','Vitamin D','Vitamin E','Vitamin K','Thiamin','Riboflavin','Niacin','Vitamin B5','Vitamin B6','Folate','Vitamin B12','Choline','Calcium','Iron','Magnesium','Potassium','Zinc','Phosphorus','Selenium','Copper','Manganese','Iodine','Fiber','Omega-3'];
  const PICN=['bone','shield','zap','brain','eye','heart','sprout'];
- const tok=(j,on,k)=>{const pi=powOf(j),c=CODE[j],n=NAMEK[j];return `<span class="tk${on?' on':''}" style="--pc:${PCOL[pi]};--k:${k}" title="${KN[j]}"><i class="tk-w${c?' l'+c.length:' ic'}">${c||svgI(j===23?'sprout':j===24?'drop':'brain')}</i><em class="tk-ic">${svgI(PICN[pi])}</em><b class="${n.length>8?'long':''}">${n===c?'':n}</b></span>`};
+ const tok=(j,on,k)=>{const pi=powOf(j),c=CODE[j],n=NAMEK[j],fl=typeof on==='number';const f=fl?Math.min(1,on):0;return `<span class="tk${fl?' fl'+(f>=1?' full':''):on?' on':''}" data-j="${j}" style="--pc:${PCOL[pi]};--k:${k};--f:${Math.round(f*100)}%" title="${KN[j]}"><i class="tk-w${c?' l'+c.length:' ic'}" aria-hidden="true">${c||svgI(j===23?'sprout':j===24?'drop':'brain')}</i><em class="tk-ic" aria-hidden="true">${svgI(PICN[pi])}</em><b class="${n.length>8?'long':''}">${n===c?'':n}</b></span>`};
  const grid=(onFn,cls='')=>`<div class="tkg ${cls}">${Array.from({length:25},(_,j)=>tok(j,onFn(j),j)).join('')}</div>`;
+ const pfill=arr=>POWS.map(p=>p[4].reduce((s,j)=>s+Math.min(1,arr[j]),0)/p[4].length);
+ const bars=(f7,cls='')=>`<div class="pbars ${cls}">${POWS.map((p,k)=>`<div class="pbar${f7[k]>=.999?' full':''}" data-k="${k}" style="--f:${Math.round(f7[k]*100)}%;--pc:${PCOL[k]}"><span class="pb-ic">${p[0]}</span><b>${p[1]}</b><span class="pb-bat"><i></i></span><em>${f7[k]>=.999?'Full!':''}</em></div>`).join('')}</div>`;
+ const scat=[[-160,-120,-14],[60,-170,10],[210,-90,-8],[-230,30,12],[190,120,-12],[-90,180,8],[120,-40,16],[-200,-200,-6],[240,10,9],[-40,-230,-10],[30,220,12],[-250,140,-14],[170,-200,7],[-130,60,-9],[250,190,11],[-60,-60,14],[90,160,-7],[-210,-80,6],[140,60,-15],[-20,140,10],[220,-150,-11],[-170,220,13],[0,-160,-6],[-110,-180,9],[80,-110,-13]];
  const page=(n,eyebrow,title,paras,vis)=>`<div class="stb"><div class="stb-v">${vis}</div><div class="stb-t"><p class="homeE">${eyebrow}</p><h1 class="stb-h rd">${title}</h1>${paras.map(t=>`<p class="stb-p rd">${t}</p>`).join('')}<div class="stb-dots">${[0,1,2,3].map(k=>`<i class="${k===n?'on':''}"></i>`).join('')}</div></div></div>`;
  if(q===0)return page(0,"What's a power pack?",'Your body needs 25 tiny helpers every day.',
   ['They\'re called <b>vitamins and minerals</b>. They\'re way too tiny to see, but they do giant jobs.','Some build your bones. Some fight germs. Some help your brain learn and your eyes see in the dark.','Your body can\'t make most of them, so they have to come from <b>food</b>, every single day.'],
-  `${grid(()=>true,'pop')}<p class="stb-cap">25 helpers, each with a job to do</p>`);
+  `<div class="asm">${grid(()=>true,'asmg')}<div class="asm-25">25</div></div><p class="stb-cap">Think of each helper as a little tank to fill up every day.</p>`);
  if(q===1){const fs=[[/^Strawberr/,1],[/^Whole milk/,1],[/^Eggland/,2]].map(([r,qq])=>[byName(r),qq]).filter(x=>x[0]>=0);
-  return page(1,"What's a power pack?",'No one food has all 25.',
-  ['Every food brings <b>some</b> of the helpers. Strawberries bring lots of <b>vitamin C</b>. Milk brings <b>calcium</b>. Eggs bring <b>B12</b> and <b>choline</b>.','But strawberries have almost no calcium, and milk has almost no vitamin C.','So to get all 25, you need <b>a few different foods working together</b>.'],
-  `<div class="stb-foods">${fs.map(([i,qq])=>{const on=j=>F[i].v[j]*qq/d[j]>=.2,n=Array.from({length:25},(_,j)=>on(j)).filter(Boolean).length;return `<div class="stbf">${thumb(i,'stbf-img')}<b>${esc(kfn(i))}</b>${grid(on,'mini')}<small>${n} of 25</small></div>`}).join('')}</div>`)}
+  const nm=j=>NAMEK[j];
+  const panes=fs.map(([i,qq],k)=>{const fill=j=>F[i].v[j]*qq/d[j];const full=Array.from({length:25},(_,j)=>j).filter(j=>fill(j)>=1),some=Array.from({length:25},(_,j)=>j).filter(j=>fill(j)>=.25&&fill(j)<1);
+   const lst=a=>a.slice(0,3).map(nm).join(', ').replace(/, ([^,]*)$/,' and $1');
+   const cap=`<b>${esc(label(i,qq).replace(/Eggland's eggs?/,'eggs'))}</b> fills ${full.length?`<b>${full.length} tank${full.length>1?'s':''} all the way</b> (${esc(lst(full))})`:'<b>no tanks all the way</b>'}${some.length?`, and some of ${esc(lst(some))}`:''}. The other ${25-full.length} still need more.`;
+   const arr=Array.from({length:25},(_,j)=>fill(j)),f7=pfill(arr),nf=f7.filter(x=>x>=.999).length;return `<div class="fpane${k?'':' on'}" data-fp="${k}">${bars(f7)}<p class="stb-cap rd"><b>${esc(label(i,qq).replace(/Eggland's eggs?/,'eggs'))}</b> charges ${nf?nf+' power'+(nf>1?'s':'')+' all the way':'a little of each power, but none all the way'}.</p></div>`}).join('');
+  const tabs=`<div class="ftabs">${fs.map(([i],k)=>`<button type="button" class="ftab${k?'':' on'}" onclick="const v=this.closest('.stb-v');v.querySelectorAll('.ftab').forEach((b,n)=>b.classList.toggle('on',n===${k}));v.querySelectorAll('.fpane').forEach((p,n)=>p.classList.toggle('on',n===${k}))">${thumb(i,'ftab-img')}<b>${esc(kfn(i))}</b></button>`).join('')}</div>`;
+  return page(1,"What's a power pack?",'One food can\'t charge every power.',
+  ['Tap a food to see how much one serving charges each of your 7 powers.','<b>Strawberries</b> help your Germ Shield, but barely touch Strong Bones. <b>Milk</b> is the opposite.','No single food can charge all 7. That\'s the problem a power pack solves.'],
+  `${tabs}${panes}`)}
  if(q===2){const pk=P.filter(x=>x.g==="Kids' favorites"&&/ages 4-8/.test(x.s)&&!x.it.some(([i])=>BANNED.has(i))).sort((a,b)=>a.it.filter(([i])=>PUSH.has(i)).length-b.it.filter(([i])=>PUSH.has(i)).length)[0];
-  const t=Array(25).fill(0);pk.it.forEach(([i,qq])=>{if(F[i])for(let j=0;j<25;j++)t[j]+=F[i].v[j]*qq});const vis=pk.it.filter(([i])=>F[i]&&!PUSH.has(i)&&pic(i)).slice(0,6);const n=t.filter((v,j)=>v>=d[j]).length;
-  return page(2,"What's a power pack?",'A power pack is a team of foods.',
-  ['We pick a few foods <b>you like</b> that are good at different helpers.',`Put them together, and they cover ${n===25?'<b>all 25</b>':n+' of 25'}. Every power gets charged!`,'You get two packs, <b>Day A</b> and <b>Day B</b>, so it never gets boring.'],
-  `<div class="stb-team">${vis.map(([i],k)=>`${k?'<span class="stb-plus">+</span>':''}${thumb(i,'stbt-img')}`).join('')}</div><div class="stb-eq">=</div>${grid(j=>t[j]>=d[j],'light')}<p class="stb-cap"><b>${n} of 25</b> helpers. Power pack complete!</p>`)}
+  const vis=pk.it.filter(([i])=>F[i]&&!PUSH.has(i)&&pic(i));const hidden=pk.it.filter(([i])=>F[i]&&!(PUSH.has(i)&&true)?false:true);
+  const steps=[];let acc=Array(25).fill(0);vis.forEach(([i,qq])=>{for(let j=0;j<25;j++)acc[j]+=F[i].v[j]*qq/d[j];steps.push(pfill(acc).map(x=>+x.toFixed(3)))});
+  const fin=Array(25).fill(0);pk.it.forEach(([i,qq])=>{if(F[i])for(let j=0;j<25;j++)fin[j]+=F[i].v[j]*qq/d[j]});steps.push(pfill(fin).map(x=>+x.toFixed(3)));
+  const nFull=fin.filter(x=>x>=1).length;
+  return page(2,"What's a power pack?",'A power pack charges all 7.',
+  ['We pick a few foods <b>you like</b> that charge different powers.','Watch: each food adds more, until <b>every battery is full</b>. That means all 25 helpers are covered!','To start us off, you need to pack our <b>basecamp</b> with <b>two power packs</b> you can eat every day.'],
+  `<div class="stb-team">${vis.map(([i],k)=>`${k?'<span class="stb-plus">+</span>':''}<span class="tm-f" data-st="${k}">${thumb(i,'stbt-img')}</span>`).join('')}</div>${bars(Array(7).fill(0),'packg')}<p class="stb-cap"><b class="tm-count">0 of 7 powers full</b></p><button type="button" class="play tm-play" data-steps='${JSON.stringify(steps)}'>${svgI('zap')} Watch it fill</button>`)}
  return page(3,"What's a power pack?",'Then the rest of the day is room to explore!',
   ['Your pack covers what your body needs. Eat it whenever works: breakfast, lunch or snacks.','After that, <b>you get to choose</b>. A burger with friends, a PB&amp;J, a treat at a party.','Your powers are already charged, so go explore and enjoy!'],
-  `<div class="stb-day"><div class="stbd pack">${picI('zap','#ffb800')}<b>Power pack</b><small>All 7 powers charged</small></div><div class="stbd-arr">${svgI('sparkle')}</div><div class="stbd free"><div class="stbd-imgs"><img src="img/burger.jpg" alt=""><img src="img/pbj.jpg" alt=""><img src="img/smoothie.jpg" alt=""></div><b>Room to explore</b><small>You choose!</small></div></div>`)}
+  `<div class="frd"><img class="frd-cl c1" src="img/cloud1.webp" alt=""><img class="frd-cl c2" src="img/cloud3.webp" alt=""><img class="frd-cl c3" src="img/cloud4.webp" alt=""><div class="frd-conf">${Array.from({length:28},(_,k)=>`<i style="left:${(k*37)%100}%;--d:${((k*0.23)%3).toFixed(2)}s;--c:${['#ff3fa4','#ffd400','#1e90ff','#8fe000','#ff7a00','#9b5cff'][k%6]};--r:${(k*47)%360}deg"></i>`).join('')}</div><div class="frd-orbit">${["burger", "pbj", "smoothie", "popcorn", "watermelon", "toast", "trailmix", "mango"].map((n,k)=>`<span class="frd-f" style="--k:${k}"><img src="img/${n}.jpg" alt=""></span>`).join('')}</div><div class="frd-word">FREEDOM</div></div>`)}
 function introScreen(){const N=POWS.length+STORY+1,q=Math.max(0,Math.min(N-1,ui.iq||0));ui.qz=ui.qz||{};
  const nxt=q<N-1;const lbl=q<STORY-1?'Next page':q===STORY-1?'Meet the 7 powers':q===N-2?'Finish':'Next power';
  const nav=`<div class="iq-nav">${q?`<button class="back" data-iqs="${q-1}">← Back</button>`:`<button class="back" data-step="home">← Back</button>`}${nxt?`<button class="cta iq-next" data-iqs="${q+1}">${lbl}</button>`:`<button class="cta iq-next" data-step="who">Let's pick!</button>`}</div>`;
@@ -1981,7 +2086,7 @@ function introScreen(){const N=POWS.length+STORY+1,q=Math.max(0,Math.min(N-1,ui.
  if(q<STORY){body=storyPage(q)}
  else if(q<N-1){const pi=q-STORY,[ic,tt,kd,,js]=POWS[pi],j=HERO[pi],bf=bestFor(j);addBadge(pi);
   body=`<div class="iq-ic">${ic}</div><h1 class="stepH rd">${tt}</h1><p class="in-lead rd">${kd}.</p><div class="pdo"><small>This power helps you</small>${PDO[pi].map(t=>`<span class="rd">${t}</span>`).join('')}</div>
-  <div class="iq-card"><h3>Star helper</h3><p class="iq-hero rd">${KN[j].replace(/^./,c=>c.toUpperCase())}</p><p class="rd">${esc(WHY[j][0].replace(/^./,c=>c.toUpperCase()))}.</p><div class="iq-foods">${bf.map(i=>`<span>${thumb(i,'iq-fimg')}<b>${esc(kfn(i))}</b></span>`).join('')}</div><div class="feel"><h4>If I don't get enough, I might feel</h4><p class="rd">"${esc(FEEL[j])}"</p></div>${needHtml(j)}</div>
+  <div class="iq-card"><span class="sthelp" role="img" aria-label="Star helper" title="Star helper"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 34c-4-1-6 2-5 4M56 34c4-1 6 2 5 4" stroke="#0b2545" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M32 4l8.2 16.6 18.3 2.7-13.2 12.9 3.1 18.2L32 45.8l-16.4 8.6 3.1-18.2L5.5 23.3l18.3-2.7z" fill="#ffd400" stroke="#0b2545" stroke-width="3" stroke-linejoin="round"/><circle cx="26.5" cy="29" r="2.6" fill="#0b2545"/><circle cx="37.5" cy="29" r="2.6" fill="#0b2545"/><path d="M26 35.5q6 5.5 12 0" stroke="#0b2545" stroke-width="2.8" fill="none" stroke-linecap="round"/><circle cx="22.5" cy="34" r="2.4" fill="#ff8fb8"/><circle cx="41.5" cy="34" r="2.4" fill="#ff8fb8"/></svg></span><p class="iq-hero rd">${KN[j].replace(/^./,c=>c.toUpperCase())}</p><p class="rd">${esc(WHY[j][0].replace(/^./,c=>c.toUpperCase()))}.</p><div class="iq-foods">${bf.map(i=>`<span>${thumb(i,'iq-fimg')}<b>${esc(kfn(i))}</b></span>`).join('')}</div><div class="feel"><h4>If I don't get enough, I might feel</h4><p class="rd">"${esc(FEEL[j])}"</p></div>${needHtml(j)}</div>
   <div class="iq-card iq-body"><h3>${svgI('pin')} Where it lives in your body</h3>${whereViz2(pi)}</div>
   <div class="iq-card iq-body"><h3>${svgI('cog')} How it works</h3>${howViz2(pi)}</div></div>`}
  else{const spk=[[8,12],[88,8],[4,60],[94,52],[16,88],[84,90],[50,2],[30,30],[72,28]];body=`<div class="celeb"><div class="celeb-glow"></div>${spk.map(([x,y],k)=>`<span class="spk" style="left:${x}%;top:${y}%;--d:${(k*.27).toFixed(2)}s">${svgI('sparkle')}</span>`).join('')}
@@ -1992,7 +2097,7 @@ function nodIndex(){return Math.floor(Date.now()/864e5)%25}
 function nodCard(){const j=nodIndex(),pi=POWS.findIndex(p=>p[4].includes(j));return `<button class="nod" data-step="nod"><span class="nod-ic">${POWS[pi][0]}</span><span><small>Nutrient of the day</small><b>${KN[j].replace(/^./,c=>c.toUpperCase())}</b></span><span class="nod-go">Learn →</span></button>`}
 function nodScreen(){const j=nodIndex(),pi=POWS.findIndex(p=>p[4].includes(j)),[ic,tt]=POWS[pi],bf=bestFor(j);
  const ppl=MEM.map(([mk])=>{const m=fam[mk];if(!m)return '';const ds=(m.packs||[]).map((pk,s)=>pk?[s,(()=>{const d=DRI[group(m)];let t=0;pk.items.forEach(([i,q])=>{if(F[i])t+=F[i].v[j]*q});return t>=d[j]})()]:null).filter(Boolean);
-  return `<div class="iq-pp">${av(mk,34)}<b>${esc(m.name||mk)}</b><small>${ds.length?ds.map(([s,ok])=>`${ok?svgI('check','ok'):svgI('alert','warn')} Day ${s?'B':'A'}`).join(' · '):'Pick packs to find out'}</small></div>`}).join('');
+  return `<div class="iq-pp">${av(mk,34)}<b>${esc(m.name||mk)}</b><small>${ds.length?ds.map(([s,ok])=>`${ok?svgI('check','ok'):svgI('alert','warn')} Pack ${s?2:1}`).join(' · '):'Pick packs to find out'}</small></div>`}).join('');
  return `<div class="iq-top">${sayBtn()}<span></span></div><div class="iq" data-sayroot="1"><p class="homeE">Nutrient of the day</p><h1 class="stepH rd">${KN[j].replace(/^./,c=>c.toUpperCase())}</h1>
  <div class="iq-card"><h3>What is it?</h3><p class="rd">${esc(WHAT[j])}</p></div>
  <div class="iq-card"><h3>How it helps</h3><p class="iq-k rd">${esc(WHY[j][0].replace(/^./,c=>c.toUpperCase()))}.</p><p class="rd" style="margin-top:6px">It helps build ${esc(BUILDS[j])}.</p></div>
@@ -2074,7 +2179,7 @@ const GROUPS=['All',...[...new Set(P.map(p=>p.g))]];
 $('#pg').innerHTML=GROUPS.map(g=>`<option>${esc(g)}</option>`).join('');
 let plimit=30;
 function renderPacks(){const g=$('#pg').value,q=$('#pq').value.trim().toLowerCase(),s=$('#ps').value;
- const c=ui.choose;$('#pctx').innerHTML=c?`Choosing ${c.slot?'Day B':'Day A'} for <b>${esc(fam[c.k].name)}</b>. <button class="lnk" data-cancelchoose="1">Cancel</button>`:'Tap A or B to add a pack to '+esc(fam[cur].name)+"'s plan.";
+ const c=ui.choose;$('#pctx').innerHTML=c?`Choosing power pack ${c.slot?2:1} for <b>${esc(fam[c.k].name)}</b>. <button class="lnk" data-cancelchoose="1">Cancel</button>`:'Tap A or B to add a pack to '+esc(fam[cur].name)+"'s plan.";
  let rows=P.filter(p=>(g==='All'||p.g===g)&&(!q||short(p).toLowerCase().includes(q)||p.s.toLowerCase().includes(q)));
  if(s!=='id')rows=[...rows].sort((a,b)=>a[s]-b[s]||a.k-b.k);
  $('#pcount').textContent=`${rows.length} packs`;
@@ -2160,6 +2265,22 @@ function playHow(btn){const card=btn.closest('.iq-body'),ol=card.querySelector('
  const go=k=>{if(k>=ol.children.length){card.classList.remove('playing');card.classList.add('played');ol.querySelectorAll('li').forEach(li=>li.classList.remove('cur','past'));btn.disabled=false;btn.lastChild.textContent=' Watch again';const t=card.querySelector('.tryit');if(t){t.classList.add('glow');if(window.innerWidth<700)t.scrollIntoView({behavior:'smooth',block:'center'});try{const u=new SpeechSynthesisUtterance('Try it! '+t.querySelector('p').innerText);u.rate=.9;speechSynthesis.speak(u)}catch(e){}}return}howStep(ol,k,()=>go(k+1))};go(0)}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-play]');if(b){e.preventDefault();e.stopPropagation();playHow(b);return}
  const li=e.target.closest('.cmx li[data-step1]');if(li&&!li.closest('.playing')){const ol=li.parentElement;clearTimeout(howTimer);howStep(ol,+li.dataset.step1,()=>{li.classList.remove('cur')})}},true);
+
+// ---------- tank fill player ----------
+function fillPlay(btn){const v=btn.closest('.stb-v'),steps=JSON.parse(btn.dataset.steps),tiles=v.querySelectorAll('.packg .pbar'),cnt=v.querySelector('.tm-count'),foods=v.querySelectorAll('.tm-f');btn.disabled=true;
+ tiles.forEach(t=>{t.style.setProperty('--f','0%');t.classList.remove('full');t.querySelector('em').textContent=''});foods.forEach(f=>f.classList.remove('on'));cnt.textContent='0 of 7 powers full';
+ let k=0;const go=()=>{if(k>=steps.length){btn.disabled=false;btn.lastChild.textContent=' Watch again';return}const s=steps[k];if(foods[k])foods[k].classList.add('on');else foods.forEach(f=>f.classList.add('on'));
+  tiles.forEach((t,j)=>{t.style.setProperty('--f',Math.round(s[j]*100)+'%');const f=s[j]>=.999;t.classList.toggle('full',f);t.querySelector('em').textContent=f?'Full!':''});const n=s.filter(x=>x>=.999).length;cnt.textContent=(n===7?'All 7 powers full! Power pack complete!':n+' of 7 powers full');k++;setTimeout(go,1300)};setTimeout(go,300)}
+document.addEventListener('click',e=>{const b=e.target.closest('.tm-play');if(b){e.preventDefault();e.stopPropagation();fillPlay(b)}},true);
+new MutationObserver(()=>{const b=document.querySelector('.tm-play:not([data-auto])');if(b){b.dataset.auto=1;setTimeout(()=>fillPlay(b),600)}}).observe(document.body,{childList:true,subtree:true});
+
+// ---------- page 1 assemble ----------
+new MutationObserver(()=>{const g=document.querySelector('.asmg:not([data-done])');if(!g)return;g.dataset.done=1;const S=[[-160,-120,-14],[60,-170,10],[210,-90,-8],[-230,30,12],[190,120,-12],[-90,180,8],[120,-40,16],[-200,-200,-6],[240,10,9],[-40,-230,-10],[30,220,12],[-250,140,-14],[170,-200,7],[-130,60,-9],[250,190,11],[-60,-60,14],[90,160,-7],[-210,-80,6],[140,60,-15],[-20,140,10],[220,-150,-11],[-170,220,13],[0,-160,-6],[-110,-180,9],[80,-110,-13]];
+ g.querySelectorAll('.tk').forEach((t,k)=>{const [x,y,r]=S[k%S.length];t.style.setProperty('--dx',x*1.4+'px');t.style.setProperty('--dy',y*1.2+'px');t.style.setProperty('--dr',r+'deg')});g.classList.add('go')}).observe(document.body,{childList:true,subtree:true});
+// ---------- rising bubbles ----------
+(function(){if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;const L=document.createElement('div');L.className='bubbles';L.setAttribute('aria-hidden','true');
+ for(let k=0;k<18;k++){const b=document.createElement('i');const s=10+Math.random()*46;b.style.cssText=`left:${Math.random()*100}%;width:${s}px;height:${s}px;animation-duration:${9+Math.random()*12}s;animation-delay:${-Math.random()*20}s;--sway:${(Math.random()*60-30).toFixed(0)}px`;L.appendChild(b)}
+ document.body.appendChild(L)})();
 </script>
 </body>
 </html>
