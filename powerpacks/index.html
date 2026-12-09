@@ -982,6 +982,36 @@ body.bare #who .homeE{background:none!important;box-shadow:none!important;paddin
 .iq-card .iq-pp em{justify-self:start;text-align:left;font-size:17px!important;color:#0b2545}
 .iq-card .iq-pp small{font-size:12.5px;color:#4a6584}
 @media(max-width:560px){.iq-need summary{font-size:15px!important;padding:0 16px!important}}
+
+/* compact where, roomy how */
+.wz{grid-template-columns:minmax(80px,110px) 1fr!important;gap:14px!important}
+.wz-stat{display:flex!important;align-items:center;gap:10px;padding:8px 10px;border-radius:14px;background:#f3f8fd}
+.wz-stat .dg{flex:none;gap:1.5px}
+.wz-stat .dg100{width:64px;max-width:64px}
+.wz-stat .dg10{width:60px;max-width:60px;gap:3px}
+.wz-stat p{font-size:clamp(17px,2vw,20px)!important}
+.wz-stat small{font-size:12px!important}
+.wz-side{gap:10px!important}
+.wz-i b{font-size:clamp(16px,1.8vw,18px)!important}
+.wz-i p{font-size:clamp(14px,1.5vw,16px)!important}
+.iq-body:has(.hz){padding-bottom:18px}
+.hz{grid-template-columns:repeat(3,1fr)!important;gap:22px!important;margin-top:12px!important}
+.hz li{display:grid!important;grid-template-columns:1fr!important;justify-items:center!important;text-align:center!important;gap:10px!important;padding:16px 12px 18px;border-radius:20px;background:#f3f8fd;border:2px solid #e3eef8}
+.hz li:not(:last-child)::after{top:50%!important;right:-19px!important;bottom:auto!important;left:auto!important;width:12px!important;height:12px!important;transform:translateY(-50%) rotate(45deg)!important;border-color:#8fb8de!important}
+.hz-n{font-size:12px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:#1e5fb4}
+.hz-ic{width:84px!important;height:84px!important;border-radius:26px!important}
+.hz-ic .ico{width:44px!important;height:44px!important}
+.hz-ic em{display:none}
+.hz p{font-size:clamp(16px,1.7vw,19px)!important;line-height:1.4!important;font-weight:700}
+@media(max-width:700px){
+ .hz{grid-template-columns:1fr!important;gap:22px!important}
+ .hz li{grid-template-columns:84px 1fr!important;grid-template-areas:"ic n" "ic p";justify-items:start!important;text-align:left!important;align-items:center;column-gap:14px!important;row-gap:2px!important;padding:14px!important}
+ .hz-ic{grid-area:ic}.hz-n{grid-area:n;align-self:end}.hz li p{grid-area:p;align-self:start}
+ .hz li:not(:last-child)::after{top:auto!important;bottom:-17px!important;left:50%!important;right:auto!important;transform:translateX(-50%) rotate(135deg)!important}
+ .hz p{font-size:17px!important}
+}
+@media(max-width:560px){.wz{grid-template-columns:78px 1fr!important;gap:10px!important}}
+@media(max-width:560px){.wz-stat{gap:8px;padding:6px 8px}.wz-stat p{font-size:16px!important;white-space:nowrap}.wz-stat .dg100{width:52px;max-width:52px}}
 </style>
 </main>
 
@@ -1437,9 +1467,9 @@ function needHtml(j){const b0=bestFor(j,3).find(i=>F[i].v[j]>0);const fmt=v=>v>=
   return `<div class="iq-pp">${av(mk,34)}<b>${esc(m.name||mk)}</b><em>${b0!=null?esc(fr(label(b0,qr))):''}</em><small>${fmt(dd[j])} ${UN[j]} a day</small></div>`}).join('');
  return ppl?`<details class="iq-need"><summary>How much do we need a day?</summary><div class="iq-ppl">${ppl}</div><p class="in-sub">That much of one food would do it alone. Your power pack mixes a few foods to get there.</p></details>`:''}
 function whereViz(pi){const w=WHERE[pi],c0=PCOL[pi],k0=w.items[0][0],c=k0==='bone'?c0:(LEG[k0]||c0);
- return `<div class="wz"><div class="wz-fig">${bodySvg(w.k,c0)}</div><div class="wz-side">${w.stat?`<div class="wz-stat">${dotGrid(w.stat[0],w.stat[1],c,w.stat[2])}<p class="rd"><b>${w.stat[0]} out of ${w.stat[1]}</b></p><small><i style="background:${w.stat[2]}"></i>${w.stat[1]-w.stat[0]} ${w.stat[3]}</small></div>`:''}
+ return `<div class="wz"><div class="wz-fig">${bodySvg(w.k,c0)}</div><div class="wz-side">${w.stat?`<div class="wz-stat">${dotGrid(w.stat[0],w.stat[1],c,w.stat[2])}<div><p class="rd"><b>${w.stat[0]} out of ${w.stat[1]}</b></p><small><i style="background:${w.stat[2]}"></i>${w.stat[1]-w.stat[0]} ${w.stat[3]}</small></div></div>`:''}
  ${w.items.map(([k,t,d])=>`<div class="wz-i"><span class="wz-dot" style="background:${k==='bone'?c0:LEG[k]}"></span><div><b class="rd">${t}</b><p class="rd">${d}</p></div></div>`).join('')}</div></div>`}
-function howViz(pi){const c=PCOL[pi];return `<ol class="hz">${HOW[pi].map(([ic,t],k)=>`<li><span class="hz-ic" style="--pc:${c}">${svgI(ic)}<em>${k+1}</em></span><p class="rd">${t}</p></li>`).join('')}</ol>`}
+function howViz(pi){const c=PCOL[pi];return `<ol class="hz">${HOW[pi].map(([ic,t],k)=>`<li><span class="hz-n">Step ${k+1}</span><span class="hz-ic" style="--pc:${c}">${svgI(ic)}</span><p class="rd">${t}</p></li>`).join('')}</ol>`}
 function introScreen(){const N=POWS.length+2,q=Math.max(0,Math.min(N-1,ui.iq||0));ui.qz=ui.qz||{};
  const nxt=q<N-1;const lbl=q===0?'See the powers':q===N-2?'Finish':'Next power';
  const nav=`<div class="iq-nav">${q?`<button class="back" data-iqs="${q-1}">← Back</button>`:`<button class="back" data-step="home">← Back</button>`}${nxt?`<button class="cta iq-next" data-iqs="${q+1}">${lbl}</button>`:`<button class="cta iq-next" data-step="who">Let's pick!</button>`}</div>`;
