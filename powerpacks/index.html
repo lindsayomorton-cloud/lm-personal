@@ -1070,6 +1070,12 @@ body.bare #who .homeE{background:none!important;box-shadow:none!important;paddin
 .gnotes ul{margin:6px 0 8px;padding-left:20px;font-size:14px;color:#1d3a5c;line-height:1.45;text-align:left}
 .gnotes p{font-size:13px;text-align:left}
 @media(max-width:560px){.clue-o b{font-size:14px}.clue-o .pic{font-size:30px}}
+
+.iq-card .iq-pp.np{grid-template-areas:"a n" "a v" "a e" "a p"}
+.iq-card .iq-pp.np em{font-size:15px!important;font-weight:800}
+.iq-card .iq-pp.np small{font-size:14px!important;color:#1d3a5c}
+.np-pack{grid-area:p;margin:4px 0 0!important;font-size:13.5px!important;font-weight:700;color:#2a7a00;line-height:1.35}
+.np-pack .ico{width:15px;height:15px;vertical-align:-3px}
 </style>
 </main>
 
@@ -1522,8 +1528,11 @@ function needHtml(j){const b0=bestFor(j,3).find(i=>F[i].v[j]>0);const fmt=v=>v>=
  const fr=s=>s.replace(/^(\d*)\.(\d+)/,(m0,w,f)=>(w==='0'?'':w)+({'5':'½','25':'¼','75':'¾'}[f]||'.'+f)).replace(/Eggland's egg/,'egg');
  const ppl=MEM.map(([mk])=>{const m=fam[mk];if(!m||!+m.age)return '';const dd=DRI[group(m)];if(!dd||!dd[j])return '';
   const qq=b0!=null?dd[j]/F[b0].v[j]:0,qr=qq>=2?Math.round(qq*2)/2:Math.max(.25,Math.round(qq*4)/4);
-  return `<div class="iq-pp">${av(mk,34)}<b>${esc(m.name||mk)}</b><em>${b0!=null?esc(fr(label(b0,qr))):''}</em><small>${fmt(dd[j])} ${UN[j]} a day</small></div>`}).join('');
- return ppl?`<details class="iq-need"><summary>How much do we need a day?</summary><div class="iq-ppl">${ppl}</div><p class="in-sub">That much of one food would do it alone. Your power pack mixes a few foods to get there.</p></details>`:''}
+  const pk=(m.packs||[]).find(Boolean);let packLine='';
+  if(pk){const src=pk.items.filter(([i])=>F[i]&&!(isKid(mk,m)&&PUSH.has(i))).map(([i,q])=>[i,q,F[i].v[j]*q]).filter(x=>x[2]>0).sort((a,b)=>b[2]-a[2]).slice(0,3);const tot=pk.items.reduce((s,[i,q])=>s+(F[i]?F[i].v[j]*q:0),0);
+   packLine=src.length?`<p class="np-pack">${tot>=dd[j]?svgI('check','ok'):svgI('alert','warn')} ${esc(m.name)}'s pack gets ${tot>=dd[j]?'there':'part way'} with ${src.map(([i,q])=>esc(fr(label(i,q)))).join(' + ')}</p>`:''}
+  return `<div class="iq-pp np">${av(mk,34)}<b>${esc(m.name||mk)}</b><em>needs ${fmt(dd[j])} ${UN[j]} a day</em><small>That's the same as ${b0!=null?esc(fr(label(b0,qr))):''}</small>${packLine}</div>`}).join('');
+ return ppl?`<details class="iq-need"><summary>How much do we need a day?</summary><div class="iq-ppl">${ppl}</div><p class="in-sub">Nobody has to eat it all from one food. Your power pack adds up a few foods to reach it.</p></details>`:''}
 function whereViz(pi){const w=WHERE[pi],c0=PCOL[pi],k0=w.items[0][0],c=k0==='bone'?c0:(LEG[k0]||c0);
  return `<div class="wz"><div class="wz-fig">${bodySvg(w.k,c0)}</div><div class="wz-side">${w.stat?`<div class="wz-stat">${dotGrid(w.stat[0],w.stat[1],c,w.stat[2])}<div><p class="rd"><b>${w.stat[0]} out of ${w.stat[1]}</b></p><small><i style="background:${w.stat[2]}"></i>${w.stat[1]-w.stat[0]} ${w.stat[3]}</small></div></div>`:''}
  ${w.items.map(([k,t,d])=>`<div class="wz-i"><span class="wz-dot" style="background:${k==='bone'?c0:LEG[k]}"></span><div><b class="rd">${t}</b><p class="rd">${d}</p></div></div>`).join('')}</div></div>`}
