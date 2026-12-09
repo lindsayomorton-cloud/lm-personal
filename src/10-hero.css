@@ -554,3 +554,17 @@ html body .hero .hero-daisy{z-index:8!important}
 /* the small daisy sits just inside the field's edge, peeking out from behind the big one */
 @media (min-width:900px){.hero-daisy2{left:calc(min(55vw,880px) - 50px)!important}
   html body .hero .hero-daisy{left:calc(102vw - min(82svh,92%) * .8 + min(82svh,92%) * .1)!important}}
+
+/* ===== big screens: the daisies grow with the screen instead of stopping at a fixed size,
+   and the daisy field fades out under the small daisy instead of ending in a hard cut ===== */
+@media (min-width:900px){
+  html body .hero .hero-daisies{width:clamp(320px,min(56vw,92svh),1800px)!important;clip-path:none!important;
+    -webkit-mask-image:linear-gradient(90deg,#000 72%,transparent 92%);mask-image:linear-gradient(90deg,#000 72%,transparent 92%)}
+  html body .hero .hero-daisy2{left:calc(clamp(320px,min(56vw,92svh),1800px) * .84)!important;width:clamp(170px,min(17vw,30svh),540px)!important;bottom:-5%!important}
+  html body .hero .hero-daisy{width:clamp(220px,min(24vw,42svh),760px)!important}
+  html.daisy-calling body .hero .hero-daisy{width:clamp(300px,min(31vw,52svh),940px)!important}
+}
+/* phones and tablets: the top edge of the daisy field fades in instead of a straight cut */
+@media (max-width:899px){
+  html body .hero .hero-daisies{-webkit-mask-image:linear-gradient(0deg,#000 70%,transparent);mask-image:linear-gradient(0deg,#000 70%,transparent)}
+}

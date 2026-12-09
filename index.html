@@ -682,6 +682,20 @@ html body .hero .hero-daisy{z-index:8!important}
 @media (min-width:900px){.hero-daisy2{left:calc(min(55vw,880px) - 50px)!important}
   html body .hero .hero-daisy{left:calc(102vw - min(82svh,92%) * .8 + min(82svh,92%) * .1)!important}}
 
+/* ===== big screens: the daisies grow with the screen instead of stopping at a fixed size,
+   and the daisy field fades out under the small daisy instead of ending in a hard cut ===== */
+@media (min-width:900px){
+  html body .hero .hero-daisies{width:clamp(320px,min(56vw,92svh),1800px)!important;clip-path:none!important;
+    -webkit-mask-image:linear-gradient(90deg,#000 72%,transparent 92%);mask-image:linear-gradient(90deg,#000 72%,transparent 92%)}
+  html body .hero .hero-daisy2{left:calc(clamp(320px,min(56vw,92svh),1800px) * .84)!important;width:clamp(170px,min(17vw,30svh),540px)!important;bottom:-5%!important}
+  html body .hero .hero-daisy{width:clamp(220px,min(24vw,42svh),760px)!important}
+  html.daisy-calling body .hero .hero-daisy{width:clamp(300px,min(31vw,52svh),940px)!important}
+}
+/* phones and tablets: the top edge of the daisy field fades in instead of a straight cut */
+@media (max-width:899px){
+  html body .hero .hero-daisies{-webkit-mask-image:linear-gradient(0deg,#000 70%,transparent);mask-image:linear-gradient(0deg,#000 70%,transparent)}
+}
+
 /* ============ Jump-in link bar ============ */
 .jump{position:relative;z-index:50;background:var(--night);padding:18px clamp(16px,4vw,56px) 22px}
 .jump-in{max-width:1280px;margin:0 auto;display:flex;align-items:center;justify-content:center;gap:clamp(4px,.5vw,8px);overflow-x:auto;scrollbar-width:none}
@@ -2766,6 +2780,10 @@ html.in-vx .drift{opacity:0!important;visibility:hidden!important}
 
 /* Pollinate film as a video loop on phones */
 .slot-stage .slot-video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#0b110d;pointer-events:none}
+/* phones: Stealth Mode's words sit inside the glass window, clear of its chrome frame on the left */
+@media (max-width:760px){.brew-locked .lock-view{padding-left:clamp(44px,12vw,72px)!important;padding-right:clamp(24px,6vw,44px)!important}.brew-locked .st-title{width:100%}}
+/* very wide screens: the Now brewing windows stop growing at a readable width and sit centered */
+.brew .sec-head,.brew-box{width:100%;max-width:1560px;margin-left:auto;margin-right:auto;box-sizing:border-box}
 
 /* ============ Pop-up windows ============ */
 .modal{position:fixed;inset:0;display:grid;place-items:center;padding:16px;background:rgba(18,8,36,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);animation:fadeIn .3s ease}
