@@ -1867,6 +1867,64 @@ body.bare.deep:has(#who .ftabs) .stb-t{background:linear-gradient(180deg,rgba(25
 body.bare.deep:has(#who .ftabs) #who::after,body.bare.deep:has(#who .op) #who::after,body.bare.deep:has(#who > .iq-nav):not(:has(#who .op)):not(:has(#who .ftabs)) #who::after{display:block!important}
 }
 body.bare>.crest,.crest{position:fixed!important;inset:0!important;z-index:200!important}
+
+/* ===== Home dashboard (family) ===== */
+.home3{display:grid;grid-template-columns:1fr minmax(240px,1.05fr) 1fr;grid-template-areas:"wel mid tag" "pw mid fd" "pw go fd" "lk lk lk";gap:clamp(10px,1.6vw,22px) clamp(12px,2vw,28px);align-items:start;text-align:center}
+body.bare:has(.home3) #who{width:min(calc(100vw - 24px),1280px)!important;max-width:none!important}
+.h3-wel{grid-area:wel;margin:0;font:italic 900 clamp(22px,2.6vw,36px)/1.05 Figtree,sans-serif;color:#fff;text-shadow:0 3px 0 #1e5fb4,0 0 14px rgba(0,80,200,.5);transform:rotate(-4deg);align-self:center}
+.h3-wel span{display:block;font-size:.8em}
+.h3-tag{grid-area:tag;margin:0;font:italic 900 clamp(16px,1.7vw,24px)/1.15 Figtree,sans-serif;color:#fff;text-shadow:0 2px 0 #1e5fb4,0 0 12px rgba(0,80,200,.45);transform:rotate(-3deg);align-self:center}
+.h3-card{border-radius:clamp(20px,2.2vw,30px);padding:clamp(12px,1.4vw,20px);background:linear-gradient(180deg,rgba(255,255,255,.7),rgba(200,238,255,.5));border:2.5px solid #fff;box-shadow:inset 0 2px 0 #fff,inset 0 -10px 24px rgba(120,200,255,.3),0 12px 30px rgba(11,60,120,.16)}
+.h3-pw{grid-area:pw}.h3-fd{grid-area:fd}
+.h3-card h2{display:flex;align-items:center;justify-content:center;gap:8px;margin:0;padding:8px 14px;border-radius:999px;font:italic 900 clamp(18px,2vw,28px)/1.1 Figtree,sans-serif;color:#fff;text-shadow:0 2px 0 rgba(0,40,120,.4);background:radial-gradient(90% 60% at 50% 0,rgba(255,255,255,.6),rgba(255,255,255,0) 60%),linear-gradient(180deg,#36c8ff,#0a8fe8);border:2px solid #fff;box-shadow:0 6px 14px rgba(11,60,120,.2)}
+.h3-ic{display:grid;place-items:center;width:1.3em;height:1.3em;color:#fff35a}.h3-ic svg{width:100%;height:100%;fill:#fff35a;stroke:#e0a800}
+.h3-ic.apple{color:#ff3f6e}.h3-ic.apple svg{fill:#ff3f6e;stroke:#fff}
+.h3-sub{margin:8px 0 10px;font-weight:900;font-style:italic;color:#1e3fa0;font-size:clamp(13px,1.2vw,17px)}
+.h3-pg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.h3-pg>button:nth-child(5){grid-column:1/span 1}
+.h3-pt{display:grid;justify-items:center;gap:2px;padding:8px 4px;border-radius:18px;border:2px solid rgba(255,255,255,.95);cursor:pointer;background:radial-gradient(90% 50% at 50% 0,rgba(255,255,255,.55),rgba(255,255,255,0) 60%),linear-gradient(180deg,color-mix(in srgb,var(--pc) 75%,#fff),var(--pc));box-shadow:inset 0 -6px 10px rgba(0,0,0,.12),0 6px 12px rgba(11,60,120,.18);font-size:clamp(28px,3vw,44px);transition:transform .15s}
+.h3-pt:hover{transform:translateY(-3px) scale(1.04)}
+.h3-pt b{font:italic 900 clamp(10px,1vw,13px)/1.05 Figtree,sans-serif;color:#fff;text-shadow:0 1px 0 rgba(0,0,0,.35);text-transform:none}
+.h3-pt .gel{width:1.3em;height:1.1em}
+.h3-fg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.h3-ft{display:grid;justify-items:center;gap:3px;padding:6px 4px 8px;border-radius:18px;border:2px solid rgba(255,255,255,.95);background:radial-gradient(90% 50% at 50% 0,rgba(255,255,255,.55),rgba(255,255,255,0) 60%),linear-gradient(180deg,color-mix(in srgb,var(--fc) 70%,#fff),var(--fc));box-shadow:inset 0 -6px 10px rgba(0,0,0,.12),0 6px 12px rgba(11,60,120,.18)}
+.h3-fi{width:100%;aspect-ratio:1;object-fit:cover;border-radius:13px;border:2px solid rgba(255,255,255,.9)}
+.h3-ft b{font:italic 900 clamp(10px,.95vw,13px)/1.05 Figtree,sans-serif;color:#fff;text-shadow:0 1px 0 rgba(0,0,0,.4);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+.h3-mid{grid-area:mid;display:grid;justify-items:center;gap:6px;position:relative}
+.h3-logo{width:min(360px,100%);height:auto;filter:drop-shadow(0 6px 12px rgba(60,0,120,.25))}
+.h3-crest{width:min(300px,90%);height:auto;filter:drop-shadow(0 0 24px rgba(190,120,255,.55)) drop-shadow(0 16px 26px rgba(0,30,90,.3));animation:crFloat 3.4s ease-in-out infinite alternate}
+.h3-go{grid-area:go;display:grid;justify-items:center;gap:2px}
+.h3-choose{margin:0;font:italic 900 clamp(16px,1.6vw,22px)/1 Figtree,sans-serif;color:#5a1fb8;text-shadow:0 1px 0 #fff}
+.h3-go .hbtn{width:100%;margin:0}
+.h3-links{grid-area:lk;display:flex;justify-content:center;gap:clamp(8px,1.6vw,20px);flex-wrap:wrap}
+.h3-l{display:flex;align-items:center;gap:10px;padding:10px clamp(16px,2.4vw,34px);border-radius:999px;border:2.5px solid rgba(255,255,255,.95);cursor:pointer;font:italic 900 clamp(16px,1.8vw,24px)/1 Figtree,sans-serif;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.3);box-shadow:inset 0 -6px 12px rgba(0,0,0,.14),0 8px 16px rgba(11,60,120,.2)}
+.h3-l svg{width:1.2em;height:1.2em}
+.h3-l.l1{background:radial-gradient(90% 55% at 50% 0,rgba(255,255,255,.55),rgba(255,255,255,0) 60%),linear-gradient(180deg,#2fe0a0,#00a878)}
+.h3-l.l2{background:radial-gradient(90% 55% at 50% 0,rgba(255,255,255,.55),rgba(255,255,255,0) 60%),linear-gradient(180deg,#ff5fc0,#e0158c)}
+.h3-l.l3{background:radial-gradient(90% 55% at 50% 0,rgba(255,255,255,.55),rgba(255,255,255,0) 60%),linear-gradient(180deg,#3fb4ff,#0a6cf0)}
+@media (max-width:860px){.home3{grid-template-columns:1fr;grid-template-areas:"wel" "mid" "go" "pw" "fd" "lk" "tag"}.h3-crest{width:min(220px,60%)}}
+/* ===== Person page hero ===== */
+.ph{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:clamp(10px,2vw,24px);margin:6px 0 14px;text-align:left}
+.ph-av{width:clamp(76px,10vw,130px);aspect-ratio:1;border-radius:50%;overflow:hidden;border:5px solid #fff;box-shadow:0 0 0 4px var(--ac),0 0 24px var(--ac),0 10px 22px rgba(11,37,69,.25);background:var(--ac)}
+.ph-av img{width:100%;height:100%;object-fit:cover;transform:scale(1.18)}
+.ph-nm{margin:0;display:inline-flex;align-items:center;gap:10px;padding:6px 40px 6px 22px;font:italic 900 clamp(34px,5vw,68px)/1 Figtree,sans-serif;color:#fff;text-shadow:0 3px 0 rgba(30,0,90,.45);background:linear-gradient(90deg,#5b2be0,#a43cf0 70%,rgba(200,80,255,.0));clip-path:polygon(0 0,100% 0,94% 100%,0 100%);border-radius:14px 0 0 14px}
+.ph-zap{width:.8em;height:.8em;color:#fff35a}.ph-zap svg{width:100%;height:100%;fill:#fff35a;stroke:#e0a800}
+.ph-bar{display:flex;gap:5px;margin-top:10px;max-width:480px}
+.ph-bar i{flex:1;height:clamp(18px,2.2vw,28px);border-radius:7px;background:linear-gradient(180deg,#e8f6ff,#b9dff7);border:2px solid #fff;box-shadow:inset 0 -3px 5px rgba(0,60,120,.12)}
+.ph-bar i.on{background:radial-gradient(90% 60% at 50% 0,rgba(255,255,255,.7),rgba(255,255,255,0) 60%),linear-gradient(180deg,#d8ff3a,#7ed400);box-shadow:0 0 10px rgba(160,255,0,.6),inset 0 -3px 5px rgba(0,80,0,.2)}
+.ph-sub{margin:6px 0 0;font-weight:800;color:#1e3fa0;font-size:clamp(13px,1.3vw,17px)}
+.ph-crest{width:clamp(70px,10vw,140px);height:auto;filter:drop-shadow(0 0 14px rgba(190,120,255,.5))}
+@media (max-width:600px){.ph{grid-template-columns:auto 1fr}.ph-crest{display:none}.ph-nm{padding-right:26px}}
+/* pack cards: green 1, pink 2 */
+.sum2 .dpan{border-radius:28px!important;border:3px solid #fff!important;box-shadow:inset 0 2px 0 #fff,0 12px 28px rgba(11,60,120,.16)!important}
+.sum2 .dpan:nth-child(1){background:linear-gradient(180deg,rgba(210,255,190,.85),rgba(255,255,255,.7))!important;box-shadow:0 0 0 3px rgba(140,230,0,.55),0 12px 28px rgba(11,60,120,.16)!important}
+.sum2 .dpan:nth-child(2){background:linear-gradient(180deg,rgba(255,205,238,.85),rgba(255,255,255,.7))!important;box-shadow:0 0 0 3px rgba(255,80,190,.5),0 12px 28px rgba(11,60,120,.16)!important}
+.sum2 .dp-day{display:inline-block;padding:6px 18px;border-radius:999px;font:italic 900 clamp(18px,2vw,26px)/1 Figtree,sans-serif!important;color:#fff!important;text-shadow:0 2px 0 rgba(0,0,0,.25);border:2px solid #fff}
+.sum2 .dpan:nth-child(1) .dp-day{background:radial-gradient(90% 55% at 50% 0,rgba(255,255,255,.6),rgba(255,255,255,0) 60%),linear-gradient(180deg,#5ee000,#28a800)}
+.sum2 .dpan:nth-child(2) .dp-day{background:radial-gradient(90% 55% at 50% 0,rgba(255,255,255,.6),rgba(255,255,255,0) 60%),linear-gradient(180deg,#ff5fc0,#e0158c)}
+.h3-pg{display:flex!important;flex-wrap:wrap;justify-content:center}.h3-pg>button{width:calc(25% - 6px)}
+.h3-fg{grid-template-columns:repeat(4,1fr)}.h3-ft b{white-space:normal;line-height:1.05;min-height:2.1em;display:flex;align-items:center;text-overflow:clip}
+.sum2 .dp-day{white-space:nowrap}@media (max-width:600px){.sum2 .dp-day{font-size:16px!important;padding:5px 12px}.ph-nm{font-size:40px}}
 </style>
 </main>
 
@@ -2149,7 +2207,8 @@ function daySum(slot){const m=fam[cur],pk=m.packs[slot],b=baseline(m),kc=kcalOf(
  return `<button class="dpan" data-openday="${slot}"><div class="dp-h"><span class="dp-day">Power pack ${slot?2:1}</span><span class="dp-st ${n?'bad':'ok'}">${n?`${n} to fix`:'✓ All covered'}</span></div>
  <b class="dp-t">${esc(src?title(src,KID):'Custom')}${pk.edited?' · edited':''}</b>${nos.length?`<span class="dp-no">Has ${esc(nos.join(', '))}, which ${esc(m.name)} said no to. Open and pick a different pack.</span>`:''}${foodTiles(pk.items,KID,'ft ft-sm')}${KID?powStrip(pk.items,m,true):calBar(kc,b)}<span class="dp-go">Open pack ${slot?2:1} →</span></button>`}
 function reviewScreen(){const m=fam[cur],b=baseline(m);
- return `${back('who','Family')}<h1 class="stepH hav">${av(cur,44)}<span>${esc(m.name)}'s plan</span></h1><p class="stepP">${isKid(cur,m)?'Your packs charge all 7 powers':b.toLocaleString()+' energy units (calories) a day for full power'}</p>
+ const AVC={case:'#9be000',lindsay:'#ff3fa4',van:'#1e90ff',dean:'#ff7a1a'},both=[0,1].map(s=>m.packs[s]?m.packs[s].items:[]),dd=DRI[group(m)],chg=dd?POWS.map(p=>Math.min(...both.map(it=>{const t=sums(it);return Math.min(...p[4].map(j=>dd[j]?t[j]/dd[j]:1))}))):[],nfull=chg.filter(x=>x>=1).length;
+ return `${back('who','Family')}<div class="ph" style="--ac:${AVC[cur]||'#7a5cff'}"><span class="ph-av"><img src="img/av-${cur}.webp" alt=""></span><div class="ph-r"><h1 class="ph-nm">${esc(m.name)}<span class="ph-zap">${svgI('zap')}</span></h1><div class="ph-bar" role="img" aria-label="${nfull} of 7 powers charged">${POWS.map((p,k)=>`<i class="${chg[k]>=1?'on':''}" title="${p[1]}"></i>`).join('')}</div><p class="ph-sub">${nfull} of 7 powers charged</p></div><img class="ph-crest" src="img/crest.webp" alt=""></div><p class="stepP">${isKid(cur,m)?'Your packs charge all 7 powers':b.toLocaleString()+' energy units (calories) a day for full power'}</p>
  <div class="sum2">${daySum(0)}${daySum(1)}</div>
  <div class="lockrow">${m.locked?`<b class="lockd">✓ Locked in</b><button class="sublnk" data-unlock="1">Unlock to change</button>`:`<button class="btn pri lockbtn" data-lock="1">Lock in ${esc(m.name)}'s plan</button>`}<span class="saved" id="savedNote"></span></div>
  ${m.locked?`<div class="acts" style="margin-top:14px;justify-content:center">${nextPerson()}</div>`:''}
@@ -2520,11 +2579,18 @@ function nodScreen(){const j=nodIndex(),pi=POWS.findIndex(p=>p[4].includes(j)),[
  <details class="iq-need sec"><summary>Does our pack have enough?</summary><div class="iq-ppl">${ppl}</div></details></div>
  <div class="iq-nav"><button class="back" data-step="who">← Back</button><button class="cta iq-next" data-step="who">Done</button></div>`}
 function speak(t){try{const s=window.speechSynthesis;if(!s)return;s.cancel();const u=new SpeechSynthesisUtterance(t);u.rate=.92;u.pitch=1.05;s.speak(u)}catch(e){}}
-function homeScreen(){return `<div class="home home2">
- <h1 class="hlogo"><img src="img/logo.webp" alt="Morton Power Packs"></h1>
- <p class="homeT rd">One power pack a day gives your body everything it needs.</p>
- <div class="hgems">${POWS.map((p,k)=>`<span style="--d:${k*.18}s" title="${p[1]}">${p[0]}</span>`).join('')}</div>
- <button class="hbtn" data-step="intro" data-iq0="1" aria-label="Build my power pack"><img src="img/btn-build.webp" alt="" draggable="false"></button>
+function homeFoods(){const seen=new Set(),out=[];MEM.forEach(([k])=>{const m=fam[k];if(!m||!m.packs)return;m.packs.forEach(pk=>pk&&pk.items.forEach(([i])=>{if(PUSH.has(i)||seen.has(i)||!pic(i)||BANNED.has(i))return;seen.add(i);out.push(i)}))});
+ if(out.length<8)kidFoods().forEach(i=>{if(out.length<8&&pic(i)&&!seen.has(i)&&!BANNED.has(i)){seen.add(i);out.push(i)}});return out.slice(0,8)}
+function homeScreen(){const FC=['#ff3fa4','#ffb800','#1e90ff','#4cb800','#ff7a1a','#00b8a9','#ffd400','#e5484d'];
+ return `<div class="home home3">
+ <p class="h3-wel"><span>Welcome,</span> Morton Family!</p><p class="h3-tag">Healthy habits for a happier, stronger family!</p>
+ <section class="h3-card h3-pw"><h2><span class="h3-ic">${svgI('zap')}</span>Today's family power</h2><p class="h3-sub">Build 7 super powers together!</p>
+  <div class="h3-pg">${POWS.map((p,k)=>`<button class="h3-pt" style="--pc:${PCOL[k]}" data-iqs="${k+STORY}" data-to-intro="1">${p[0]}<b>${p[1]}</b></button>`).join('')}</div></section>
+ <div class="h3-mid"><img class="h3-logo" src="img/logo.webp" alt="Morton Power Packs"><img class="h3-crest" src="img/crest.webp" alt=""></div>
+ <section class="h3-card h3-fd"><h2><span class="h3-ic apple">${svgI('heart')}</span>Today's foods</h2><p class="h3-sub">Power pack picks to fuel the family!</p>
+  <div class="h3-fg">${homeFoods().map((i,n)=>`<span class="h3-ft" style="--fc:${FC[n%FC.length]}">${thumb(i,'h3-fi')}<b>${esc(kfn(i))}</b></span>`).join('')}</div></section>
+ <div class="h3-go"><p class="h3-choose">Choose your pack!</p><button class="hbtn" data-step="intro" data-iq0="1" aria-label="Build my power pack"><img src="img/btn-build.webp" alt="" draggable="false"></button></div>
+ <nav class="h3-links"><button class="h3-l l1" data-step="intro" data-iq0="1">${svgI('star')}<span>Learn</span></button><button class="h3-l l2" data-step="clues">${svgI('pulse')}<span>Body clues</span></button><button class="h3-l l3" data-step="who">${svgI('smile')}<span>Family</span></button></nav>
  </div>`}
 function whoScreen(){const done=MEM.filter(([k])=>fam[k].locked).length;
  return `<div class="backrow"><button class="back" data-step="home">← Back</button><span></span></div><h1 class="stepH" style="margin-bottom:6px">Who's planning?</h1>
@@ -2626,7 +2692,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(d.retaste){fam[cur].tasted=false;ui.tpool=null;ui.step='taste';renderPlan();window.scrollTo(0,0);return}
  if(d.cqs!==undefined&&!d.step){ui.cq=+d.cqs;if(+d.cqs===0)ui.ca={};renderPlan();window.scrollTo(0,0);return}
   if(d.clue){const [q,j]=d.clue.split(',').map(Number);ui.ca=ui.ca||{};ui.ca[q]=j;const ok=CLUES[q][1]===j;speak(ok?'Yes! '+KN[j]+' helps build '+BUILDS[j]+'.':'Not quite. Try again!');renderPlan();return}
-  if(d.iqs!==undefined){ui.iq=+d.iqs;renderPlan();window.scrollTo(0,0);if(ui.step==='intro'&&ui.iq===POWS.length+STORY)setTimeout(()=>speak('Hooray! You met all 7 powers! Your power pack charges every one of them, every single day.'),1500);return}
+  if(d.iqs!==undefined){ui.iq=+d.iqs;if(d.toIntro){ui.step='intro';ui.swap=null}renderPlan();window.scrollTo(0,0);if(ui.step==='intro'&&ui.iq===POWS.length+STORY)setTimeout(()=>speak('Hooray! You met all 7 powers! Your power pack charges every one of them, every single day.'),1500);return}
   if(d.quiz){const [pi,i]=d.quiz.split(',').map(Number);ui.qz=ui.qz||{};ui.qz[pi]=i;if(quizOpts(pi).right===i){addBadge(pi);speak('Yes! You earned the '+POWS[pi][1]+' badge!')}else speak('Not quite. Try again!');renderPlan();return}
   if(d.say){let t='';if(d.say==='taste'){const n=document.querySelector('#tcard .tname'),f=document.querySelector('.edu-f');t=(n?n.innerText+'. ':'')+(f?f.innerText:'')}else{const r=document.querySelector('[data-sayroot]');t=r?[...r.querySelectorAll('.rd')].map(x=>x.innerText).join('. '):''}speak(t);return}
   if(d.q!==undefined){ui.q=+d.q;renderPlan();setTimeout(()=>{const i=document.querySelector('#who input');if(i&&i.focus)i.focus()},0);return}
