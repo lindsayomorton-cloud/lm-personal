@@ -884,6 +884,28 @@ body.bare #who .homeE{background:none!important;box-shadow:none!important;paddin
 .iq-nav .cta{flex:1;max-width:420px;min-width:0!important;justify-content:center}
 @media(max-width:560px){.iq-nav .cta{font-size:18px!important;padding:0 14px!important}.iq-nav .back{flex:none}}
 @media(max-width:560px){.iq-nav .cta::after{display:none!important}.iq-nav .cta{font-size:18px!important}}
+
+/* ===== hierarchy pass ===== */
+.iq-ic{font-size:clamp(48px,7vw,66px)!important;margin:0!important}
+.iq .stepH{font-size:clamp(32px,4.4vw,48px)!important;margin:4px 0 6px}
+.iq-hero{font-size:clamp(22px,2.6vw,28px)!important;font-weight:900;margin:0 0 2px!important;color:#0b2545}
+.iq-qq{font-size:clamp(20px,2.3vw,25px)!important;font-weight:900;line-height:1.25!important}
+.iq-card h3{font-size:12px;opacity:.85}
+.iq-foods b,.qz-b b{font-size:clamp(14px,1.5vw,16px)!important}
+.iq-top .rdme{font-size:13px;min-height:36px}
+.iq-need.sec summary{background:#fff!important;color:#0b2545!important;box-shadow:none!important;border:2px solid #0b2545;min-height:48px;font-size:16px}
+.who-learn .nod,.who-learn .bdg-l{background:rgba(255,255,255,.6)}
+/* food names readable */
+.kp-f span{font-size:clamp(16px,1.6vw,18px)!important;font-weight:800!important;line-height:1.2}
+.ft-f span{font-size:clamp(14px,1.4vw,16px)!important;font-weight:800;line-height:1.2}
+.ft-sm .ft-f span{font-size:clamp(13px,1.3vw,15px)!important}
+.kp-top b{font-size:clamp(17px,1.8vw,21px)}
+/* day heading */
+.day h2.dh{display:grid;gap:2px;text-align:center}
+.day h2.dh span{font-size:clamp(28px,3.4vw,38px);font-weight:900;color:#0b2545}
+.day h2.dh small{font-size:clamp(15px,1.6vw,18px);font-weight:700;color:#1d3a5c;line-height:1.3}
+.ntn{font-size:clamp(28px,3.4vw,40px)}
+@media(min-width:900px){.in-lead{font-size:22px!important}.iq-card p{font-size:20px}.iq-fimg{width:96px;height:96px}}
 </style>
 </main>
 
@@ -1152,7 +1174,7 @@ function thermos(items,m,open){const g=group(m),d=DRI[g],u=ulOf(g)||{};if(!d)ret
  const tab=(v,lb)=>`<button type="button" data-v="${v}" onclick="const t=this.closest('.thermo');t.dataset.v='${v}';t.querySelectorAll('.vt button').forEach(b=>b.classList.toggle('on',b.dataset.v==='${v}'))" class="${(kid?'pw':'rk')===v?'on':''}">${lb}</button>`;
  return `<details class="thermo" data-v="${kid?'pw':'rk'}"${open?' open':''}><summary>${kid?'⚡ Your body powers':'📋 All 25 nutrients'} · ${lo?lo+' still to go':kid?'all charged':'everything covered'}</summary><div class="vt${kid?' kid':''}">${tab('pw','⚡ Powers')}${tab('rk',kid?'Grown-up list':'📋 Ranked')}${tab('tm',kid?'Thermometers':'🌡️ Thermometers')}</div><div class="v-pw">${powers}</div><div class="v-rk">${leg}${rank}</div><div class="v-tm">${leg}<div class="th-g">${cal}${cells}</div><p class="th-note">Colors = foods · line = full power for the day · hover a tube for details</p></div>${tbl}${cbh}</details>`}
 function foodTiles(items,kid,cls='ft',slot){const out=[];if(kid){const e=eggCount(items),mk=milkCups(items);if(e)out.push([-1,`${e} eggs`]);if(mk)out.push([-2,`${mk} cup${mk>1?'s':''} milk`])}
- items.forEach(([i,q],row)=>{if((kid&&(EGGS.has(i)||MILK.has(i)))||i===SALT||i===D3)return;out.push([i,kid?kidName(label(i,q)):label(i,q)+(i===TOFU?` (${tStyles()})`:''),row])});
+ items.forEach(([i,q],row)=>{if((kid&&(EGGS.has(i)||MILK.has(i)||PUSH.has(i)))||i===SALT||i===D3)return;out.push([i,kid?kidName(label(i,q)):label(i,q)+(i===TOFU?` (${tStyles()})`:''),row])});
  const ex=items.filter(([i])=>i===SALT||i===D3).map(([i,q])=>label(i,q));
  const mm=fam[cur],grpItems=i=>i===-1?items.filter(([x])=>EGGS.has(x)):i===-2?items.filter(([x])=>MILK.has(x)):items.filter(([x],r)=>x===i);
  return `<div class="${cls}">${out.map(([i,t,row])=>`<div class="ft-f">${thumb(i,'ft-p')}<span>${esc(t)}</span>${nutChips(grpItems(i),mm,cls.includes('ft-sm')?2:3)}${slot!==undefined&&row!==undefined?`<button class="fswap${ui.swap&&ui.swap.slot===slot&&ui.swap.row===row?' show':''}" data-dsw="${slot},${row}">${ui.swap&&ui.swap.slot===slot&&ui.swap.row===row?'Close':'🔄 Find swap'}</button>`:''}</div>`).join('')}</div>${ex.length?`<p class="ft-ex">+ ${esc(ex.join(' + '))}</p>`:''}`}
@@ -1179,7 +1201,7 @@ function dayCard(slot){const k=cur,m=fam[k],pk=m.packs[slot],b=baseline(m),L=m.l
  else if(false){const e=eggCount(pk.items),ek=Math.round(pk.items.filter(([i])=>EGGS.has(i)).reduce((s,[i,q])=>s+F[i].k*q,0));list=`<ul class="foods">${e?`<li><span>${e} eggs <span class="k">any mix that meets the targets</span></span><span class="k">${ek} cal</span></li>`:''}${(()=>{const mk=milkCups(pk.items);return mk?`<li><span>${mk} cup${mk>1?'s':''} milk <span class="k">fortified, any kind that fits</span></span><span class="k">${Math.round(pk.items.filter(([i])=>MILK.has(i)).reduce((s,[i,q])=>s+F[i].k*q,0))} cal</span></li>`:''})()}${pk.items.filter(([i])=>!EGGS.has(i)&&!MILK.has(i)).map(([i,q])=>`<li><span>${esc(kidName(label(i,q)))}</span><span class="k">${Math.round(F[i].k*q)} cal</span></li>`).join('')}</ul>`}
  else list=`${last?`<div class="undo">Swapped ${esc(F[last.out[0]].n.toLowerCase())}${last.in.length?' for '+last.in.map(([i,q])=>esc(label(i,q))).join(' + '):''}. <button class="lnk" data-undo="${slot}">Undo</button></div>`:''}<ul class="foods ed">${pk.items.map(([i,q],x)=>{const open=ui.swap&&ui.swap.slot===slot&&ui.swap.row===x;return `<li><div class="q"><button data-dq="${slot},${x}" aria-label="Less">−</button><button data-iq="${slot},${x}" aria-label="More" ${q>=MAXU[i]?'disabled':''}>+</button></div><span>${esc(label(i,q))}</span><button class="swb" data-sw="${slot},${x}" aria-expanded="${open}">Swap</button>${open?drawer():''}</li>`}).join('')}</ul>
  <select class="sel" data-add="${slot}" aria-label="Add a food"><option value="">+ Add a food</option>${F.map((f,i)=>`<option value="${i}">${esc(f.n)}</option>`).join('')}</select>`;
- return `<div class="day"><h2>Day ${slot?'B':'A'}${src?' · '+esc(title(src,isKid(k,m))):''}${pk.edited?' · edited':''}</h2>
+ return `<div class="day"><h2 class="dh"><span>Day ${slot?'B':'A'}</span>${src?`<small>${esc(title(src,isKid(k,m)))}${pk.edited?' · edited':''}</small>`:''}</h2>
  ${isKid(k,m)?'':calBar(kc,b)}
  ${list}${status}
  ${L?'':`<div class="acts">${ed?`<button class="btn pri" data-edit="${slot}">Done editing</button><button class="lnk" data-reset="${slot}">Reset</button>`:`<button class="btn" data-edit="${slot}">Edit or swap foods</button><button class="lnk" data-clear="${slot}">Pick a different pack</button>`}</div>`}</div>`}
@@ -1254,8 +1276,8 @@ function introScreen(){const N=POWS.length+2,q=Math.max(0,Math.min(N-1,ui.iq||0)
   body=`<p class="homeE">What's a power pack?</p><div class="iq-col">${pics.map(i=>thumb(i,'iq-pic')).join('')}</div><h1 class="stepH rd">A few foods that power up your whole body.</h1><p class="in-lead rd">Your body has 7 powers. Your power pack charges all of them, every day.</p>`}
  else if(q<N-1){const pi=q-1,[ic,tt,kd,,js]=POWS[pi],j=HERO[pi],bf=bestFor(j),qz=quizOpts(pi),ans=ui.qz[pi],got=ans===qz.right;
   body=`<div class="iq-ic">${ic}</div><h1 class="stepH rd">${tt}</h1><p class="in-lead rd">${kd}.</p>
-  <div class="iq-card"><h3>Star helper</h3><p class="rd"><b>${KN[j].replace(/^./,c=>c.toUpperCase())}</b> ${esc(WHY[j][0])}.</p><div class="iq-foods">${bf.map(i=>`<span>${thumb(i,'iq-fimg')}<b>${esc(kfn(i))}</b></span>`).join('')}</div></div>
-  <div class="iq-card iq-quiz${ans!=null?(got?' right':' wrong'):''}"><h3>Quick quiz</h3><p class="rd">Which food charges your ${tt}?</p><div class="qz-o">${qz.o.map(i=>`<button class="qz-b${ans===i?(i===qz.right?' yes':' no'):''}" data-quiz="${pi},${i}" ${got?'disabled':''}>${thumb(i,'iq-fimg')}<b>${esc(kfn(i))}</b></button>`).join('')}</div>${ans==null?'':got?`<p class="qz-f">⭐ Yes! You earned the ${tt} badge!</p>`:`<p class="qz-f">Not quite. Try again!</p>`}</div>`}
+  <div class="iq-card"><h3>Star helper</h3><p class="iq-hero rd">${KN[j].replace(/^./,c=>c.toUpperCase())}</p><p class="rd">${esc(WHY[j][0].replace(/^./,c=>c.toUpperCase()))}.</p><div class="iq-foods">${bf.map(i=>`<span>${thumb(i,'iq-fimg')}<b>${esc(kfn(i))}</b></span>`).join('')}</div></div>
+  <div class="iq-card iq-quiz${ans!=null?(got?' right':' wrong'):''}"><h3>Quick quiz</h3><p class="iq-qq rd">Which food charges your ${tt}?</p><div class="qz-o">${qz.o.map(i=>`<button class="qz-b${ans===i?(i===qz.right?' yes':' no'):''}" data-quiz="${pi},${i}" ${got?'disabled':''}>${thumb(i,'iq-fimg')}<b>${esc(kfn(i))}</b></button>`).join('')}</div>${ans==null?'':got?`<p class="qz-f">⭐ Yes! You earned the ${tt} badge!</p>`:`<p class="qz-f">Not quite. Try again!</p>`}</div>`}
  else{const b=new Set(badges());body=`<p class="homeE">You did it!</p><h1 class="stepH rd">Your power badges</h1><div class="bdg">${POWS.map((p,k)=>`<span class="${b.has(k)?'got':''}"><em>${p[0]}</em><small>${PSHORT[k]}</small></span>`).join('')}</div><p class="in-lead rd">Now let's build your power pack!</p><div class="iq-steps"><div><span>1</span><b class="rd">Say which foods you like</b></div><div><span>2</span><b class="rd">Pick a pack made from them</b></div><div><span>3</span><b class="rd">The rest of the day is room to explore</b></div></div>`}
  return top+`<div class="iq" data-sayroot="1">${body}</div>`+nav}
 function nodIndex(){return Math.floor(Date.now()/864e5)%25}
@@ -1263,11 +1285,11 @@ function nodCard(){const j=nodIndex(),pi=POWS.findIndex(p=>p[4].includes(j));ret
 function nodScreen(){const j=nodIndex(),pi=POWS.findIndex(p=>p[4].includes(j)),[ic,tt]=POWS[pi],bf=bestFor(j);
  const ppl=MEM.map(([mk])=>{const m=fam[mk];if(!m)return '';const ds=(m.packs||[]).map((pk,s)=>pk?[s,(()=>{const d=DRI[group(m)];let t=0;pk.items.forEach(([i,q])=>{if(F[i])t+=F[i].v[j]*q});return t>=d[j]})()]:null).filter(Boolean);
   return `<div class="iq-pp">${av(mk,34)}<b>${esc(m.name||mk)}</b><small>${ds.length?ds.map(([s,ok])=>`${ok?'✅':'⚠️'} Day ${s?'B':'A'}`).join(' · '):'Pick packs to find out'}</small></div>`}).join('');
- return `<div class="iq-top">${sayBtn()}<span></span></div><div class="iq" data-sayroot="1"><p class="homeE">Nutrient of the day · ${ic} ${tt}</p><h1 class="stepH rd">${KN[j].replace(/^./,c=>c.toUpperCase())}</h1>
+ return `<div class="iq-top">${sayBtn()}<span></span></div><div class="iq" data-sayroot="1"><p class="homeE">Nutrient of the day</p><h1 class="stepH rd">${KN[j].replace(/^./,c=>c.toUpperCase())}</h1>
  <div class="iq-card"><h3>What is it?</h3><p class="rd">${esc(WHAT[j])}</p></div>
  <div class="iq-card"><h3>How it helps</h3><p class="iq-k rd">${esc(WHY[j][0].replace(/^./,c=>c.toUpperCase()))}.</p></div>
  <div class="iq-card"><h3>Where to find it</h3><div class="iq-foods">${bf.map(i=>`<span>${thumb(i,'iq-fimg')}<b>${esc(kfn(i))}</b></span>`).join('')}</div></div>
- <details class="iq-need"><summary>Does our pack have enough?</summary><div class="iq-ppl">${ppl}</div></details></div>
+ <details class="iq-need sec"><summary>Does our pack have enough?</summary><div class="iq-ppl">${ppl}</div></details></div>
  <div class="iq-nav"><button class="back" data-step="who">← Back</button><button class="cta iq-next" data-step="who">Done</button></div>`}
 function speak(t){try{const s=window.speechSynthesis;if(!s)return;s.cancel();const u=new SpeechSynthesisUtterance(t);u.rate=.92;u.pitch=1.05;s.speak(u)}catch(e){}}
 function homeScreen(){return `<div class="home">
@@ -1277,11 +1299,11 @@ function homeScreen(){return `<div class="home">
  <p class="homeL">Then the rest is your choice!</p>
  <button class="cta" data-step="intro" data-iq0="1">Let's go</button><button class="sublnk home-sk" data-step="who">Skip to family →</button></div>`}
 function whoScreen(){const done=MEM.filter(([k])=>fam[k].locked).length;
- return `<div class="backrow"><button class="back" data-step="home">← Back</button><span></span></div><h1 class="stepH" style="margin-bottom:6px">Who's planning?</h1><div class="who-learn">${nodCard()}<button class="bdg-l" data-step="intro"><span>${POWS.map((p,k)=>`<i class="${badges().includes(k)?'got':''}">${p[0]}</i>`).join('')}</span><small>${badges().length}/7 power badges · Take the tour</small></button></div>
+ return `<div class="backrow"><button class="back" data-step="home">← Back</button><span></span></div><h1 class="stepH" style="margin-bottom:6px">Who's planning?</h1>
  <p class="who-sub">${done?`${done} of 4 locked in`:'Tap your name'}</p>
  <div class="who-g">${MEM.map(([k])=>{const m=fam[k],[c,l,tc='#fff']=AV[k],n=m.packs.filter(Boolean).length,st=m.locked?'Done ✓':!hasStats(m)?'Start':n===2?'Lock in':'Continue';
   return `<button class="who-c${m.locked?' is-done':''}" data-mem="${k}" style="--c:${c};--tc:${tc}"><span class="who-av">${l}</span><b class="who-n">${esc(m.name)}</b>
-  <span class="who-pk">${m.locked?'2 packs locked':n?n+' of 2 packs':'No packs yet'}</span><span class="who-st">${st}${m.locked?'':' →'}</span></button>`}).join('')}</div>${done?`<div class="sublinks" style="margin-top:22px"><a class="sublnk" href="#shop">🛒 Shopping list for ${done} locked-in ${done>1?'plans':'plan'}</a></div>`:''}`}
+  <span class="who-pk">${m.locked?'2 packs locked':n?n+' of 2 packs':'No packs yet'}</span><span class="who-st">${st}${m.locked?'':' →'}</span></button>`}).join('')}</div><div class="who-learn" style="margin-top:20px">${nodCard()}<button class="bdg-l" data-step="intro"><span>${POWS.map((p,k)=>`<i class="${badges().includes(k)?'got':''}">${p[0]}</i>`).join('')}</span><small>${badges().length}/7 power badges · Take the tour</small></button></div>${done?`<div class="sublinks" style="margin-top:22px"><a class="sublnk" href="#shop">🛒 Shopping list for ${done} locked-in ${done>1?'plans':'plan'}</a></div>`:''}`}
 const UN=['mcg','mg','mcg','mg','mcg','mg','mg','mg','mg','mg','mcg','mcg','mg','mg','mg','mg','mg','mg','mg','mcg','mg','mg','mcg','g','g'];
 const QI={age:`<svg viewBox="0 0 120 120" aria-hidden="true"><rect x="22" y="58" width="76" height="44" rx="10" fill="#ff7aa8"/><rect x="22" y="58" width="76" height="14" rx="7" fill="#fff" opacity=".8"/><rect x="56" y="30" width="8" height="28" rx="3" fill="#7ec8ff"/><path d="M60 12c7 9 7 15 0 18-7-3-7-9 0-18z" fill="#ffc21a"/><rect x="14" y="100" width="92" height="8" rx="4" fill="#e0d7c8"/></svg>`,
  tall:`<svg viewBox="0 0 120 120" aria-hidden="true"><rect x="70" y="8" width="26" height="104" rx="6" fill="#ffd84a"/>${[0,1,2,3,4,5,6,7,8].map(i=>`<rect x="70" y="${16+i*11}" width="${i%2?9:15}" height="3" fill="#8a6a00"/>`).join('')}<circle cx="38" cy="30" r="12" fill="#1e90ff"/><rect x="26" y="44" width="24" height="40" rx="10" fill="#1e90ff"/><rect x="28" y="82" width="8" height="28" rx="4" fill="#1e90ff"/><rect x="40" y="82" width="8" height="28" rx="4" fill="#1e90ff"/></svg>`,
@@ -1306,7 +1328,7 @@ function needsScreen(){const m=fam[cur],n=esc(m.name),b=baseline(m),d=DRI[group(
  const tile=(ic,lab,num,unit,hint)=>`<div class="nt"><div class="ntic">${ic}</div><div class="ntl">${lab}</div><div class="ntn">${num}</div><div class="ntu">${unit}</div><div class="nth">${hint}</div></div>`;
  return `<div class="backrow"><button class="back" data-step="stats">← Back</button><span></span></div>
  <h1 class="stepH hav">${av(cur,44)}<span>${KID?'What you need':`What ${n} needs`} each day</span></h1>
- <div class="ntiles">${KID?`${tile(NI.energy,'Energy','⚡','','to run and play all day')}${tile(NI.bone,'Strong bones',halfs(ca/276),'cups of milk','or other calcium foods')}${tile(NI.muscle,'Muscles',Math.round(pr/6.3),'eggs','or other protein foods')}`:`${tile(NI.energy,'Energy',b.toLocaleString(),'calories','for full power')}${tile(NI.bone,'Strong bones',ca.toLocaleString(),'mg calcium',`like ${halfs(ca/276)} cups of milk`)}${tile(NI.muscle,'Muscles',pr,'grams protein',`like ${Math.round(pr/6.3)} eggs`)}`}</div>
+ <div class="ntiles">${KID?`${tile(NI.energy,'Energy','All day','','to run, jump and play')}${tile(NI.bone,'Strong bones',halfs(ca/276),'cups of milk','or other calcium foods')}${tile(NI.muscle,'Muscles',Math.round(pr/6.3),'eggs','or other protein foods')}`:`${tile(NI.energy,'Energy',b.toLocaleString(),'calories','for full power')}${tile(NI.bone,'Strong bones',ca.toLocaleString(),'mg calcium',`like ${halfs(ca/276)} cups of milk`)}${tile(NI.muscle,'Muscles',pr,'grams protein',`like ${Math.round(pr/6.3)} eggs`)}`}</div>
  ${KID?'':`<details class="need-all"><summary>All 25 vitamins and minerals</summary><table><tbody>${d.map((v,j)=>`<tr><td>${KN[j].charAt(0).toUpperCase()+KN[j].slice(1)}</td><td class="r">${f(j)}</td></tr>`).join('')}</tbody></table></details>`}
  <button class="btn pri qnext" style="margin-top:22px" data-step="${m.packs.every(Boolean)?'review':'next'}">${m.packs.every(Boolean)?'Back to plan':(KID?'Pick your pack →':'Pick a pack →')}</button>`}
 function renderWho(){const m=fam[cur];let s=ui.step;
