@@ -2378,6 +2378,42 @@ body.bare #who .back,body.bare #who .sublnk{position:relative}
 body.bare #who .cta::after{content:'›';margin-left:.3em;font-size:1.2em;line-height:0}
 body.bare #who .cta svg+*::after{content:none}
 body.bare #who .stepP,body.bare #who .who-sub{font-weight:800;color:#1e3fa0}
+@media (min-width:760px) and (min-aspect-ratio:6/5){
+body.bare:has(#who .dk):not(:has(#who .dk.ed)):not(:has(#who .dswap)) #who .dk details.thermo[open]>:not(summary),body.bare:has(#who .dk):not(:has(#who .dk.ed)):not(:has(#who .dswap)) #who .dk details.meals[open]>:not(summary){position:static!important;left:auto!important;top:auto!important;width:auto!important;height:auto!important;opacity:1!important;visibility:visible!important}
+body.bare:has(#who .dk):not(:has(#who .dk.ed)):not(:has(#who .dswap)) #who .dk details[open]{color:#0b2545}
+body.bare:has(#who .dk):not(:has(#who .dk.ed)):not(:has(#who .dswap)) #who .dk details[open] .pw-g{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:12px}
+}
+
+/* storybook stages: use all the room (backgrounds are code now, no fixed picture ratio) */
+@media (min-width:700px) and (min-aspect-ratio:6/5){
+body.bare.deep:has(#who .ftabs) #who,body.bare.deep:has(#who .op) #who,body.bare.deep:has(#who > .iq-nav):not(:has(#who .op)):not(:has(#who .ftabs)) #who{height:calc(100dvh - 66px)!important;width:min(calc(100vw - 20px),calc((100dvh - 66px)*1.55))!important;left:50%!important;transform:translateX(-50%)!important}
+body.bare.deep:has(#who > .iq-nav):not(:has(#who .op)):not(:has(#who .ftabs)) #who>.iq{-webkit-mask:none!important;mask:none!important}
+body.bare.deep:has(#who > .iq-nav):not(:has(#who .op)):not(:has(#who .ftabs)) .stb-t{max-height:100%;overflow:auto}
+}
+
+/* power pages: badge sized to leave room for the lesson */
+.pw-badge img{width:auto!important;max-width:min(420px,70%)!important;max-height:clamp(110px,23vh,230px)!important}
+.pw-badge{margin-bottom:0!important}
+/* scroll hint on long text cards */
+.stb-t,#who>.iq{scrollbar-width:thin;scrollbar-color:rgba(30,95,180,.45) transparent}
+
+/* ===== Shop / learn / all-packs views in the same game look ===== */
+body:not(.bare) .top{position:sticky!important;top:62px!important;z-index:40;margin:0 auto!important;width:min(calc(100vw - 24px),1100px);border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.85),rgba(215,240,255,.7))!important;border:2.5px solid #fff!important;box-shadow:0 0 0 3px #3fe0ff,0 0 22px rgba(63,224,255,.5)!important;backdrop-filter:blur(10px)}
+body:not(.bare) .top .brand{font:italic 900 20px/1 Figtree,sans-serif;color:#5a1fb8}
+body:not(.bare) .top .nav a{font-weight:900;border-radius:999px}
+body:not(.bare) .top .nav a[aria-current=page],body:not(.bare) .top .nav a.on{background:linear-gradient(180deg,#e8ff6a,#a8e000)!important;color:#0b2545!important}
+body:not(.bare) main>section{margin:18px auto!important;max-width:1100px;padding:clamp(18px,3vw,36px)!important;border-radius:clamp(24px,3vw,40px);background:radial-gradient(120% 60% at 20% 0,rgba(255,255,255,.65),rgba(255,255,255,0) 60%),linear-gradient(180deg,rgba(225,245,255,.72),rgba(200,236,255,.6))!important;backdrop-filter:blur(14px) saturate(1.4);border:3px solid rgba(255,255,255,.95);box-shadow:0 0 0 3px #3fe0ff,0 0 28px rgba(63,224,255,.55),0 30px 80px rgba(10,60,120,.25)}
+body:not(.bare) main>section h1{font-style:italic;font-weight:900!important;color:#fff!important;text-shadow:-2px -2px 0 #3a1a8a,2px -2px 0 #3a1a8a,-2px 2px 0 #3a1a8a,2px 2px 0 #3a1a8a,0 4px 0 #2a0f6a,0 0 18px rgba(160,90,255,.55)}
+.shop>div{background:rgba(255,255,255,.75);border:2px solid #fff;border-radius:22px;padding:14px 16px;box-shadow:0 6px 14px rgba(11,60,120,.1)}
+.shop h3{font:italic 900 19px/1.1 Figtree,sans-serif!important;color:#1e3fa0}
+.shop label{border-bottom-color:rgba(11,60,120,.12)!important}
+.shop input{accent-color:#5ec800}
+.empty{background:rgba(255,255,255,.8)!important;border:2px solid #fff!important;font-weight:700}
+#shopsub{font-weight:800;color:#1e3fa0}
+
+/* name strip always fits the screen width at its natural proportions */
+.namebar{--th:min(56px,calc((100vw - 4px)/10.22))!important}
+@media (max-width:620px){body{padding-top:calc((100vw - 4px)/10.22 + 8px)!important}body:not(.bare) .top{top:calc((100vw - 4px)/10.22 + 6px)!important}}
 </style>
 </main>
 
@@ -3066,14 +3102,14 @@ function hqSave(s){try{localStorage.setItem('hq-day',JSON.stringify({day:s.day,d
 document.addEventListener('change',e=>{const t=e.target;if(t.classList&&t.classList.contains('hq-in')){const s=hqState();s.items[+t.dataset.i]=t.value.trim()||HQ_DEF[+t.dataset.i]||'Todo';hqSave(s)}});
 function hqScreen(){const s=hqState();
  const nav=[['hq','Home','home'],['who','Plan','list'],['home','Eat','utensils'],['soon:Move','Move','dumbbell'],['intro','Learn','star'],['soon:Make','Make','cog'],['soon:Projects','Projects','sparkle'],['soon:Missions','Missions','target']];
- const btn=(t,cls,inner,label)=>t.startsWith('soon:')?`<button class="${cls}" data-soon="${t.slice(5)}" aria-label="${label}">${inner}</button>`:`<button class="${cls}" data-step="${t}"${t==='intro'?' data-iq0="1"':''} aria-label="${label}">${inner}</button>`;
+ const btn=(t,cls,inner,label)=>t.startsWith('#')?`<a class="${cls}" href="${t}" aria-label="${label}">${inner}</a>`:t.startsWith('soon:')?`<button class="${cls}" data-soon="${t.slice(5)}" aria-label="${label}">${inner}</button>`:`<button class="${cls}" data-step="${t}"${t==='intro'?' data-iq0="1"':''} aria-label="${label}">${inner}</button>`;
  return `<div class="hq">
  <button class="hq-crest" data-step="home" aria-label="Morton's crest"></button>
  <nav class="hq-nav">${nav.map(([t,l,ic],k)=>btn(t,'hq-n hq-n'+k,`<span class="hq-ni">${svgI(ic)}</span><b>${l}</b>`,l)).join('')}</nav>
  <div class="hq-pets">${MEM.map(([k,nm])=>`<button class="hq-pet" data-mem="${k}" aria-label="${nm}"><img src="img/pet-${k}.webp" alt=""><b>${nm}</b></button>`).join('')}</div>
  <h1 class="hq-title">Morton Headquarters</h1><p class="hq-tag">Make · Build · Create · Love · Laugh</p>
  <div class="hq-tiles">${[['Make','soon:Make','#3fd400'],['Build','soon:Build','#1e90ff'],['Create','soon:Create','#8a3cf0'],['Love & Laugh','soon:Love & Laugh','#ff3fa4']].map(([l,t,c],k)=>btn(t,'hq-t hq-t'+k,`<span class="hq-tl">${l}</span>`,l)).join('')}</div>
- <div class="hq-pills">${[['This week at HQ','soon:This week','list'],["Today's missions",'soon:Missions','zap'],['Meal Power-Ups','home','utensils'],['Learning hub','intro','star']].map(([l,t,ic],k)=>btn(t,'hq-p hq-p'+k,`<span class="hq-pl">${svgI(ic)}${l}</span>`,l)).join('')}</div>
+ <div class="hq-pills">${[['This week at HQ','#shop','list'],["Today's missions",'soon:Missions','zap'],['Meal Power-Ups','home','utensils'],['Learning hub','intro','star']].map(([l,t,ic],k)=>btn(t,'hq-p hq-p'+k,`<span class="hq-pl">${svgI(ic)}${l}</span>`,l)).join('')}</div>
  <section class="hq-today"><h2>Today at HQ</h2><ul>${s.items.map((t,i)=>`<li>${ui.hqedit?`<input class="hq-in" data-i="${i}" value="${esc(t)}" aria-label="Item ${i+1}">`:`<button class="hq-ck${s.done[i]?' on':''}" data-hqck="${i}" aria-pressed="${!!s.done[i]}"><i>${s.done[i]?svgI('check'):''}</i><span>${esc(t)}</span></button>`}</li>`).join('')}</ul>
   <div class="hq-acts"><button class="hq-view" data-step="who">View plan →</button><button class="hq-ed" data-hqedit="1">${ui.hqedit?'Done':'Edit'}</button></div></section>
  </div>`}
@@ -3135,9 +3171,9 @@ function renderWho(){{const a=[ui.step,cur,MEM,AV];setTimeout(()=>navTabs(...a))
 function renderPlan(){document.body.classList.toggle('hometabs',ui.step==='home');document.body.classList.toggle('deep',['intro','nod','clues','nut'].includes(ui.step));try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}renderWho();if(ui.step==='taste')bindSwipe()}
 // ---------- shop ----------
 let shopDone={};try{shopDone=JSON.parse(localStorage.getItem('mpv2shop')||'{}')}catch(e){}
-function renderShop(){const locked=MEM.filter(([k])=>fam[k].locked&&fam[k].packs.every(Boolean));
+function renderShop(){let locked=MEM.filter(([k])=>fam[k].locked&&fam[k].packs.every(Boolean)),prev=false;if(!locked.length){locked=MEM.filter(([k])=>fam[k].packs.every(Boolean));prev=locked.length>0}
  if(!locked.length){$('#shopsub').textContent='';$('#shop').innerHTML='<div class="empty">The list builds once at least one person locks in their plan. Head to Plan, pick two packs, and tap Lock in.</div>';return}
- $('#shopsub').textContent=`30 days for ${locked.map(([k])=>fam[k].name).join(', ')}. Tick things off as you shop.`;
+ $('#shopsub').textContent=`30 days for ${locked.map(([k])=>fam[k].name).join(', ')}. ${prev?'Preview: nobody has locked in yet, so this uses everyone\'s picked packs. ':''}Tick things off as you shop.`;
  const tot={};locked.forEach(([k])=>fam[k].packs.forEach(p=>{for(const [i,q] of p.items)tot[i]=(tot[i]||0)+q*15}));
  const ids=Object.keys(tot).map(Number);
  $('#shop').innerHTML='<div class="shop">'+Object.keys(CAT).map(c=>{const its=ids.filter(i=>F[i].c===c).sort((a,b)=>F[a].n.localeCompare(F[b].n));if(!its.length)return'';return `<div><h3>${CAT[c]}</h3>${its.map(i=>{const q=tot[i],[mm,u]=F[i].d,x=mm?q*mm:q,n=F[i].n;let amt=label(i,q);
