@@ -3136,6 +3136,38 @@ a.hi.note-landed{animation:noteLand 1.2s cubic-bezier(.2,1.6,.4,1)}
 @media (max-width:520px){.sd-mute{font-size:0!important;padding:0 8px!important}.sd-mute::first-letter{font-size:15px}.sd-panel{gap:4px}}
 html.sol-on .snd-dock{z-index:5100}
 
+/* Career room: campaign videos, last on the page. One wide video over two smaller ones, with the vertical Short beside them */
+.camp-head{margin-bottom:22px}
+.camp-head h3{margin:0 0 6px;font:800 clamp(28px,3.4vw,44px)/1 var(--display);letter-spacing:-.03em}
+.camp-sub{margin:0 0 16px;font:800 clamp(19px,1.9vw,25px)/1.15 var(--display);letter-spacing:-.02em}
+.camp-vids+.camp-sub{margin-top:clamp(36px,4vw,52px);padding-top:clamp(28px,3vw,40px);border-top:2px solid rgba(21,48,44,.14)}
+.camp-vids{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,.98fr);gap:26px 22px;align-items:start}
+.cv{min-width:0}
+.cv-big{grid-column:1/3}
+.cv-short{grid-column:3;grid-row:1/3}
+.cv-stage{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:var(--ink);box-shadow:6px 6px 0 var(--pink)}
+.camp-tall{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cv-short .cv-stage,.cv-tall .cv-stage{aspect-ratio:9/16;box-shadow:6px 6px 0 var(--acid)}
+.cv-stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.cv-play{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:none}
+.cv-play:focus-visible{outline-offset:-5px}
+.cv-play img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.cv-play:hover img{transform:scale(1.03)}
+.cv-tri{position:absolute;left:50%;top:50%;width:64px;height:64px;translate:-50% -50%;border-radius:50%;background:var(--acid);box-shadow:0 8px 22px rgba(0,0,0,.35)}
+.cv-tri::after{content:"";position:absolute;left:25px;top:20px;border:solid transparent;border-width:12px 0 12px 19px;border-left-color:var(--ink)}
+.cv-copy{padding-top:18px}
+.cv-kick{display:block;font:800 12px/1.2 var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--pink)}
+.cv-copy h5{margin:6px 0 5px;font:800 clamp(18px,1.5vw,21px)/1.15 var(--display);letter-spacing:-.01em}
+.cv-big h5{font-size:clamp(20px,2vw,27px)}
+.cv-copy p{margin:0 0 6px;font-size:15px;line-height:1.45}
+.cv-copy a{display:inline-block;padding:4px 0;font-size:14px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+@media (max-width:760px){
+  .camp-vids{grid-template-columns:minmax(0,1fr)}
+  .cv-big,.cv-short{grid-column:auto;grid-row:auto}
+  .cv-short .cv-stage,.cv-tall .cv-stage{max-width:300px}
+}
+@media (prefers-reduced-motion:reduce){.cv-play img{transition:none}}
+
 /* ===== Rainbow Solitaire ===== */
 .solo-game:empty{display:none}
 .solo-game{margin:clamp(22px,3vw,40px) auto 0;max-width:1180px;text-align:left}
@@ -3655,6 +3687,43 @@ html.sol-on,html.sol-on body{overflow:hidden!important}
       <div class="ask-head"><h3>My experience<span class="dot">.</span></h3><p>Years in each area, from my first marketing role in 2010 to today.</p></div>
       <div class="years"><h4>Years of experience</h4><ul><li style="--c:#fe7bbf;--from:0%"><span class="n">16+<small>yrs</small></span><span class="sk"><b>Social &amp; content creation</b><em>Since 2010</em></span><span class="bar" aria-hidden="true"><i></i></span></li><li style="--c:#ceff32;--from:0%"><span class="n">16+<small>yrs</small></span><span class="sk"><b>Demand generation</b><em>Since 2010</em></span><span class="bar" aria-hidden="true"><i></i></span></li><li style="--c:#ec2b7a;--from:0%"><span class="n">15+<small>yrs</small></span><span class="sk"><b>Product marketing</b><em>Since 2011</em></span><span class="bar" aria-hidden="true"><i></i></span></li><li style="--c:#b89cff;--from:13%"><span class="n">13+<small>yrs</small></span><span class="sk"><b>Paid media</b><em>Since 2013</em></span><span class="bar" aria-hidden="true"><i></i></span></li></ul><p class="yr-scale" aria-hidden="true"><span>2010</span><span>Today</span></p></div>
       <!-- "Ask my résumé" assistant is off until the live version is fixed (kept on the resume-assistant branch) -->
+    </div>
+  </div>
+  <div class="paper camps">
+    <div class="camp-head"><h3>Campaigns<span class="dot">.</span></h3></div>
+    <h4 class="camp-sub">Video thought leadership</h4>
+    <div class="camp-vids">
+      <article class="cv cv-big">
+        <div class="cv-stage"><button type="button" class="cv-play" data-yt="CCeJm3ydd5M" data-title="Meet Ava: The AI Sales Agent Who’s Already Done It" aria-label="Play video: Meet Ava: The AI Sales Agent Who’s Already Done It"><img loading="lazy" decoding="async" src="https://i.ytimg.com/vi/CCeJm3ydd5M/hq720.jpg" alt=""><span class="cv-tri" aria-hidden="true"></span></button></div>
+        <div class="cv-copy"><span class="cv-kick">Vivun</span><h5>Meet Ava: The AI Sales Agent Who’s Already Done It</h5><p>An AI sales teammate, introduced.</p><a href="https://www.youtube.com/watch?v=CCeJm3ydd5M" target="_blank" rel="noopener noreferrer" aria-label="Watch Meet Ava: The AI Sales Agent Who’s Already Done It on YouTube">Watch on YouTube ↗</a></div>
+      </article>
+      <article class="cv ">
+        <div class="cv-stage"><button type="button" class="cv-play" data-yt="lcT6TEZLeoU" data-title="Your Next Teammate Might Not Be Human" aria-label="Play video: Your Next Teammate Might Not Be Human"><img loading="lazy" decoding="async" src="https://i.ytimg.com/vi/lcT6TEZLeoU/hq720.jpg" alt=""><span class="cv-tri" aria-hidden="true"></span></button></div>
+        <div class="cv-copy"><span class="cv-kick">Intelligent Agents · Episode 01</span><h5>Your Next Teammate Might Not Be Human</h5><p>Joe Miller, Vivun co-founder and Chief AI Officer, on hiring AI.</p><a href="https://www.youtube.com/watch?v=lcT6TEZLeoU" target="_blank" rel="noopener noreferrer" aria-label="Watch Your Next Teammate Might Not Be Human on YouTube">Watch on YouTube ↗</a></div>
+      </article>
+      <article class="cv ">
+        <div class="cv-stage"><button type="button" class="cv-play" data-yt="O50VgY-edUo" data-title="Product Demos" aria-label="Play video: Product Demos"><img loading="lazy" decoding="async" src="https://i.ytimg.com/vi/O50VgY-edUo/hq720.jpg" alt=""><span class="cv-tri" aria-hidden="true"></span></button></div>
+        <div class="cv-copy"><span class="cv-kick">Episode 03</span><h5>Product Demos</h5><p>Brett Crane, VP of Solutions at Vivun, on making demos memorable.</p><a href="https://www.youtube.com/watch?v=O50VgY-edUo" target="_blank" rel="noopener noreferrer" aria-label="Watch Product Demos on YouTube">Watch on YouTube ↗</a></div>
+      </article>
+      <article class="cv cv-short">
+        <div class="cv-stage"><button type="button" class="cv-play" data-yt="5jNKdwzE0m8" data-title="Expertise is the real sales superpower" aria-label="Play video: Expertise is the real sales superpower"><img loading="lazy" decoding="async" src="https://i.ytimg.com/vi/5jNKdwzE0m8/oar2.jpg" alt=""><span class="cv-tri" aria-hidden="true"></span></button></div>
+        <div class="cv-copy"><span class="cv-kick">Short</span><h5>Expertise is the real sales superpower</h5><p>Matt Darrow on why expertise beats charisma.</p><a href="https://www.youtube.com/shorts/5jNKdwzE0m8" target="_blank" rel="noopener noreferrer" aria-label="Watch Expertise is the real sales superpower on YouTube">Watch on YouTube ↗</a></div>
+      </article>
+    </div>
+    <h4 class="camp-sub">TikTok ads &amp; influencer work</h4>
+    <div class="camp-vids camp-tall">
+      <article class="cv cv-tall">
+        <div class="cv-stage"><button type="button" class="cv-play" data-yt="s6iKwrx8J2c" data-title="Your CEO’s Layoff Plans Are Ruined" aria-label="Play video: Your CEO’s Layoff Plans Are Ruined"><img loading="lazy" decoding="async" src="https://i.ytimg.com/vi/s6iKwrx8J2c/oar2.jpg" alt=""><span class="cv-tri" aria-hidden="true"></span></button></div>
+        <div class="cv-copy"><span class="cv-kick">Corporate Sween × Vivun</span><h5>Your CEO’s Layoff Plans Are Ruined</h5><a href="https://www.youtube.com/watch?v=s6iKwrx8J2c&amp;list=PLBXtewY6Mg9o" target="_blank" rel="noopener noreferrer" aria-label="Watch Your CEO’s Layoff Plans Are Ruined on YouTube">Watch on YouTube ↗</a></div>
+      </article>
+      <article class="cv cv-tall">
+        <div class="cv-stage"><button type="button" class="cv-play" data-yt="zEaAAWXEgWg" data-title="Your Manager Wants to Burn You Out" aria-label="Play video: Your Manager Wants to Burn You Out"><img loading="lazy" decoding="async" src="https://i.ytimg.com/vi/zEaAAWXEgWg/oar2.jpg" alt=""><span class="cv-tri" aria-hidden="true"></span></button></div>
+        <div class="cv-copy"><span class="cv-kick">Corporate Sween × Vivun</span><h5>Your Manager Wants to Burn You Out</h5><a href="https://www.youtube.com/watch?v=zEaAAWXEgWg&amp;list=PLBXtewY6Mg9o" target="_blank" rel="noopener noreferrer" aria-label="Watch Your Manager Wants to Burn You Out on YouTube">Watch on YouTube ↗</a></div>
+      </article>
+      <article class="cv cv-tall">
+        <div class="cv-stage"><button type="button" class="cv-play" data-yt="OtS29_1EGcQ" data-title="Your CEO Wants to Replace You with AI" aria-label="Play video: Your CEO Wants to Replace You with AI"><img loading="lazy" decoding="async" src="https://i.ytimg.com/vi/OtS29_1EGcQ/oar2.jpg" alt=""><span class="cv-tri" aria-hidden="true"></span></button></div>
+        <div class="cv-copy"><span class="cv-kick">Corporate Sween × Vivun</span><h5>Your CEO Wants to Replace You with AI</h5><a href="https://www.youtube.com/watch?v=OtS29_1EGcQ&amp;list=PLBXtewY6Mg9o" target="_blank" rel="noopener noreferrer" aria-label="Watch Your CEO Wants to Replace You with AI on YouTube">Watch on YouTube ↗</a></div>
+      </article>
     </div>
   </div>
 </template>
@@ -4488,6 +4557,16 @@ function realHover() { var n = Date.now(); return (n - __lastMove < 200 || n - _
   document.addEventListener("click", function (e) { var a = e.target.closest("a[data-full]"); if (!a) return; e.preventDefault(); if (window.lmNamed) lmNamed("visit", a.dataset.full, { project: a.dataset.full }); openFull(a.getAttribute("href"), a.dataset.full, a); });
 
   /* ---------- About room: résumé download ---------- */
+  /* campaign videos: the picture swaps for the YouTube player when clicked; starting one stops any other */
+  roomBody.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest(".cv-play"); if (!b) return;
+    all(".cv-stage iframe", roomBody).forEach(function (f) { f.parentNode.querySelector(".cv-play").hidden = false; f.remove(); });
+    var f = document.createElement("iframe");
+    f.title = b.dataset.title; f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen"; f.allowFullscreen = true;
+    f.referrerPolicy = "strict-origin-when-cross-origin";
+    f.src = "https://www.youtube-nocookie.com/embed/" + b.dataset.yt + "?autoplay=1&rel=0&playsinline=1";
+    b.hidden = true; b.parentNode.appendChild(f); f.focus();
+  });
   function wireAbout() {
     var dl = $("dlResume"), note = $("dlNote");
     dl.addEventListener("click", function () {

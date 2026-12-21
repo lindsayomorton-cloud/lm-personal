@@ -694,6 +694,16 @@ function realHover() { var n = Date.now(); return (n - __lastMove < 200 || n - _
   document.addEventListener("click", function (e) { var a = e.target.closest("a[data-full]"); if (!a) return; e.preventDefault(); if (window.lmNamed) lmNamed("visit", a.dataset.full, { project: a.dataset.full }); openFull(a.getAttribute("href"), a.dataset.full, a); });
 
   /* ---------- About room: résumé download ---------- */
+  /* campaign videos: the picture swaps for the YouTube player when clicked; starting one stops any other */
+  roomBody.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest(".cv-play"); if (!b) return;
+    all(".cv-stage iframe", roomBody).forEach(function (f) { f.parentNode.querySelector(".cv-play").hidden = false; f.remove(); });
+    var f = document.createElement("iframe");
+    f.title = b.dataset.title; f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen"; f.allowFullscreen = true;
+    f.referrerPolicy = "strict-origin-when-cross-origin";
+    f.src = "https://www.youtube-nocookie.com/embed/" + b.dataset.yt + "?autoplay=1&rel=0&playsinline=1";
+    b.hidden = true; b.parentNode.appendChild(f); f.focus();
+  });
   function wireAbout() {
     var dl = $("dlResume"), note = $("dlNote");
     dl.addEventListener("click", function () {

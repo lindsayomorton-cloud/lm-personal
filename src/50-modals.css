@@ -348,3 +348,35 @@ a.hi.note-landed{animation:noteLand 1.2s cubic-bezier(.2,1.6,.4,1)}
 .sd-min{padding:0 8px!important}
 @media (max-width:520px){.sd-mute{font-size:0!important;padding:0 8px!important}.sd-mute::first-letter{font-size:15px}.sd-panel{gap:4px}}
 html.sol-on .snd-dock{z-index:5100}
+
+/* Career room: campaign videos, last on the page. One wide video over two smaller ones, with the vertical Short beside them */
+.camp-head{margin-bottom:22px}
+.camp-head h3{margin:0 0 6px;font:800 clamp(28px,3.4vw,44px)/1 var(--display);letter-spacing:-.03em}
+.camp-sub{margin:0 0 16px;font:800 clamp(19px,1.9vw,25px)/1.15 var(--display);letter-spacing:-.02em}
+.camp-vids+.camp-sub{margin-top:clamp(36px,4vw,52px);padding-top:clamp(28px,3vw,40px);border-top:2px solid rgba(21,48,44,.14)}
+.camp-vids{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,.98fr);gap:26px 22px;align-items:start}
+.cv{min-width:0}
+.cv-big{grid-column:1/3}
+.cv-short{grid-column:3;grid-row:1/3}
+.cv-stage{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:var(--ink);box-shadow:6px 6px 0 var(--pink)}
+.camp-tall{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cv-short .cv-stage,.cv-tall .cv-stage{aspect-ratio:9/16;box-shadow:6px 6px 0 var(--acid)}
+.cv-stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.cv-play{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:none}
+.cv-play:focus-visible{outline-offset:-5px}
+.cv-play img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.cv-play:hover img{transform:scale(1.03)}
+.cv-tri{position:absolute;left:50%;top:50%;width:64px;height:64px;translate:-50% -50%;border-radius:50%;background:var(--acid);box-shadow:0 8px 22px rgba(0,0,0,.35)}
+.cv-tri::after{content:"";position:absolute;left:25px;top:20px;border:solid transparent;border-width:12px 0 12px 19px;border-left-color:var(--ink)}
+.cv-copy{padding-top:18px}
+.cv-kick{display:block;font:800 12px/1.2 var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--pink)}
+.cv-copy h5{margin:6px 0 5px;font:800 clamp(18px,1.5vw,21px)/1.15 var(--display);letter-spacing:-.01em}
+.cv-big h5{font-size:clamp(20px,2vw,27px)}
+.cv-copy p{margin:0 0 6px;font-size:15px;line-height:1.45}
+.cv-copy a{display:inline-block;padding:4px 0;font-size:14px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+@media (max-width:760px){
+  .camp-vids{grid-template-columns:minmax(0,1fr)}
+  .cv-big,.cv-short{grid-column:auto;grid-row:auto}
+  .cv-short .cv-stage,.cv-tall .cv-stage{max-width:300px}
+}
+@media (prefers-reduced-motion:reduce){.cv-play img{transition:none}}
